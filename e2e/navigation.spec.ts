@@ -1,20 +1,24 @@
 import { test, expect } from "@playwright/test";
+import { openMenuIfMobile } from "./helpers";
 
 test.describe("Navigation", () => {
   test("Home link navigates to homepage", async ({ page }) => {
     await page.goto("/en/about");
+    await openMenuIfMobile(page);
     await page.locator("header").getByRole("link", { name: "Home" }).click();
     await expect(page).toHaveURL(/\/en\/?$/);
   });
 
   test("About link navigates to about page", async ({ page }) => {
     await page.goto("/en/");
+    await openMenuIfMobile(page);
     await page.locator("header").getByRole("link", { name: "About" }).click();
     await expect(page).toHaveURL(/\/en\/about/);
   });
 
   test("Instagram link opens external site", async ({ page }) => {
     await page.goto("/en/");
+    await openMenuIfMobile(page);
     const instagramLink = page
       .locator("header")
       .getByRole("link", { name: "Instagram" });

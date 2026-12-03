@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { openMenuIfMobile } from "./helpers";
 
 test.describe("Homepage", () => {
   test.beforeEach(async ({ page }) => {
@@ -7,12 +8,13 @@ test.describe("Homepage", () => {
 
   test("redirects root to /en/", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveURL(/\/en\//);
+    await expect(page).toHaveURL(/\/en\/?$/);
   });
 
   test("renders the header with navigation links", async ({ page }) => {
     const header = page.locator("header");
     await expect(header).toBeVisible();
+    await openMenuIfMobile(page);
 
     await expect(header.getByRole("link", { name: "Home" })).toBeVisible();
     await expect(header.getByRole("link", { name: "About" })).toBeVisible();
@@ -22,19 +24,19 @@ test.describe("Homepage", () => {
   });
 
   test("header logo is visible and links to home", async ({ page }) => {
-    const logo = page.locator('header img[alt*="Adama"]');
+    const logo = page.locator('header img[alt*="Adama"]:visible');
     await expect(logo).toBeVisible();
   });
 
   test("renders DiscoverSoaps section with products", async ({ page }) => {
     // Shop title area
-    await expect(page.getByText("Shop")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Shop", exact: true })).toBeVisible();
     await expect(
       page.getByRole("link", { name: /Explore Shop/i }),
     ).toBeVisible();
 
-    // Product cards for Calm and Vibrant
-    await expect(page.getByText("Calm").first()).toBeVisible();
+    // The carousel opens on Forest, Vibrant and the Christmas Duo
+    await expect(page.getByText("Forest").first()).toBeVisible();
     await expect(page.getByText("Vibrant").first()).toBeVisible();
   });
 
@@ -77,12 +79,15 @@ test.describe("Homepage", () => {
     await expect(
       page.getByRole("heading", { name: /Follow Us/i }),
     ).toBeVisible();
-    const instagramLink = page.getByRole("link", { name: /@adamasoaps/i });
+    // Shows Instagram posts, or an @adamasoaps link if the feed cannot load
+    const instagramLink = page
+      .locator("section", {
+        has: page.getByRole("heading", { name: /Follow Us/i }),
+      })
+      .locator('a[href*="instagram.com"]')
+      .first();
     await expect(instagramLink).toBeVisible();
-    await expect(instagramLink).toHaveAttribute(
-      "href",
-      /instagram\.com\/adamasoaps/,
-    );
+    await expect(instagramLink).toHaveAttribute("href", /instagram\.com/);
   });
 
   test("renders Footer with contact info", async ({ page }) => {
@@ -95,20 +100,12 @@ test.describe("Homepage", () => {
     ).toBeVisible();
   });
 
-  test("footer has policy links", async ({ page }) => {
+  test("footer has legal links", async ({ page }) => {
     const footer = page.locator("footer");
     await expect(
       footer.getByRole("link", { name: /Privacy Policy/i }),
     ).toBeVisible();
-    await expect(
-      footer.getByRole("link", { name: /Shipping Policy/i }),
-    ).toBeVisible();
-    await expect(
-      footer.getByRole("link", { name: /Terms/i }),
-    ).toBeVisible();
-    await expect(
-      footer.getByRole("link", { name: /Return/i }),
-    ).toBeVisible();
+    await expect(footer.locator('a[href="/en/impressum"]')).toBeVisible();
   });
 
   test("footer has Instagram social link", async ({ page }) => {

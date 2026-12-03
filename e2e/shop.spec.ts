@@ -24,7 +24,7 @@ test.describe("Shop Page", () => {
 
   test("product cards have images", async ({ page }) => {
     const productImages = page.locator(
-      'img[alt="Calm"], img[alt="Sunny Sage"]',
+      'img[alt^="Calm"], img[alt^="Sunny Sage"]',
     );
     await expect(productImages.first()).toBeVisible();
   });
@@ -51,7 +51,7 @@ test.describe("Product Detail - Calm", () => {
   });
 
   test("displays product image", async ({ page }) => {
-    const mainImage = page.locator("img").first();
+    const mainImage = page.locator("main img").first();
     await expect(mainImage).toBeVisible();
   });
 
@@ -71,15 +71,14 @@ test.describe("Product Detail - Calm", () => {
     const count = await thumbnails.count();
     if (count >= 2) {
       const firstImgSrc = await page
-        .locator("img")
+        .locator("main img")
         .first()
         .getAttribute("src");
       await thumbnails.nth(1).click();
-      const newImgSrc = await page
-        .locator("img")
-        .first()
-        .getAttribute("src");
-      expect(newImgSrc).not.toBe(firstImgSrc);
+      await expect(page.locator("main img").first()).not.toHaveAttribute(
+        "src",
+        firstImgSrc!,
+      );
     }
   });
 
