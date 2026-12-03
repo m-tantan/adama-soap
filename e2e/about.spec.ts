@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { openMenuIfMobile } from "./helpers";
 
 test.describe("About Page", () => {
   test.beforeEach(async ({ page }) => {
@@ -17,7 +18,7 @@ test.describe("About Page", () => {
   });
 
   test("displays founder photo", async ({ page }) => {
-    const photo = page.locator("img").first();
+    const photo = page.locator("main img").first();
     await expect(photo).toBeVisible();
   });
 
@@ -30,6 +31,7 @@ test.describe("About Page", () => {
 
   test("page is accessible from main navigation", async ({ page }) => {
     await page.goto("/en/");
+    await openMenuIfMobile(page);
     await page.locator("header").getByRole("link", { name: "About" }).click();
     await expect(page).toHaveURL(/\/en\/about/);
     await expect(
