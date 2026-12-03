@@ -37,6 +37,12 @@ const cafePartners: Partner[] = [
     href: "https://www.dukatz.de/",
     linkLabel: "dukatz.de",
   },
+  {
+    name: "ALRIGHTY Roastery & Coffee Shop",
+    address: "Speicherstraße 28, 81671 München",
+    href: "https://alrighty.coffee/",
+    linkLabel: "alrighty.coffee",
+  },
 ];
 
 const sustainabilityPartners: Partner[] = [
