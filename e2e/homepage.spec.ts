@@ -35,8 +35,8 @@ test.describe("Homepage", () => {
       page.getByRole("link", { name: /Explore Shop/i }),
     ).toBeVisible();
 
-    // Product cards for Calm and Vibrant
-    await expect(page.getByText("Calm").first()).toBeVisible();
+    // The carousel opens on Forest, Vibrant and the Christmas Duo
+    await expect(page.getByText("Forest").first()).toBeVisible();
     await expect(page.getByText("Vibrant").first()).toBeVisible();
   });
 
