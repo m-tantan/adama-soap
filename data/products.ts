@@ -61,7 +61,7 @@ export const products: Product[] = [
     id: "3",
     name: "Adama Bundle",
     slug: "adama-bundle",
-    price: 19.99,
+    price: 22.99,
     ribbon: "Special Offer",
     images: [
       withBasePath("/images/products/AdamaBundle/1.png"),
