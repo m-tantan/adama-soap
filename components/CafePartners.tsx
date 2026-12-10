@@ -43,6 +43,12 @@ const cafePartners: Partner[] = [
     href: "https://alrighty.coffee/",
     linkLabel: "alrighty.coffee",
   },
+  {
+    name: "Poppi Farmer",
+    address: "St.-Bonifatius-Straße 1, 81541 München",
+    href: "https://www.poppifarmer.de/",
+    linkLabel: "poppifarmer.de",
+  },
 ];
 
 const sustainabilityPartners: Partner[] = [
