@@ -34,7 +34,7 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[] }> 
         heading: "Preise",
         body: "Als Kleinunternehmer im Sinne von § 19 UStG erheben und weisen wir keine Umsatzsteuer aus. Alle Preise sind Endpreise; gegebenenfalls kommen die oben genannten Versandkosten hinzu.",
       },
-      { heading: "Verpackung", body: "Wir versenden plastikfrei in Papier und Karton." },
+      { heading: "Verpackung", body: "Wir versenden in Papier und Karton." },
       {
         heading: "Transportschäden",
         body: (
@@ -63,7 +63,7 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[] }> 
         heading: "Prices",
         body: "As a small business under § 19 UStG (German VAT Act), we do not charge or show VAT. All prices are final prices, plus shipping where stated above.",
       },
-      { heading: "Packaging", body: "We ship plastic-free in paper and cardboard." },
+      { heading: "Packaging", body: "We ship in paper and cardboard." },
       {
         heading: "Transport damage",
         body: (

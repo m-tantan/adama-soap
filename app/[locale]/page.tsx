@@ -9,8 +9,8 @@ const BASE_URL = "https://adamasoaps.com";
 function getHomepageSchemas(locale: string) {
   const isDE = locale === "de";
   const description = isDE
-    ? "Handgemachte kaltgerührte Seife aus recyceltem Kaffeesatz von Münchner Cafés. Vegan, nachhaltig, plastikfrei."
-    : "Handmade cold-process soap made with recycled coffee grounds from Munich cafés. Vegan, sustainable, plastic-free.";
+    ? "Handgemachte kaltgerührte Seife aus recyceltem Kaffeesatz von Münchner Cafés. Vegan, nachhaltig, in Kraftpapier verpackt."
+    : "Handmade cold-process soap made with recycled coffee grounds from Munich cafés. Vegan, sustainable, wrapped in kraft paper.";
 
   const organization = {
     "@context": "https://schema.org",

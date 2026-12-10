@@ -99,7 +99,7 @@ test.describe("Product Detail - Calm", () => {
       page.getByText(/Made with upcycled coffee grounds/i),
     ).toBeVisible();
     await expect(
-      page.getByText(/Vegan, plastic-free and zero waste/i),
+      page.getByText(/Vegan, wrapped in kraft paper and zero waste/i),
     ).toBeVisible();
     await expect(page.getByText(/Handmade cold-process soap/i)).toBeVisible();
   });

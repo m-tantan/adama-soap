@@ -75,7 +75,7 @@ export const products: Product[] = [
       withBasePath("/images/products/AdamaBundle/2.png"),
     ],
     description:
-      "Two bars. One tray. The whole ritual.\n\nThe Adama Bundle pairs two of our handmade coffee-scrub bars - Vibrant (lemongrass) and Calm (lavender) - with a handcrafted wooden soap tray made to keep them dry between showers.\n\nVibrant to wake you up in the morning. Calm to wind you down at night.\n\nBoth bars are cold-processed by hand here in Munich, made with coffee grounds we upcycle from local cafés. Vegan. Plastic-free. Nothing in here we wouldn't put on our own skin.\n\nFor yourself. Or for someone you'd give something real to.\n\nWhat's inside:\n- 1 × Vibrant soap (100g)\n- 1 × Calm soap (100g)\n- 1 × Handmade wooden soap tray\n\nFor the full ingredient lists, see the Vibrant and Calm product pages.\n\nAdama. Stay clean. Stay grounded.",
+      "Two bars. One tray. The whole ritual.\n\nThe Adama Bundle pairs two of our handmade coffee-scrub bars - Vibrant (lemongrass) and Calm (lavender) - with a handcrafted wooden soap tray made to keep them dry between showers.\n\nVibrant to wake you up in the morning. Calm to wind you down at night.\n\nBoth bars are cold-processed by hand here in Munich, made with coffee grounds we upcycle from local cafés. Vegan. Wrapped in kraft paper. Nothing in here we wouldn't put on our own skin.\n\nFor yourself. Or for someone you'd give something real to.\n\nWhat's inside:\n- 1 × Vibrant soap (100g)\n- 1 × Calm soap (100g)\n- 1 × Handmade wooden soap tray\n\nFor the full ingredient lists, see the Vibrant and Calm product pages.\n\nAdama. Stay clean. Stay grounded.",
     inStock: true,
   },
   {
@@ -153,7 +153,7 @@ export const products: Product[] = [
     ribbon: "New",
     images: [withBasePath("/images/products/ChristmasDuo/1.png")],
     description:
-      "Two bars. One box. Your choice.\n\nThe Adama Christmas Duo is a gift box with two of our handmade coffee-scrub bars, nestled in straw and ready to give. Pick any two scents - Vibrant (lemongrass), Calm (lavender), Sunny Sage (orange + sage) or Forest (cedarwood + pine) - or choose the same one twice.\n\nEvery bar is cold-processed by hand here in Munich, made with coffee grounds we upcycle from local cafés. Vegan. Plastic-free. Nothing in here we wouldn't put on our own skin.\n\nFor someone you'd give something real to. Or for yourself.\n\nWhat's inside:\n- 2 × Adama soap of your choice (100g each)\n- Gift box with straw filling\n\nFor the full ingredient lists, see each soap's product page.\n\nAdama. Stay clean. Stay grounded.",
+      "Two bars. One box. Your choice.\n\nThe Adama Christmas Duo is a gift box with two of our handmade coffee-scrub bars, nestled in straw and ready to give. Pick any two scents - Vibrant (lemongrass), Calm (lavender), Sunny Sage (orange + sage) or Forest (cedarwood + pine) - or choose the same one twice.\n\nEvery bar is cold-processed by hand here in Munich, made with coffee grounds we upcycle from local cafés. Vegan. Wrapped in kraft paper. Nothing in here we wouldn't put on our own skin.\n\nFor someone you'd give something real to. Or for yourself.\n\nWhat's inside:\n- 2 × Adama soap of your choice (100g each)\n- Gift box with straw filling\n\nFor the full ingredient lists, see each soap's product page.\n\nAdama. Stay clean. Stay grounded.",
     inStock: true,
   },
 ];
