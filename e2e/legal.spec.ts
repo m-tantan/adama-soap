@@ -78,22 +78,26 @@ test.describe("Price information", () => {
   });
 
   test("product page shows price per kg and the § 19 UStG note (DE)", async ({ page }) => {
-    await page.goto("/de/shop/calm");
+    await page.goto("/de/shop/calm", { waitUntil: "domcontentloaded" });
     await expect(page.getByText(/85,00\s€ \/ 1 kg/)).toBeVisible();
     await expect(page.getByText(/Kein Ausweis der USt\. gem\. § 19 UStG/)).toBeVisible();
     await expect(page.getByText("Inhalt: 100 g")).toBeVisible();
   });
 
-  test("Duo shows price per kg for 200 g; Bundle shows its contents", async ({ page }) => {
-    await page.goto("/de/shop/adama-christmas-duo");
+  // Product pages load PayPal's cart script; don't wait for third-party scripts.
+  test("Duo shows price per kg for 200 g", async ({ page }) => {
+    await page.goto("/de/shop/adama-christmas-duo", { waitUntil: "domcontentloaded" });
     await expect(page.getByText(/99,95\s€ \/ 1 kg/)).toBeVisible();
-    await page.goto("/de/shop/adama-bundle");
-    await expect(page.getByText(/\/ 1 kg/)).toHaveCount(0);
+  });
+
+  test("Bundle shows its contents instead of a price per kg", async ({ page }) => {
+    await page.goto("/de/shop/adama-bundle", { waitUntil: "domcontentloaded" });
     await expect(page.getByText("Inhalt: 2 × 100 g Seife + Holzschale").first()).toBeVisible();
+    await expect(page.getByText(/\/ 1 kg/)).toHaveCount(0);
   });
 
   test("product page shows net weight, price line and order notice (EN)", async ({ page }) => {
-    await page.goto("/en/shop/calm");
+    await page.goto("/en/shop/calm", { waitUntil: "domcontentloaded" });
     await expect(page.getByText(/€85\.00 \/ 1 kg/)).toBeVisible();
     await expect(page.getByText("Net weight: 100 g")).toBeVisible();
     await expect(page.getByText(/By clicking the PayPal button you place a paid order/)).toBeVisible();
