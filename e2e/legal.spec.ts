@@ -30,10 +30,20 @@ test.describe("Legal pages", () => {
     }
   }
 
-  test("Impressum no longer links to the EU ODR platform", async ({ page }) => {
+  test("Impressum has no ODR link or dispute resolution block", async ({ page }) => {
     await page.goto("/de/impressum");
-    await expect(page.getByText("Verbraucherstreitbeilegung")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Impressum" })).toBeVisible();
     await expect(page.locator('a[href*="ec.europa.eu/consumers/odr"]')).toHaveCount(0);
+    await expect(page.getByText(/Streitbeilegung/)).toHaveCount(0);
+  });
+
+  test("AGB sections are numbered § 1 to § 9 without gaps", async ({ page }) => {
+    for (const locale of ["de", "en"]) {
+      await page.goto(`/${locale}/agb`);
+      const headings = await page.locator("main h2").allInnerTexts();
+      const numbers = headings.map((h) => Number(h.match(/§\s*(\d+)/)?.[1]));
+      expect(numbers).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    }
   });
 
   test("Widerruf page offers the PDF form and the online withdrawal", async ({ page }) => {

@@ -60,10 +60,6 @@ const content = {
         ),
       },
       {
-        heading: "Verbraucherstreitbeilegung",
-        body: "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
-      },
-      {
         heading: "Haftung für Inhalte",
         body: "Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.",
       },
@@ -109,10 +105,6 @@ const content = {
             80469 Munich
           </>
         ),
-      },
-      {
-        heading: "Consumer dispute resolution",
-        body: "We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
       },
       {
         heading: "Liability for content",

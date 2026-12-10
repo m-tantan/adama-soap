@@ -1,4 +1,4 @@
-import LegalPage, { LegalLink, type LegalSection } from "@/components/LegalPage";
+import LegalPage, { LegalBody, LegalLink, type LegalSection } from "@/components/LegalPage";
 import Paragraphs from "@/components/Paragraphs";
 import { DELIVERY_TIME, LEGAL_LAST_UPDATED, SELLER } from "@/lib/legal";
 
@@ -16,9 +16,10 @@ export async function generateMetadata({
 // The German text is binding; the English text is a translation.
 // Do not change the wording except for the values in lib/legal.ts.
 
-const content: Record<"de" | "en", { title: string; sections: LegalSection[] }> = {
+const content: Record<"de" | "en", { title: string; sections: LegalSection[]; updated: string }> = {
   de: {
     title: "Allgemeine Geschäftsbedingungen (AGB)",
+    updated: `Stand: ${LEGAL_LAST_UPDATED.de}`,
     sections: [
       {
         heading: "§ 1 Geltungsbereich, Anbieter",
@@ -87,9 +88,8 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[] }> 
           />
         ),
       },
-      { heading: "§ 7 Eigentumsvorbehalt", body: "Die Ware bleibt bis zur vollständigen Bezahlung unser Eigentum." },
       {
-        heading: "§ 8 Widerrufsrecht",
+        heading: "§ 7 Widerrufsrecht",
         body: (
           <>
             Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Einzelheiten finden Sie in unserer
@@ -99,34 +99,16 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[] }> 
           </>
         ),
       },
-      { heading: "§ 9 Gewährleistung", body: "Es gilt das gesetzliche Mängelhaftungsrecht." },
+      { heading: "§ 8 Gewährleistung", body: "Es gilt das gesetzliche Mängelhaftungsrecht." },
       {
-        heading: "§ 10 Haftung",
-        body: "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.",
-      },
-      {
-        heading: "§ 11 Hinweise zu den Produkten",
+        heading: "§ 9 Hinweise zu den Produkten",
         body: "Unsere Seifen sind Naturprodukte und werden von Hand gefertigt. Kleine Abweichungen in Farbe, Form und Gewicht sind daher möglich. Die vollständigen Inhaltsstoffe stehen auf der jeweiligen Produktseite.",
-      },
-      {
-        heading: "§ 12 Verbraucherstreitbeilegung",
-        body: "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
-      },
-      {
-        heading: "§ 13 Schlussbestimmungen",
-        body: (
-          <Paragraphs
-            items={[
-              "Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Gegenüber Verbrauchern gilt diese Rechtswahl nur, soweit dadurch nicht der Schutz durch zwingende Bestimmungen des Rechts des Staates ihres gewöhnlichen Aufenthalts entzogen wird.",
-              `Stand: ${LEGAL_LAST_UPDATED.de}`,
-            ]}
-          />
-        ),
       },
     ],
   },
   en: {
     title: "Terms and Conditions",
+    updated: `Last updated: ${LEGAL_LAST_UPDATED.en}`,
     sections: [
       {
         heading: "§ 1 Scope, seller",
@@ -194,9 +176,8 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[] }> 
           />
         ),
       },
-      { heading: "§ 7 Retention of title", body: "The goods remain our property until paid in full." },
       {
-        heading: "§ 8 Right of withdrawal",
+        heading: "§ 7 Right of withdrawal",
         body: (
           <>
             Consumers have a statutory right of withdrawal. Details are in our withdrawal information at{" "}
@@ -205,29 +186,10 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[] }> 
           </>
         ),
       },
-      { heading: "§ 9 Warranty", body: "Statutory warranty rights apply." },
+      { heading: "§ 8 Warranty", body: "Statutory warranty rights apply." },
       {
-        heading: "§ 10 Liability",
-        body: "We are liable without limitation for intent and gross negligence, for injury to life, body or health, and under the German Product Liability Act. For slightly negligent breaches of essential contractual obligations, liability is limited to the foreseeable damage typical for the contract. Otherwise, liability for slight negligence is excluded.",
-      },
-      {
-        heading: "§ 11 Product notes",
+        heading: "§ 9 Product notes",
         body: "Our soaps are natural products made by hand, so small variations in colour, shape and weight are possible. Full ingredient lists are on each product page.",
-      },
-      {
-        heading: "§ 12 Consumer dispute resolution",
-        body: "We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
-      },
-      {
-        heading: "§ 13 Final provisions",
-        body: (
-          <Paragraphs
-            items={[
-              "German law applies, excluding the UN Convention on Contracts for the International Sale of Goods. For consumers, this choice of law applies only insofar as it does not remove the protection of mandatory provisions of the law of the country where they habitually reside.",
-              `Last updated: ${LEGAL_LAST_UPDATED.en}`,
-            ]}
-          />
-        ),
       },
     ],
   },
@@ -240,5 +202,11 @@ export default async function AgbPage({
 }) {
   const { locale } = await params;
   const c = locale === "de" ? content.de : content.en;
-  return <LegalPage eyebrow="Legal" title={c.title} sections={c.sections} />;
+  return (
+    <LegalPage eyebrow="Legal" title={c.title} sections={c.sections}>
+      <LegalBody>
+        <p>{c.updated}</p>
+      </LegalBody>
+    </LegalPage>
+  );
 }
