@@ -2,12 +2,20 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { useTranslations, useMessages } from "next-intl";
+import { useLocale, useTranslations, useMessages } from "next-intl";
 import { Product } from "@/types";
+import Link from "next/link";
 import PayPalAddToCartButton from "./PayPalAddToCartButton";
+import PriceInfo, { usePriceFormatter } from "./PriceInfo";
 import { getPayPalAddToCartButtonId } from "@/data/paypal-buttons";
 
 type Tab = "story" | "ingredients";
+
+const noticeLinkStyle = {
+  color: "#D7D5AC",
+  textDecoration: "underline",
+  textUnderlineOffset: "3px",
+};
 
 export default function ProductDetails({ product }: { product: Product }) {
   const [selectedImage, setSelectedImage] = useState(0);
@@ -16,6 +24,8 @@ export default function ProductDetails({ product }: { product: Product }) {
   const tProducts = useTranslations("products");
   const tRibbons = useTranslations("ribbons");
   const messages = useMessages() as any;
+  const locale = useLocale() === "de" ? "de" : "en";
+  const formatPrice = usePriceFormatter();
 
   const addToCartButtonId = getPayPalAddToCartButtonId(product.slug);
 
@@ -143,7 +153,7 @@ export default function ProductDetails({ product }: { product: Product }) {
                     color: "rgb(95, 95, 95)",
                   }}
                 >
-                  €{product.price.toFixed(2)}
+                  {formatPrice(product.price)}
                 </span>
                 <span
                   className="font-title font-bold"
@@ -153,7 +163,7 @@ export default function ProductDetails({ product }: { product: Product }) {
                     color: "rgb(237, 28, 36)",
                   }}
                 >
-                  €{product.salePrice.toFixed(2)}
+                  {formatPrice(product.salePrice)}
                 </span>
               </div>
             ) : (
@@ -165,9 +175,16 @@ export default function ProductDetails({ product }: { product: Product }) {
                   color: "#D7D5AC",
                 }}
               >
-                €{product.price.toFixed(2)}
+                {formatPrice(product.price)}
               </span>
             )}
+            <PriceInfo product={product} color="rgba(215, 213, 172, 0.8)" withLinks />
+            <p
+              className="font-body"
+              style={{ fontSize: "14px", lineHeight: "22px", color: "#D7D5AC", marginTop: "8px" }}
+            >
+              {t("netWeight")}: {product.contents ? product.contents[locale] : `${product.weightGrams} g`}
+            </p>
           </div>
 
           {localizedAvailableFrom && (
@@ -199,6 +216,23 @@ export default function ProductDetails({ product }: { product: Product }) {
           ) : (
             addToCartButtonId && (
               <div className="mb-6">
+                <p
+                  className="font-body mb-3"
+                  style={{ fontSize: "13px", lineHeight: "20px", color: "rgba(215, 213, 172, 0.8)" }}
+                >
+                  {t.rich("orderNotice", {
+                    terms: (chunks) => (
+                      <Link href={`/${locale}/agb`} style={noticeLinkStyle}>
+                        {chunks}
+                      </Link>
+                    ),
+                    withdrawal: (chunks) => (
+                      <Link href={`/${locale}/widerruf`} style={noticeLinkStyle}>
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
+                </p>
                 <PayPalAddToCartButton buttonId={addToCartButtonId} />
               </div>
             )

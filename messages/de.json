@@ -55,7 +55,14 @@
     "ecoFriendly": "Vegan, plastikfrei und Zero Waste",
     "handcraftedIn": "Handgemachte kaltgerührte Seife aus München",
     "addToCart": "In den Warenkorb",
-    "outOfStock": "Ausverkauft"
+    "outOfStock": "Ausverkauft",
+    "netWeight": "Inhalt",
+    "pricePerKg": "/ 1 kg",
+    "noVat": "Kein Ausweis der USt. gem. § 19 UStG",
+    "freeShipping": "versandkostenfrei",
+    "plusShipping": "zzgl. Versand",
+    "deliveryTime": "Lieferzeit {time}",
+    "orderNotice": "Mit Klick auf den PayPal-Button bestellen Sie zahlungspflichtig. Es gelten unsere <terms>AGB</terms>. Informationen zu Ihrem <withdrawal>Widerrufsrecht</withdrawal>."
   },
   "products": {
     "calm": {
@@ -168,13 +175,14 @@
     "privacyPolicy": "Datenschutz",
     "policies": "Richtlinien",
     "accessibilityStatement": "Barrierefreiheitserklärung",
-    "shippingPolicy": "Versandrichtlinie",
+    "shippingPolicy": "Versand",
     "termsConditions": "AGB",
-    "refundPolicy": "Rückerstattungsrichtlinie",
+    "refundPolicy": "Widerrufsbelehrung",
     "stayInTouch": "Bleiben Sie in Kontakt",
     "emailPlaceholder": "Geben Sie hier Ihre E-Mail ein",
     "newsletterConsent": "Ja, ich möchte den Newsletter abonnieren.*",
-    "subscribe": "Abonnieren"
+    "subscribe": "Abonnieren",
+    "withdrawContract": "Vertrag widerrufen"
   },
   "cookieConsent": {
     "description": "Wir verwenden Microsoft Clarity, um zu verstehen, wie Besucher unsere Website nutzen. Dies umfasst Cookies und Sitzungsaufzeichnungen.",

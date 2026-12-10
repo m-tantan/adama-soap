@@ -3,6 +3,14 @@
 import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
 
+const legalLinks = [
+  { path: "impressum", label: "legalNotice" },
+  { path: "datenschutz", label: "privacyPolicy" },
+  { path: "agb", label: "termsConditions" },
+  { path: "versand", label: "shippingPolicy" },
+  { path: "widerruf", label: "refundPolicy" },
+] as const;
+
 export default function Footer() {
   const t = useTranslations("footer");
   const locale = useLocale();
@@ -88,32 +96,43 @@ export default function Footer() {
           </div>
 
           {/* Legal */}
-          <div>
+          <nav aria-label={t("legal")}>
             <div className="space-y-2">
-              <Link
-                href={`/${locale}/impressum`}
-                className="block font-body transition-opacity duration-300 hover:opacity-70"
-                style={{
-                  fontSize: "15px",
-                  lineHeight: "24px",
-                  color: "rgb(207, 203, 192)",
-                }}
-              >
-                {t("legalNotice")}
-              </Link>
-              <Link
-                href={`/${locale}/datenschutz`}
-                className="block font-body transition-opacity duration-300 hover:opacity-70"
-                style={{
-                  fontSize: "15px",
-                  lineHeight: "24px",
-                  color: "rgb(207, 203, 192)",
-                }}
-              >
-                {t("privacyPolicy")}
-              </Link>
+              {legalLinks.map(({ path, label }) => (
+                <Link
+                  key={path}
+                  href={`/${locale}/${path}`}
+                  className="block font-body transition-opacity duration-300 hover:opacity-70"
+                  style={{
+                    fontSize: "15px",
+                    lineHeight: "24px",
+                    color: "rgb(207, 203, 192)",
+                  }}
+                >
+                  {t(label)}
+                </Link>
+              ))}
             </div>
-          </div>
+            {/* Required by § 356a BGB: visible on every page and clearly highlighted */}
+            <Link
+              href={`/${locale}/vertrag-widerrufen`}
+              className="inline-block font-button transition-opacity duration-300 hover:opacity-80"
+              style={{
+                marginTop: "20px",
+                padding: "8px 20px",
+                fontSize: "15px",
+                lineHeight: "24px",
+                fontWeight: "600",
+                color: "rgb(255, 255, 255)",
+                border: "1px solid rgb(255, 255, 255)",
+                borderRadius: "300px",
+                textDecoration: "underline",
+                textUnderlineOffset: "4px",
+              }}
+            >
+              {t("withdrawContract")}
+            </Link>
+          </nav>
         </div>
 
         {/* Newsletter Section */}

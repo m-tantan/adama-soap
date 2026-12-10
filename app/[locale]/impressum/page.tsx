@@ -1,3 +1,5 @@
+import LegalPage from "@/components/LegalPage";
+
 export async function generateMetadata({
   params,
 }: {
@@ -58,17 +60,8 @@ const content = {
         ),
       },
       {
-        heading: "Online-Streitbeilegung (§ 36 VSBG)",
-        body: (
-          <>
-            Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{" "}
-            <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="transition-opacity duration-300 hover:opacity-70" style={linkStyle}>
-              https://ec.europa.eu/consumers/odr
-            </a>
-            .<br /><br />
-            Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
-          </>
-        ),
+        heading: "Verbraucherstreitbeilegung",
+        body: "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
       },
       {
         heading: "Haftung für Inhalte",
@@ -118,17 +111,8 @@ const content = {
         ),
       },
       {
-        heading: "Online dispute resolution (§ 36 VSBG)",
-        body: (
-          <>
-            The European Commission provides a platform for online dispute resolution (ODR):{" "}
-            <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="transition-opacity duration-300 hover:opacity-70" style={linkStyle}>
-              https://ec.europa.eu/consumers/odr
-            </a>
-            .<br /><br />
-            We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board.
-          </>
-        ),
+        heading: "Consumer dispute resolution",
+        body: "We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
       },
       {
         heading: "Liability for content",
@@ -146,26 +130,5 @@ export default async function ImpressumPage({
   const { locale } = await params;
   const c = locale === "de" ? content.de : content.en;
 
-  return (
-    <main className="min-h-screen px-6 py-20" style={{ backgroundColor: "#29291F" }}>
-      <div className="max-w-2xl mx-auto">
-        <p className="font-body mb-4" style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgb(207, 203, 192)" }}>
-          {c.eyebrow}
-        </p>
-        <h1 className="font-title font-bold mb-12" style={{ fontSize: "37px", lineHeight: "1.2em", color: "#FFFFFF" }}>
-          {c.title}
-        </h1>
-        {c.sections.map((section, i) => (
-          <section key={i} className={i < c.sections.length - 1 ? "mb-10" : ""}>
-            <h2 className="font-body mb-3" style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgb(207, 203, 192)" }}>
-              {section.heading}
-            </h2>
-            <p className="font-body leading-relaxed" style={{ fontSize: "15px", color: "rgb(207, 203, 192)" }}>
-              {section.body}
-            </p>
-          </section>
-        ))}
-      </div>
-    </main>
-  );
+  return <LegalPage eyebrow={c.eyebrow} title={c.title} sections={c.sections} />;
 }

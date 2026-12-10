@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useLocale, useTranslations, useMessages } from "next-intl";
 import { Product } from "@/types";
 import { useState } from "react";
+import PriceInfo, { usePriceFormatter } from "./PriceInfo";
 
 interface ProductCardProps {
   product: Product;
@@ -16,6 +17,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const t = useTranslations("ribbons");
   const tProduct = useTranslations("product");
   const messages = useMessages() as any;
+  const formatPrice = usePriceFormatter();
   const localizedAvailableFrom =
     messages?.products?.[product.slug]?.availableFrom || product.availableFrom;
 
@@ -122,7 +124,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                 color: "rgb(95, 95, 95)",
               }}
             >
-              €{product.price.toFixed(2)}
+              {formatPrice(product.price)}
             </span>
             <span
               className="font-heading"
@@ -132,7 +134,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                 fontWeight: "700",
               }}
             >
-              €{product.salePrice.toFixed(2)}
+              {formatPrice(product.salePrice)}
             </span>
           </>
         ) : (
@@ -144,10 +146,12 @@ export default function ProductCard({ product }: ProductCardProps) {
               fontWeight: "700",
             }}
           >
-            €{product.price.toFixed(2)}
+            {formatPrice(product.price)}
           </span>
         )}
       </div>
+
+      <PriceInfo product={product} color="rgb(95, 95, 95)" />
 
       {localizedAvailableFrom && (
         <p

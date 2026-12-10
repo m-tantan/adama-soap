@@ -55,7 +55,14 @@
     "ecoFriendly": "Vegan, plastic-free and zero waste",
     "handcraftedIn": "Handmade cold-process soap from Munich, Germany",
     "addToCart": "Add to Cart",
-    "outOfStock": "Out of Stock"
+    "outOfStock": "Out of Stock",
+    "netWeight": "Net weight",
+    "pricePerKg": "/ 1 kg",
+    "noVat": "No VAT shown (small business, § 19 UStG)",
+    "freeShipping": "free shipping",
+    "plusShipping": "plus shipping",
+    "deliveryTime": "Delivery {time}",
+    "orderNotice": "By clicking the PayPal button you place a paid order. Our <terms>Terms & Conditions</terms> apply. Information on your <withdrawal>right of withdrawal</withdrawal>."
   },
   "products": {
     "calm": {
@@ -168,13 +175,14 @@
     "privacyPolicy": "Privacy Policy",
     "policies": "Policies",
     "accessibilityStatement": "Accessibility Statement",
-    "shippingPolicy": "Shipping Policy",
+    "shippingPolicy": "Shipping",
     "termsConditions": "Terms & Conditions",
-    "refundPolicy": "Refund Policy",
+    "refundPolicy": "Right of withdrawal",
     "stayInTouch": "Stay in Touch",
     "emailPlaceholder": "Enter your email here",
     "newsletterConsent": "Yes, subscribe me to your newsletter.*",
-    "subscribe": "Subscribe"
+    "subscribe": "Subscribe",
+    "withdrawContract": "Withdraw from contract"
   },
   "cookieConsent": {
     "description": "We use Microsoft Clarity to understand how visitors use our site. This involves cookies and session recordings.",

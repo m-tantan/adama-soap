@@ -7,6 +7,7 @@ export const products: Product[] = [
     name: "Calm",
     slug: "calm",
     price: 8.5,
+    weightGrams: 100,
     images: [
       withBasePath("/images/products/Calm/10.png"),
       withBasePath("/images/products/Calm/11.png"),
@@ -33,6 +34,7 @@ export const products: Product[] = [
     name: "Sunny Sage",
     slug: "sunny-sage",
     price: 8.5,
+    weightGrams: 100,
     images: [
       withBasePath("/images/products/SunnySage/1.jpg"),
       withBasePath("/images/products/SunnySage/2.png"),
@@ -62,6 +64,11 @@ export const products: Product[] = [
     name: "Adama Bundle",
     slug: "adama-bundle",
     price: 22.99,
+    weightGrams: 200,
+    contents: {
+      de: "2 × 100 g Seife + Holzschale",
+      en: "2 × 100 g soap + wooden tray",
+    },
     ribbon: "Special Offer",
     images: [
       withBasePath("/images/products/AdamaBundle/1.png"),
@@ -76,6 +83,7 @@ export const products: Product[] = [
     name: "Vibrant",
     slug: "vibrant-lemon-grass",
     price: 8.5,
+    weightGrams: 100,
     ribbon: "New",
     images: [
       withBasePath("/images/products/VibrantLemonGrass/1.png"),
@@ -110,6 +118,7 @@ export const products: Product[] = [
     name: "Forest",
     slug: "forest",
     price: 8.5,
+    weightGrams: 100,
     ribbon: "New",
     images: [
       withBasePath("/images/products/Forest/4.png"),
@@ -140,6 +149,7 @@ export const products: Product[] = [
     name: "Adama Christmas Duo",
     slug: "adama-christmas-duo",
     price: 19.99,
+    weightGrams: 200,
     ribbon: "New",
     images: [withBasePath("/images/products/ChristmasDuo/1.png")],
     description:

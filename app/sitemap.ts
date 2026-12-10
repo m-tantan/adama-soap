@@ -11,14 +11,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   // Static pages per locale
-  const staticPages = ["", "/shop", "/about"];
+  const staticPages = [
+    "",
+    "/shop",
+    "/about",
+    "/impressum",
+    "/datenschutz",
+    "/agb",
+    "/versand",
+    "/widerruf",
+    "/vertrag-widerrufen",
+  ];
   for (const locale of locales) {
     for (const page of staticPages) {
       entries.push({
         url: `${baseUrl}/${locale}${page}/`,
         lastModified: now,
         changeFrequency: page === "" ? "weekly" : "monthly",
-        priority: page === "" ? 1.0 : 0.8,
+        priority: page === "" ? 1.0 : page === "/shop" || page === "/about" ? 0.8 : 0.3,
       });
     }
   }

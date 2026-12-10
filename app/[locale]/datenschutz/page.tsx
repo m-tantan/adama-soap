@@ -1,3 +1,5 @@
+import LegalPage from "@/components/LegalPage";
+
 export async function generateMetadata({
   params,
 }: {
@@ -105,7 +107,26 @@ const content = {
         body: "Wenn Sie uns per E-Mail kontaktieren, speichern wir Ihre Angaben zur Bearbeitung Ihrer Anfrage. Diese Daten werden nicht ohne Ihre Einwilligung weitergegeben und nach Abschluss der Anfrage gelöscht, sofern keine Aufbewahrungspflicht besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.",
       },
       {
-        heading: "7. Ihre Rechte",
+        heading: "7. Online-Widerruf",
+        body: "Wenn Sie über die Funktion „Vertrag widerrufen“ einen Widerruf erklären, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse, Angaben zur Bestellung und den Zeitpunkt des Eingangs, um den Widerruf zu bearbeiten und Ihnen die gesetzlich vorgeschriebene Eingangsbestätigung zu senden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO (rechtliche Verpflichtung, § 356a BGB) sowie Art. 6 Abs. 1 lit. b DSGVO. Die Daten speichern wir, solange dies für die Abwicklung und gesetzliche Aufbewahrungspflichten erforderlich ist.",
+      },
+      {
+        heading: "8. E-Mail-Versand",
+        body: (
+          <>
+            Für den Versand von Eingangs- und Bestellbestätigungen nutzen wir Resend, Inc., USA.
+            Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
+            Die Datenübertragung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework (Art. 45 DSGVO)
+            sowie ergänzend der EU-Standardvertragsklauseln.
+            Weitere Informationen:{" "}
+            <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="transition-opacity duration-300 hover:opacity-70" style={linkStyle}>
+              Resend Datenschutzerklärung
+            </a>
+          </>
+        ),
+      },
+      {
+        heading: "9. Ihre Rechte",
         body: (
           <>
             Sie haben das Recht auf:<br /><br />
@@ -130,8 +151,8 @@ const content = {
         ),
       },
       {
-        heading: "8. Aktualität",
-        body: "Diese Datenschutzerklärung hat den Stand März 2026 und kann bei Änderungen unseres Angebots aktualisiert werden.",
+        heading: "10. Aktualität",
+        body: "Diese Datenschutzerklärung hat den Stand Dezember 2026 und kann bei Änderungen unseres Angebots aktualisiert werden.",
       },
     ],
   },
@@ -224,7 +245,26 @@ const content = {
         body: "If you contact us by email, we store your details to process your enquiry. This data will not be passed on without your consent and will be deleted once the enquiry is resolved, unless a retention obligation applies. The legal basis is Art. 6(1)(f) GDPR.",
       },
       {
-        heading: "7. Your rights",
+        heading: "7. Online withdrawal",
+        body: "If you declare a withdrawal using the “Withdraw from contract” function, we process your name, your email address, details of your order and the time of receipt in order to handle the withdrawal and send you the legally required acknowledgement of receipt. The legal basis is Art. 6(1)(c) GDPR (legal obligation, § 356a BGB) and Art. 6(1)(b) GDPR. We store the data for as long as is necessary for processing and to meet statutory retention obligations.",
+      },
+      {
+        heading: "8. Sending emails",
+        body: (
+          <>
+            We use Resend, Inc., USA, to send acknowledgements of receipt and order confirmations.
+            A data processing agreement pursuant to Art. 28 GDPR has been concluded with the provider.
+            Data transfer to the USA is based on the EU-US Data Privacy Framework (Art. 45 GDPR)
+            and, in addition, the EU Standard Contractual Clauses.
+            More information:{" "}
+            <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="transition-opacity duration-300 hover:opacity-70" style={linkStyle}>
+              Resend Privacy Policy
+            </a>
+          </>
+        ),
+      },
+      {
+        heading: "9. Your rights",
         body: (
           <>
             You have the right to:<br /><br />
@@ -249,8 +289,8 @@ const content = {
         ),
       },
       {
-        heading: "8. Last updated",
-        body: "This privacy policy was last updated in March 2026 and may be revised as our services evolve.",
+        heading: "10. Last updated",
+        body: "This privacy policy was last updated in December 2026 and may be revised as our services evolve.",
       },
     ],
   },
@@ -264,26 +304,5 @@ export default async function DatenschutzPage({
   const { locale } = await params;
   const c = locale === "de" ? content.de : content.en;
 
-  return (
-    <main className="min-h-screen px-6 py-20" style={{ backgroundColor: "#29291F" }}>
-      <div className="max-w-2xl mx-auto">
-        <p className="font-body mb-4" style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgb(207, 203, 192)" }}>
-          {c.eyebrow}
-        </p>
-        <h1 className="font-title font-bold mb-12" style={{ fontSize: "37px", lineHeight: "1.2em", color: "#FFFFFF" }}>
-          {c.title}
-        </h1>
-        {c.sections.map((section, i) => (
-          <section key={i} className={i < c.sections.length - 1 ? "mb-10" : ""}>
-            <h2 className="font-body mb-3" style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgb(207, 203, 192)" }}>
-              {section.heading}
-            </h2>
-            <p className="font-body leading-relaxed" style={{ fontSize: "15px", color: "rgb(207, 203, 192)" }}>
-              {section.body}
-            </p>
-          </section>
-        ))}
-      </div>
-    </main>
-  );
+  return <LegalPage eyebrow={c.eyebrow} title={c.title} sections={c.sections} />;
 }

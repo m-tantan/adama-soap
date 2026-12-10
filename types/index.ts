@@ -10,6 +10,13 @@ export interface Product {
   inStock: boolean;
   ingredients?: string[];
   availableFrom?: string;
+  /** Net weight of soap in grams; used for the price per kg (Grundpreis). */
+  weightGrams: number;
+  /**
+   * Set for mixed sets (e.g. soap + tray): shown instead of the plain net weight,
+   * and no price per kg is shown because part of the price is not soap.
+   */
+  contents?: { de: string; en: string };
 }
 
 export interface CartItem {
