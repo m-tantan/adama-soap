@@ -20,6 +20,8 @@ export default function DiscoverSoaps() {
 
   return (
     <section
+      id="shop"
+      className="scroll-mt-24"
       style={{
         paddingTop: "64px",
         paddingBottom: "64px",

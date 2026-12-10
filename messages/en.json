@@ -22,6 +22,7 @@
   "shop": {
     "title": "Shop",
     "pageTitle": "Our Soaps",
+    "close": "Close shop",
     "exploreShop": "Explore shop",
     "price": "Price"
   },
