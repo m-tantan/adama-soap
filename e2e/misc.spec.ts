@@ -19,7 +19,7 @@ test.describe("Responsive - Mobile viewport", () => {
   });
 
   test("product detail page is readable on mobile", async ({ page }) => {
-    await page.goto("/en/shop/calm");
+    await page.goto("/en/shop/calm", { waitUntil: "domcontentloaded" });
     await expect(
       page.getByRole("heading", { name: /Calm/i }),
     ).toBeVisible();
@@ -115,7 +115,7 @@ test.describe("SEO & Meta", () => {
   });
 
   test("Product page has product name in title", async ({ page }) => {
-    await page.goto("/en/shop/calm");
+    await page.goto("/en/shop/calm", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveTitle(/Calm/i);
   });
 });
