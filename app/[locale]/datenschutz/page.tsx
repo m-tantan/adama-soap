@@ -107,27 +107,7 @@ const content = {
         body: "Wenn Sie uns per E-Mail kontaktieren, speichern wir Ihre Angaben zur Bearbeitung Ihrer Anfrage. Diese Daten werden nicht ohne Ihre Einwilligung weitergegeben und nach Abschluss der Anfrage gelöscht, sofern keine Aufbewahrungspflicht besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.",
       },
       {
-        heading: "7. Online-Widerruf",
-        body: "Wenn Sie über die Funktion „Vertrag widerrufen“ einen Widerruf erklären, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse, Angaben zur Bestellung und den Zeitpunkt des Eingangs, um den Widerruf zu bearbeiten und Ihnen die gesetzlich vorgeschriebene Eingangsbestätigung zu senden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO (rechtliche Verpflichtung, § 356a BGB) sowie Art. 6 Abs. 1 lit. b DSGVO. Die Daten speichern wir, solange dies für die Abwicklung und gesetzliche Aufbewahrungspflichten erforderlich ist.",
-      },
-      {
-        heading: "8. E-Mail-Versand",
-        body: (
-          <>
-            Eingangs- und Bestellbestätigungen versenden wir über unser E-Mail-Postfach bei Gmail, einem Dienst der
-            Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei werden Ihr Name, Ihre
-            E-Mail-Adresse und der Inhalt der Nachricht bei Google verarbeitet. Eine Übermittlung an die Google LLC
-            in den USA ist möglich; sie erfolgt auf Grundlage des EU-US Data Privacy Framework (Art. 45 DSGVO).
-            Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und c DSGVO.
-            Weitere Informationen:{" "}
-            <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer" className="transition-opacity duration-300 hover:opacity-70" style={linkStyle}>
-              Google Datenschutzerklärung
-            </a>
-          </>
-        ),
-      },
-      {
-        heading: "9. Ihre Rechte",
+        heading: "7. Ihre Rechte",
         body: (
           <>
             Sie haben das Recht auf:<br /><br />
@@ -152,7 +132,7 @@ const content = {
         ),
       },
       {
-        heading: "10. Aktualität",
+        heading: "8. Aktualität",
         body: "Diese Datenschutzerklärung hat den Stand Dezember 2026 und kann bei Änderungen unseres Angebots aktualisiert werden.",
       },
     ],
@@ -246,27 +226,7 @@ const content = {
         body: "If you contact us by email, we store your details to process your enquiry. This data will not be passed on without your consent and will be deleted once the enquiry is resolved, unless a retention obligation applies. The legal basis is Art. 6(1)(f) GDPR.",
       },
       {
-        heading: "7. Online withdrawal",
-        body: "If you declare a withdrawal using the “Withdraw from contract” function, we process your name, your email address, details of your order and the time of receipt in order to handle the withdrawal and send you the legally required acknowledgement of receipt. The legal basis is Art. 6(1)(c) GDPR (legal obligation, § 356a BGB) and Art. 6(1)(b) GDPR. We store the data for as long as is necessary for processing and to meet statutory retention obligations.",
-      },
-      {
-        heading: "8. Sending emails",
-        body: (
-          <>
-            We send acknowledgements of receipt and order confirmations from our email account at Gmail, a service
-            of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Your name, email address and
-            the content of the message are processed by Google. Data may be transferred to Google LLC in the USA;
-            such transfers are based on the EU-US Data Privacy Framework (Art. 45 GDPR).
-            The legal basis is Art. 6(1)(b) and (c) GDPR.
-            More information:{" "}
-            <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer" className="transition-opacity duration-300 hover:opacity-70" style={linkStyle}>
-              Google Privacy Policy
-            </a>
-          </>
-        ),
-      },
-      {
-        heading: "9. Your rights",
+        heading: "7. Your rights",
         body: (
           <>
             You have the right to:<br /><br />
@@ -291,7 +251,7 @@ const content = {
         ),
       },
       {
-        heading: "10. Last updated",
+        heading: "8. Last updated",
         body: "This privacy policy was last updated in December 2026 and may be revised as our services evolve.",
       },
     ],

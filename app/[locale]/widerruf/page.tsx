@@ -1,13 +1,12 @@
 import Link from "next/link";
 import LegalPage, {
-  LegalLink,
   legalButtonStyle,
   legalLinkClass,
   legalSecondaryButtonStyle,
   type LegalSection,
 } from "@/components/LegalPage";
 import Paragraphs from "@/components/Paragraphs";
-import { RETURN_ADDRESS, SELLER, withdrawalUrl } from "@/lib/legal";
+import { RETURN_ADDRESS, SELLER } from "@/lib/legal";
 
 export async function generateMetadata({
   params,
@@ -20,8 +19,8 @@ export async function generateMetadata({
     : { title: "Right of withdrawal | Adama Soaps", description: "Right of withdrawal and model withdrawal form – Adama GbR" };
 }
 
-// Statutory model text (Anlage 1 zu Art. 246a § 1 Abs. 2 Satz 2 EGBGB), including the
-// block for the online withdrawal function (§ 356a BGB). The German text is binding.
+// Statutory model text (Anlage 1 zu Art. 246a § 1 Abs. 2 Satz 2 EGBGB). The German text is binding.
+// Withdrawals are made by email or letter; there is no online withdrawal function.
 // Do not change the wording except for the values in lib/legal.ts.
 
 const sellerDe = `${SELLER.name}, ${SELLER.owners}, ${SELLER.street}, ${SELLER.postcode} ${SELLER.city.de}, E-Mail: ${SELLER.email}`;
@@ -56,13 +55,6 @@ const content: Record<
               "Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.",
               "Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen haben bzw. hat.",
               `Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (${sellerDe}) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.`,
-              <>
-                Sie können Ihr Widerrufsrecht auch online unter{" "}
-                <LegalLink href="/de/vertrag-widerrufen">{withdrawalUrl("de")}</LegalLink> (Schaltfläche „Vertrag
-                widerrufen“ im Seitenfuß jeder Seite) ausüben. Wenn Sie diese Online-Funktion nutzen, übermitteln wir
-                Ihnen auf einem dauerhaften Datenträger (z. B. durch eine E-Mail) unverzüglich eine Eingangsbestätigung
-                mit Informationen zum Inhalt der Widerrufserklärung sowie dem Datum und der Uhrzeit ihres Eingangs.
-              </>,
               "Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.",
             ]}
           />
@@ -122,13 +114,6 @@ const content: Record<
               "You have the right to withdraw from this contract within fourteen days without giving any reason.",
               "The withdrawal period will expire after fourteen days from the day on which you acquire, or a third party other than the carrier and indicated by you acquires, physical possession of the goods.",
               `To exercise the right of withdrawal, you must inform us (${sellerEn}) of your decision to withdraw from this contract by an unequivocal statement (e.g. a letter sent by post or an email). You may use the attached model withdrawal form, but it is not obligatory.`,
-              <>
-                You can also exercise your right of withdrawal online at{" "}
-                <LegalLink href="/en/vertrag-widerrufen">{withdrawalUrl("en")}</LegalLink> (“Withdraw from contract”
-                button in the footer of every page). If you use this online function, we will send you an
-                acknowledgement of receipt on a durable medium (e.g. by email) without delay, stating the content of your
-                withdrawal and the date and time it was received.
-              </>,
               "To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.",
             ]}
           />

@@ -25,16 +25,11 @@ export const FREE_SHIPPING = true;
 // Date the legal texts went live, shown as "Stand" / "Last updated".
 export const LEGAL_LAST_UPDATED = { de: "10. Dezember 2026", en: "10 December 2026" } as const;
 
-export const SITE_URL = "https://www.adamasoaps.com";
 
 export type Locale = "de" | "en";
 
 export function asLocale(locale: string): Locale {
   return locale === "de" ? "de" : "en";
-}
-
-export function withdrawalUrl(locale: Locale) {
-  return `${SITE_URL}/${locale}/vertrag-widerrufen`;
 }
 
 /** 8.5 → "8,50 €" in German, "€8.50" in English. */

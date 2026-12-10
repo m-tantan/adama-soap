@@ -105,57 +105,30 @@ test.describe("Price information", () => {
   });
 });
 
-test.describe("Online withdrawal (Vertrag widerrufen)", () => {
-  test("two-step form submits and shows the receipt time", async ({ page }) => {
-    let sent: Record<string, unknown> | null = null;
-    await page.route("**/api/withdrawal", async (route) => {
-      sent = route.request().postDataJSON();
-      await route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({ receivedDate: "10.12.2026", receivedTime: "14:32", email: "erika@example.com" }),
-      });
-    });
-
+test.describe("Withdrawal by email (Vertrag widerrufen)", () => {
+  test("German page asks customers to email us, with a pre-filled email", async ({ page }) => {
     await page.goto("/de/vertrag-widerrufen");
-    await page.getByLabel("Ihr Name").fill("Erika Mustermann");
-    await page.getByLabel("E-Mail-Adresse für die Eingangsbestätigung").fill("erika@example.com");
-    await page.getByLabel("Bestelldatum").fill("2026-12-05");
-    await page.getByRole("button", { name: "Weiter" }).click();
-
-    // Review step: data read-only, separate confirm button
-    await expect(page.getByText("Erika Mustermann")).toBeVisible();
-    await expect(page.getByText("gesamte Bestellung", { exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Widerruf bestätigen" }).click();
-
-    await expect(page.getByText(/am 10\.12\.2026 um 14:32 Uhr bei uns eingegangen/)).toBeVisible();
-    expect(sent).toMatchObject({ locale: "de", name: "Erika Mustermann", orderDate: "2026-12-05" });
+    await expect(page.getByText(/schreiben Sie uns bitte eine E-Mail an/)).toBeVisible();
+    const button = page.getByRole("link", { name: "E-Mail schreiben" });
+    const href = (await button.getAttribute("href")) ?? "";
+    expect(href.startsWith("mailto:adamasoaps@gmail.com?subject=Widerruf")).toBe(true);
+    expect(decodeURIComponent(href)).toContain("Hiermit widerrufe ich den von mir abgeschlossenen Vertrag");
+    // No online form any more
+    await expect(page.locator("main form")).toHaveCount(0);
   });
 
-  test("required fields block the first step", async ({ page }) => {
+  test("English page has the email button", async ({ page }) => {
     await page.goto("/en/vertrag-widerrufen");
-    await page.getByRole("button", { name: "Continue" }).click();
-    await expect(page.getByRole("button", { name: "Confirm withdrawal" })).toHaveCount(0);
-  });
-
-  test("shows an email fallback when sending fails", async ({ page }) => {
-    await page.route("**/api/withdrawal", (route) =>
-      route.fulfill({ status: 502, contentType: "application/json", body: '{"error":"email_failed"}' }),
+    await expect(page.getByRole("link", { name: "Write an email" })).toHaveAttribute(
+      "href",
+      /^mailto:adamasoaps@gmail\.com\?subject=Withdrawal/,
     );
-    await page.goto("/en/vertrag-widerrufen");
-    await page.getByLabel("Your name").fill("Jane Doe");
-    await page.getByLabel("Email address for the acknowledgement of receipt").fill("jane@example.com");
-    await page.getByLabel("Order date").fill("2026-12-01");
-    await page.getByRole("button", { name: "Continue" }).click();
-    await page.getByRole("button", { name: "Confirm withdrawal" }).click();
-    await expect(page.getByText(/could not be sent just now/)).toBeVisible();
-    await expect(page.getByRole("link", { name: "adamasoaps@gmail.com" })).toBeVisible();
   });
 
-  test("API rejects a request without the required fields", async ({ request }) => {
-    const res = await request.post("/api/withdrawal", {
-      data: { locale: "de" },
-      headers: { "x-forwarded-for": "203.0.113.7" },
-    });
-    expect(res.status()).toBe(400);
+  test("legal texts no longer promise an online withdrawal function", async ({ page }) => {
+    await page.goto("/de/widerruf");
+    await expect(page.getByText(/auch online unter/)).toHaveCount(0);
+    await page.goto("/de/agb");
+    await expect(page.getByText(/auch online über die Schaltfläche/)).toHaveCount(0);
   });
 });
