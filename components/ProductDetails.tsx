@@ -216,8 +216,9 @@ export default function ProductDetails({ product }: { product: Product }) {
           ) : (
             addToCartButtonId && (
               <div className="mb-6">
+                <PayPalAddToCartButton buttonId={addToCartButtonId} />
                 <p
-                  className="font-body mb-3"
+                  className="font-body mt-3"
                   style={{ fontSize: "13px", lineHeight: "20px", color: "rgba(215, 213, 172, 0.8)" }}
                 >
                   {t.rich("orderNotice", {
@@ -233,7 +234,6 @@ export default function ProductDetails({ product }: { product: Product }) {
                     ),
                   })}
                 </p>
-                <PayPalAddToCartButton buttonId={addToCartButtonId} />
               </div>
             )
           )}

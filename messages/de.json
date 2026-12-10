@@ -62,7 +62,7 @@
     "freeShipping": "versandkostenfrei",
     "plusShipping": "zzgl. Versand",
     "deliveryTime": "Lieferzeit {time}",
-    "orderNotice": "Mit Klick auf den PayPal-Button bestellen Sie zahlungspflichtig. Es gelten unsere <terms>AGB</terms>. Informationen zu Ihrem <withdrawal>Widerrufsrecht</withdrawal>."
+    "orderNotice": "Ihre Bestellung schließen Sie im Warenkorb über PayPal zahlungspflichtig ab. Es gelten unsere <terms>AGB</terms>. Informationen zu Ihrem <withdrawal>Widerrufsrecht</withdrawal>."
   },
   "products": {
     "calm": {

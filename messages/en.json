@@ -62,7 +62,7 @@
     "freeShipping": "free shipping",
     "plusShipping": "plus shipping",
     "deliveryTime": "Delivery {time}",
-    "orderNotice": "By clicking the PayPal button you place a paid order. Our <terms>Terms & Conditions</terms> apply. Information on your <withdrawal>right of withdrawal</withdrawal>."
+    "orderNotice": "You complete your paid order in the cart via PayPal. Our <terms>Terms & Conditions</terms> apply. Information on your <withdrawal>right of withdrawal</withdrawal>."
   },
   "products": {
     "calm": {
