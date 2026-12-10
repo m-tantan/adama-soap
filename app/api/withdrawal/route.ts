@@ -1,21 +1,26 @@
 import { NextResponse } from "next/server";
+import nodemailer, { type Transporter } from "nodemailer";
 import { RETURN_ADDRESS, SELLER } from "@/lib/legal";
 import { formatOrderDate, withdrawalSchema, type Withdrawal, type WithdrawalReceipt } from "@/lib/withdrawal";
 
 // Online withdrawal function (§ 356a BGB).
 // Sends an acknowledgement of receipt to the customer (email 1) and a copy to us
-// (email 2). Nothing is stored: the emails are the record.
+// (email 2) from our own Gmail account. Nothing is stored: the emails are the
+// record, and both stay in the Gmail "Sent" folder.
 //
 // Environment variables (Vercel):
-//   RESEND_API_KEY        required, from resend.com
-//   RESEND_FROM           sender, e.g. "Adama Soaps <widerruf@adamasoaps.com>" once
-//                         the domain is verified in Resend
-//   WITHDRAWAL_NOTIFY_TO  where our copy goes (default: adamasoaps@gmail.com)
+//   GMAIL_APP_PASSWORD    required: a Google app password for adamasoaps@gmail.com
+//                         (Google account → Security → 2-Step Verification → App passwords)
+//   GMAIL_USER            optional, defaults to adamasoaps@gmail.com
+//   WITHDRAWAL_NOTIFY_TO  optional, where our copy goes (default: adamasoaps@gmail.com)
+//   SMTP_HOST, SMTP_PORT  optional, default smtp.gmail.com:465 (only for testing)
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const RESEND_API_URL = process.env.RESEND_API_URL || "https://api.resend.com/emails";
+const GMAIL_USER = process.env.GMAIL_USER || SELLER.email;
+const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
+const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
 const NOTIFY_TO = process.env.WITHDRAWAL_NOTIFY_TO || SELLER.email;
 
 // Simple per-instance rate limit against spam: 5 submissions per IP per 10 minutes.
@@ -148,25 +153,31 @@ function ownerEmail(w: Withdrawal, ts: ReturnType<typeof berlinTimestamp>) {
   };
 }
 
-async function sendEmail(to: string, subject: string, text: string, replyTo: string) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) throw new Error("RESEND_API_KEY is not set");
-  const res = await fetch(RESEND_API_URL, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.RESEND_FROM || "Adama Soaps <onboarding@resend.dev>",
-      to: [to],
-      reply_to: replyTo,
-      subject,
-      text,
-      html: textToHtml(text),
-    }),
-    signal: AbortSignal.timeout(15_000),
+let transporter: Transporter | null = null;
+
+function getTransporter() {
+  const pass = process.env.GMAIL_APP_PASSWORD;
+  if (!pass) throw new Error("GMAIL_APP_PASSWORD is not set");
+  transporter ??= nodemailer.createTransport({
+    host: SMTP_HOST,
+    port: SMTP_PORT,
+    secure: SMTP_PORT === 465,
+    auth: { user: GMAIL_USER, pass },
+    connectionTimeout: 10_000,
+    socketTimeout: 15_000,
   });
-  if (!res.ok) {
-    throw new Error(`Resend responded ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  }
+  return transporter;
+}
+
+async function sendEmail(to: string, subject: string, text: string, replyTo: string) {
+  await getTransporter().sendMail({
+    from: { name: "Adama Soaps", address: GMAIL_USER },
+    to,
+    replyTo,
+    subject,
+    text,
+    html: textToHtml(text),
+  });
 }
 
 export async function POST(request: Request) {

@@ -11,11 +11,20 @@ const optionalText = (max: number) =>
     .optional()
     .transform((v) => (v ? v : undefined));
 
+// Single-line fields end up in email subjects: collapse line breaks and tabs.
+const singleLine = (max: number) =>
+  z
+    .string()
+    .max(max)
+    .transform((v) => v.replace(/\s+/g, " ").trim());
+
 export const withdrawalSchema = z.object({
   locale: z.enum(["de", "en"]),
-  name: z.string().trim().min(1).max(200),
+  name: singleLine(200).pipe(z.string().min(1)),
   email: z.string().trim().max(254).pipe(z.email()),
-  orderRef: optionalText(200),
+  orderRef: singleLine(200)
+    .optional()
+    .transform((v) => (v ? v : undefined)),
   orderDate: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)

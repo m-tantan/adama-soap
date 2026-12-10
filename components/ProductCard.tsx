@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useLocale, useTranslations, useMessages } from "next-intl";
 import { Product } from "@/types";
 import { useState } from "react";
-import PriceInfo, { usePriceFormatter } from "./PriceInfo";
+import { usePriceFormatter } from "./PriceInfo";
 
 interface ProductCardProps {
   product: Product;
@@ -150,8 +150,6 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
         )}
       </div>
-
-      <PriceInfo product={product} color="rgb(95, 95, 95)" />
 
       {localizedAvailableFrom && (
         <p

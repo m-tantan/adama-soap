@@ -114,13 +114,14 @@ const content = {
         heading: "8. E-Mail-Versand",
         body: (
           <>
-            Für den Versand von Eingangs- und Bestellbestätigungen nutzen wir Resend, Inc., USA.
-            Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
-            Die Datenübertragung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework (Art. 45 DSGVO)
-            sowie ergänzend der EU-Standardvertragsklauseln.
+            Eingangs- und Bestellbestätigungen versenden wir über unser E-Mail-Postfach bei Gmail, einem Dienst der
+            Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei werden Ihr Name, Ihre
+            E-Mail-Adresse und der Inhalt der Nachricht bei Google verarbeitet. Eine Übermittlung an die Google LLC
+            in den USA ist möglich; sie erfolgt auf Grundlage des EU-US Data Privacy Framework (Art. 45 DSGVO).
+            Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und c DSGVO.
             Weitere Informationen:{" "}
-            <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="transition-opacity duration-300 hover:opacity-70" style={linkStyle}>
-              Resend Datenschutzerklärung
+            <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer" className="transition-opacity duration-300 hover:opacity-70" style={linkStyle}>
+              Google Datenschutzerklärung
             </a>
           </>
         ),
@@ -252,13 +253,14 @@ const content = {
         heading: "8. Sending emails",
         body: (
           <>
-            We use Resend, Inc., USA, to send acknowledgements of receipt and order confirmations.
-            A data processing agreement pursuant to Art. 28 GDPR has been concluded with the provider.
-            Data transfer to the USA is based on the EU-US Data Privacy Framework (Art. 45 GDPR)
-            and, in addition, the EU Standard Contractual Clauses.
+            We send acknowledgements of receipt and order confirmations from our email account at Gmail, a service
+            of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Your name, email address and
+            the content of the message are processed by Google. Data may be transferred to Google LLC in the USA;
+            such transfers are based on the EU-US Data Privacy Framework (Art. 45 GDPR).
+            The legal basis is Art. 6(1)(b) and (c) GDPR.
             More information:{" "}
-            <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="transition-opacity duration-300 hover:opacity-70" style={linkStyle}>
-              Resend Privacy Policy
+            <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer" className="transition-opacity duration-300 hover:opacity-70" style={linkStyle}>
+              Google Privacy Policy
             </a>
           </>
         ),

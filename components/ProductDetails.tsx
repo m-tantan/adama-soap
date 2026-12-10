@@ -178,7 +178,7 @@ export default function ProductDetails({ product }: { product: Product }) {
                 {formatPrice(product.price)}
               </span>
             )}
-            <PriceInfo product={product} color="rgba(215, 213, 172, 0.8)" withLinks />
+            <PriceInfo product={product} color="rgba(215, 213, 172, 0.8)" />
             <p
               className="font-body"
               style={{ fontSize: "14px", lineHeight: "22px", color: "#D7D5AC", marginTop: "8px" }}

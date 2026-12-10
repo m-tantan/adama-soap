@@ -6,22 +6,15 @@ import type { Product } from "@/types";
 import { DELIVERY_TIME, FREE_SHIPPING, asLocale, formatPrice, pricePerKg } from "@/lib/legal";
 
 /**
- * Legally required line under a price: price per kg (Grundpreis, PAngV),
+ * Line under the price on the product page: price per kg (Grundpreis, PAngV),
  * the § 19 UStG note, shipping and delivery time.
- *
- * Inside a link (shop cards, carousel) pass `withLinks={false}`: a link
- * cannot sit inside another link.
  */
 export default function PriceInfo({
   product,
   color,
-  withLinks = false,
-  align = "left",
 }: {
   product: Product;
   color: string;
-  withLinks?: boolean;
-  align?: "left" | "center";
 }) {
   const locale = asLocale(useLocale());
   const t = useTranslations("product");
@@ -41,20 +34,16 @@ export default function PriceInfo({
   return (
     <p
       className="font-body"
-      style={{ fontSize: "12px", lineHeight: "18px", color, marginTop: "4px", textAlign: align }}
+      style={{ fontSize: "12px", lineHeight: "18px", color, marginTop: "4px" }}
     >
       {parts.join(" · ")} ·{" "}
-      {withLinks ? (
-        <Link
-          href={`/${locale}/versand`}
-          className="transition-opacity duration-300 hover:opacity-70"
-          style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
-        >
-          {shippingText}
-        </Link>
-      ) : (
-        shippingText
-      )}{" "}
+      <Link
+        href={`/${locale}/versand`}
+        className="transition-opacity duration-300 hover:opacity-70"
+        style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
+      >
+        {shippingText}
+      </Link>{" "}
       · {delivery}
     </p>
   );

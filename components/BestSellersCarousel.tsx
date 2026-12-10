@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useLocale, useTranslations } from "next-intl";
 import { Product } from "@/types";
-import PriceInfo, { usePriceFormatter } from "./PriceInfo";
+import { usePriceFormatter } from "./PriceInfo";
 
 interface BestSellersCarouselProps {
   products: Product[];
@@ -161,7 +161,6 @@ export default function BestSellersCarousel({
                     </div>
                   )}
                 </div>
-                <PriceInfo product={product} color="rgba(245, 245, 220, 0.75)" align="center" />
               </div>
             </div>
           </Link>

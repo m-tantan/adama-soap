@@ -70,15 +70,26 @@ test.describe("Footer legal links", () => {
 });
 
 test.describe("Price information", () => {
-  test("shop cards show price per kg and the § 19 UStG note (DE)", async ({ page }) => {
+  test("shop cards show only the price; details are on the product page", async ({ page }) => {
     await page.goto("/de/shop");
     await expect(page.getByText("8,50 €").first()).toBeVisible();
-    await expect(page.getByText(/85,00\s€ \/ 1 kg/).first()).toBeVisible();
-    await expect(page.getByText(/Kein Ausweis der USt\. gem\. § 19 UStG/).first()).toBeVisible();
-    // Duo: 19,99 € for 200 g
+    await expect(page.getByText(/\/ 1 kg/)).toHaveCount(0);
+    await expect(page.getByText(/§ 19 UStG/)).toHaveCount(0);
+  });
+
+  test("product page shows price per kg and the § 19 UStG note (DE)", async ({ page }) => {
+    await page.goto("/de/shop/calm");
+    await expect(page.getByText(/85,00\s€ \/ 1 kg/)).toBeVisible();
+    await expect(page.getByText(/Kein Ausweis der USt\. gem\. § 19 UStG/)).toBeVisible();
+    await expect(page.getByText("Inhalt: 100 g")).toBeVisible();
+  });
+
+  test("Duo shows price per kg for 200 g; Bundle shows its contents", async ({ page }) => {
+    await page.goto("/de/shop/adama-christmas-duo");
     await expect(page.getByText(/99,95\s€ \/ 1 kg/)).toBeVisible();
-    // Bundle includes a tray: contents instead of a price per kg
-    await expect(page.getByText(/Inhalt: 2 × 100 g Seife \+ Holzschale/)).toBeVisible();
+    await page.goto("/de/shop/adama-bundle");
+    await expect(page.getByText(/\/ 1 kg/)).toHaveCount(0);
+    await expect(page.getByText("Inhalt: 2 × 100 g Seife + Holzschale").first()).toBeVisible();
   });
 
   test("product page shows net weight, price line and order notice (EN)", async ({ page }) => {
