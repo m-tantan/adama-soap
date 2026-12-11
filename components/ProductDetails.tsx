@@ -47,8 +47,8 @@ export default function ProductDetails({ product }: { product: Product }) {
       style={{ paddingTop: "48px", paddingBottom: "64px" }}
     >
       <div className="grid md:grid-cols-2" style={{ gap: "64px" }}>
-        {/* Images */}
-        <div>
+        {/* Images: stay in view below the sticky header while the text scrolls (desktop) */}
+        <div className="md:sticky md:self-start" style={{ top: "124px" }}>
           <div
             className="relative bg-neutral-white overflow-hidden mb-4"
             style={{

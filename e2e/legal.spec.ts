@@ -95,9 +95,21 @@ test.describe("Price information", () => {
   });
 
   // Product pages load PayPal's cart script; don't wait for third-party scripts.
-  test("Duo shows price per kg for 200 g", async ({ page }) => {
+  test("Duo shows its contents instead of a price per kg", async ({ page }) => {
     await page.goto("/de/shop/adama-christmas-duo", { waitUntil: "domcontentloaded" });
-    await expect(page.getByText(/99,95\s€ \/ 1 kg/)).toBeVisible();
+    await expect(page.getByText("Inhalt: 2 × 100 g Seife + Geschenkbox mit Stroh").first()).toBeVisible();
+    await expect(page.getByText(/\/ 1 kg/)).toHaveCount(0);
+  });
+
+  test("product photos stay in view while scrolling (desktop)", async ({ page, isMobile }) => {
+    test.skip(isMobile, "single column on phones");
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/en/shop/calm", { waitUntil: "domcontentloaded" });
+    const photo = page.locator("main img").first();
+    await page.mouse.wheel(0, 700);
+    await page.waitForTimeout(400);
+    const box = await photo.boundingBox();
+    expect(box?.y ?? -1).toBeGreaterThanOrEqual(100);
   });
 
   test("Bundle shows its contents instead of a price per kg", async ({ page }) => {

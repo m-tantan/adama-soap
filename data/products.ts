@@ -150,6 +150,10 @@ export const products: Product[] = [
     slug: "adama-christmas-duo",
     price: 19.99,
     weightGrams: 200,
+    contents: {
+      de: "2 × 100 g Seife + Geschenkbox mit Stroh",
+      en: "2 × 100 g soap + gift box with straw",
+    },
     ribbon: "New",
     images: [withBasePath("/images/products/ChristmasDuo/1.png")],
     description:

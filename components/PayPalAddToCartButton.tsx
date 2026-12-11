@@ -1,15 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-
-declare global {
-  interface Window {
-    cartPaypal?: {
-      AddToCart: (config: { id: string }) => void;
-      Cart: (config: { id: string }) => void;
-    };
-  }
-}
+import { onPayPalCartReady } from "@/lib/paypalCart";
 
 interface PayPalAddToCartButtonProps {
   buttonId: string;
@@ -98,38 +90,28 @@ function applyQuantitySelectStyles() {
 
 export default function PayPalAddToCartButton({ buttonId }: PayPalAddToCartButtonProps) {
   useEffect(() => {
-    const initialize = () => {
+    let observer: MutationObserver | null = null;
+    const cancel = onPayPalCartReady((cartPaypal) => {
       injectPriceHideStyle();
-      if (window.cartPaypal) {
-        window.cartPaypal.AddToCart({ id: buttonId });
-      }
+      cartPaypal.AddToCart({ id: buttonId });
       // PayPal renders the form asynchronously; observe DOM until the select appears
-      const observer = new MutationObserver(() => {
+      observer = new MutationObserver(() => {
         const select =
           document.getElementById("quantity") ||
           document.querySelector("select[id^='selector-variant-']");
         if (select) {
           applyQuantitySelectStyles();
-          observer.disconnect();
+          observer?.disconnect();
         }
       });
       observer.observe(document.body, { childList: true, subtree: true });
       // Also try immediately in case it's already rendered
       applyQuantitySelectStyles();
-      return () => observer.disconnect();
+    });
+    return () => {
+      cancel();
+      observer?.disconnect();
     };
-
-    if (window.cartPaypal) {
-      initialize();
-    } else {
-      const script = document.querySelector(
-        'script[src*="cart.js"]'
-      ) as HTMLScriptElement | null;
-      if (script) {
-        script.addEventListener("load", initialize);
-        return () => script.removeEventListener("load", initialize);
-      }
-    }
   }, [buttonId]);
 
   // paypal-add-to-cart-button is a PayPal web component registered by cart.js
