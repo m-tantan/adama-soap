@@ -65,10 +65,7 @@ const content = {
             für 10 Jahre aufbewahrt. Sonstige bestellbezogene Daten werden nach vollständiger Abwicklung gelöscht,
             sofern keine gesetzliche Aufbewahrungspflicht besteht.<br /><br />
             Ihre Bestelldaten erhalten wir von PayPal, nachdem Sie dort Zahlungsart und Lieferadresse gewählt haben.
-            Rechnungen und Bestellbestätigungen senden wir Ihnen per E-Mail (siehe „E-Mail-Versand“). Für die
-            fortlaufende Vergabe der Rechnungsnummern speichern wir die Rechnungsnummer und die PayPal-Bestellkennung
-            (ohne Namen, Adressen oder E-Mail-Adressen) bei Upstash, Inc., USA, auf Servern in Frankfurt am Main.
-            Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
+            Bestellbestätigungen und Rechnungen senden wir Ihnen per E-Mail (siehe „E-Mail-Versand“).
           </>
         ),
       },
@@ -210,10 +207,7 @@ const content = {
             §§ 147 AO, 257 HGB. Other order-related data is deleted after full completion of the transaction,
             unless a statutory retention obligation applies.<br /><br />
             We receive your order data from PayPal after you have chosen your payment method and delivery address
-            there. We send invoices and order confirmations by email (see “Sending emails”). To number invoices
-            consecutively, we store the invoice number and the PayPal order ID (without names, addresses or email
-            addresses) with Upstash, Inc., USA, on servers in Frankfurt am Main. A data processing agreement
-            pursuant to Art. 28 GDPR has been concluded with the provider.
+            there. We send order confirmations and invoices by email (see “Sending emails”).
           </>
         ),
       },

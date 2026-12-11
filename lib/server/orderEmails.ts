@@ -40,15 +40,13 @@ const signature = [
 
 export function customerOrderEmail(
   order: OrderSummary,
-  opts: { locale: "de" | "en"; invoiceNumber: string | null; paymentId: string; date: Date },
+  opts: { locale: "de" | "en"; paymentId: string; date: Date },
 ) {
-  const { locale, invoiceNumber, paymentId, date } = opts;
+  const { locale, paymentId, date } = opts;
   const t = order.totals;
   if (locale === "de") {
     return {
-      subject: invoiceNumber
-        ? `Ihre Bestellung bei Adama Soaps – Rechnung ${invoiceNumber}`
-        : "Ihre Bestellung bei Adama Soaps – Bestellbestätigung",
+      subject: "Ihre Bestellung bei Adama Soaps – Bestellbestätigung",
       text: [
         order.firstName ? `Hallo ${order.firstName},` : "Hallo,",
         "",
@@ -56,7 +54,6 @@ export function customerOrderEmail(
         "",
         "IHRE BESTELLUNG",
         `Bestellt am: ${berlin(date, "de")} Uhr`,
-        ...(invoiceNumber ? [`Rechnungsnummer: ${invoiceNumber}`] : []),
         `PayPal-Transaktionscode: ${paymentId}`,
         "",
         ...itemLines(order, "de"),
@@ -77,7 +74,7 @@ export function customerOrderEmail(
         "Widerrufen können Sie über „Vertrag widerrufen“ auf www.adamasoaps.com/de/widerruf (Link im Seitenfuß jeder Seite) oder per E-Mail an adamasoaps@gmail.com.",
         "",
         "VERTRAGSBEDINGUNGEN",
-        `Es gelten unsere Allgemeinen Geschäftsbedingungen (angehängt).${invoiceNumber ? " Ihre Rechnung finden Sie ebenfalls im Anhang." : ""} Bitte speichern Sie diese E-Mail und die Anhänge für Ihre Unterlagen.`,
+        "Es gelten unsere Allgemeinen Geschäftsbedingungen (angehängt). Ihre Rechnung senden wir Ihnen separat per E-Mail. Bitte speichern Sie diese E-Mail und die Anhänge für Ihre Unterlagen.",
         "",
         "Bei Fragen antworten Sie einfach auf diese E-Mail. Viel Freude mit Ihren Seifen!",
         "",
@@ -87,9 +84,7 @@ export function customerOrderEmail(
     };
   }
   return {
-    subject: invoiceNumber
-      ? `Your Adama Soaps order – invoice ${invoiceNumber}`
-      : "Your Adama Soaps order – order confirmation",
+    subject: "Your Adama Soaps order – order confirmation",
     text: [
       order.firstName ? `Hello ${order.firstName},` : "Hello,",
       "",
@@ -97,7 +92,6 @@ export function customerOrderEmail(
       "",
       "YOUR ORDER",
       `Ordered on: ${berlin(date, "en")}`,
-      ...(invoiceNumber ? [`Invoice number: ${invoiceNumber}`] : []),
       `PayPal transaction ID: ${paymentId}`,
       "",
       ...itemLines(order, "en"),
@@ -118,7 +112,7 @@ export function customerOrderEmail(
       "You can withdraw using “Withdraw from contract” at www.adamasoaps.com/en/widerruf (link in the footer of every page) or by email to adamasoaps@gmail.com.",
       "",
       "TERMS",
-      `Our Terms & Conditions apply (attached).${invoiceNumber ? " Your invoice is attached as well." : ""} Please keep this email and its attachments for your records.`,
+      "Our Terms & Conditions apply (attached). We will send your invoice separately by email. Please keep this email and its attachments for your records.",
       "",
       "If you have any questions, just reply to this email. Enjoy your soaps!",
       "",
@@ -130,19 +124,17 @@ export function customerOrderEmail(
 
 export function ownerOrderEmail(
   order: OrderSummary,
-  opts: { locale: "de" | "en"; invoiceNumber: string | null; paymentId: string; captureStatus: string; date: Date },
+  opts: { locale: "de" | "en"; paymentId: string; captureStatus: string; date: Date },
 ) {
   const t = order.totals;
   return {
-    subject: `Neue Bestellung${opts.invoiceNumber ? ` ${opts.invoiceNumber}` : ""}: ${order.address?.name || order.payerName} – ${money(t.totalCents, "de")}`,
+    subject: `Neue Bestellung: ${order.address?.name || order.payerName} – ${money(t.totalCents, "de")}`,
     text: [
       `Neue Bestellung über die Website am ${berlin(opts.date, "de")} Uhr.`,
       ...(opts.captureStatus !== "COMPLETED"
         ? ["", `ACHTUNG: Zahlungsstatus bei PayPal ist „${opts.captureStatus}“ – erst versenden, wenn PayPal die Zahlung als abgeschlossen zeigt.`]
         : []),
-      ...(opts.invoiceNumber
-        ? [`Rechnung ${opts.invoiceNumber} ist angehängt und wurde an den Kunden geschickt.`]
-        : ["", "ACHTUNG: Es konnte keine Rechnungsnummer vergeben werden (Rechnungsspeicher nicht erreichbar). Bitte die Rechnung manuell erstellen."]),
+      "Der Kunde hat die Bestellbestätigung mit AGB und Widerrufsbelehrung erhalten. Bitte die Rechnung manuell erstellen und senden.",
       "",
       "ARTIKEL",
       ...itemLines(order, "de"),

@@ -87,7 +87,7 @@ test.describe("Review page (Zahlungspflichtig bestellen)", () => {
     await page.route("**/api/checkout/order/TEST1234ABCD", (route) => route.fulfill({ json: reviewOrder }));
     await page.route("**/api/checkout/capture", async (route) => {
       captured = route.request().postDataJSON();
-      await route.fulfill({ json: { invoiceNumber: "2648", email: "erika@example.com" } });
+      await route.fulfill({ json: { email: "erika@example.com" } });
     });
     await addToCart(page, "calm");
     await page.goto("/de/kasse?order=TEST1234ABCD");
@@ -98,7 +98,7 @@ test.describe("Review page (Zahlungspflichtig bestellen)", () => {
 
     await page.getByRole("button", { name: "Zahlungspflichtig bestellen" }).click();
     await expect(page.getByRole("heading", { name: "Vielen Dank für Ihre Bestellung!" })).toBeVisible();
-    await expect(page.getByText(/Rechnung 2648 an erika@example\.com/)).toBeVisible();
+    await expect(page.getByText(/Bestellbestätigung an erika@example\.com/)).toBeVisible();
     expect(captured).toEqual({ locale: "de", orderId: "TEST1234ABCD" });
     // Cart is emptied after the order
     await expect(page.getByTestId("cart-button").first()).toContainText("(0)");
@@ -145,9 +145,9 @@ test.describe("Checkout API", () => {
     expect(res.status()).toBe(400);
   });
 
-  test("invoice number page needs a password", async ({ request }) => {
+  test("there is no automatic invoice page", async ({ request }) => {
     const res = await request.get("/api/admin/rechnungsnummer");
-    expect(res.status()).toBe(401);
+    expect(res.status()).toBe(404);
   });
 });
 

@@ -1,8 +1,8 @@
 import { computeTotals, parseLineKey, valueToCents, type CartLine, type Totals } from "@/lib/shop";
 import type { PayPalOrder } from "./paypal";
 
-// Turns a PayPal order into the data we show on the review page and put on the
-// invoice, and checks it against our own prices.
+// Turns a PayPal order into the data we show on the review page and in the order
+// emails, and checks it against our own prices.
 
 export interface ShippingAddress {
   name: string;

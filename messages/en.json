@@ -249,7 +249,6 @@
     "done": {
       "title": "Thank you for your order!",
       "text": "We have sent the order confirmation to {email}.",
-      "textInvoice": "We have sent the order confirmation with invoice {number} to {email}.",
       "shipping": "We ship your soaps with DHL, delivery {time}.",
       "back": "Back to the shop"
     }

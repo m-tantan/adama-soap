@@ -38,7 +38,6 @@ export interface ReviewOrder {
 }
 
 export interface CaptureResult {
-  invoiceNumber: string | null;
   email: string;
   alreadyCompleted?: boolean;
 }

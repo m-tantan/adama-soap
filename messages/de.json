@@ -249,7 +249,6 @@
     "done": {
       "title": "Vielen Dank für Ihre Bestellung!",
       "text": "Wir haben Ihnen die Bestellbestätigung an {email} geschickt.",
-      "textInvoice": "Wir haben Ihnen die Bestellbestätigung mit Rechnung {number} an {email} geschickt.",
       "shipping": "Wir versenden Ihre Seifen mit DHL, Lieferzeit {time}.",
       "back": "Zurück zum Shop"
     }

@@ -53,7 +53,7 @@ export default function ReviewOrder({ locale }: { locale: Locale }) {
         if (cancelled) return;
         if (!res.ok) return setState({ step: "error", error: errorKey(data.error) });
         const order = data as Order;
-        if (order.status === "COMPLETED") return setState({ step: "done", result: { invoiceNumber: null, email: order.email } });
+        if (order.status === "COMPLETED") return setState({ step: "done", result: { email: order.email } });
         if (!order.shipsToGermany) return setState({ step: "error", error: "country" });
         if (!order.amountsMatch) return setState({ step: "error", error: "mismatch" });
         if (order.status !== "APPROVED") return setState({ step: "error", error: "not_approved" });
@@ -106,11 +106,11 @@ export default function ReviewOrder({ locale }: { locale: Locale }) {
       </div>
     );
   } else if (state.step === "done") {
-    const { invoiceNumber, email } = state.result;
+    const { email } = state.result;
     content = (
       <div role="status">
         <p className="mb-2">
-          {invoiceNumber ? t("done.textInvoice", { number: invoiceNumber, email }) : t("done.text", { email })}
+          {t("done.text", { email })}
         </p>
         <p className="mb-8">{t("done.shipping", { time: DELIVERY_TIME[locale] })}</p>
         <Link
