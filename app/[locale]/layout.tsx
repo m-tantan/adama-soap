@@ -27,14 +27,14 @@ export async function generateMetadata({
       "Adama Soaps - Handmade Vegan Coffee Soap from Munich",
     description:
       messages.metadata?.description ||
-      "Handmade cold-process soap made with recycled coffee grounds from Munich cafés. Vegan, sustainable, plastic-free.",
+      "Handmade cold-process soap made with recycled coffee grounds from Munich cafés. Vegan, sustainable, wrapped in kraft paper.",
     openGraph: {
       title:
         messages.metadata?.title ||
         "Adama Soaps - Handmade Vegan Coffee Soap from Munich",
       description:
         messages.metadata?.description ||
-        "Handmade cold-process soap made with recycled coffee grounds from Munich cafés. Vegan, sustainable, plastic-free.",
+        "Handmade cold-process soap made with recycled coffee grounds from Munich cafés. Vegan, sustainable, wrapped in kraft paper.",
       siteName: "Adama Soaps",
       locale: locale === "de" ? "de_DE" : "en_US",
       type: "website",

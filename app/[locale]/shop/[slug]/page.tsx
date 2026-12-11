@@ -32,8 +32,8 @@ export async function generateMetadata({
   const isDE = locale === "de";
   const title = `${product.name} - ${isDE ? "Handgemachte Vegane Kaffeeseife" : "Handmade Vegan Coffee Soap"} | Adama`;
   const description = isDE
-    ? `${product.name} - handgemachte kaltgerührte Kaffeeseife aus recyceltem Kaffeesatz. Vegan, nachhaltig und plastikfrei. Hergestellt in München.`
-    : `${product.name} - handmade cold-process coffee soap made with recycled coffee grounds. Vegan, sustainable and plastic-free. Made in Munich.`;
+    ? `${product.name} - handgemachte kaltgerührte Kaffeeseife aus recyceltem Kaffeesatz. Vegan, nachhaltig und in Kraftpapier verpackt. Hergestellt in München.`
+    : `${product.name} - handmade cold-process coffee soap made with recycled coffee grounds. Vegan, sustainable and wrapped in kraft paper. Made in Munich.`;
 
   return {
     title,
@@ -70,8 +70,8 @@ function getProductSchemas(product: (typeof products)[number], locale: string) {
     category: isDE ? "Handgemachte Seife" : "Handmade Soap",
     material: isDE ? "Natürliche Inhaltsstoffe" : "Natural Ingredients",
     keywords: isDE
-      ? `${product.name}, handgemachte Seife, Kaffeeseife, vegane Seife, München, nachhaltig, plastikfrei`
-      : `${product.name}, handmade soap, coffee soap, vegan soap, Munich, sustainable, plastic-free`,
+      ? `${product.name}, handgemachte Seife, Kaffeeseife, vegane Seife, München, nachhaltig`
+      : `${product.name}, handmade soap, coffee soap, vegan soap, Munich, sustainable`,
     ...(product.ingredients && {
       additionalProperty: product.ingredients.map((ingredient) => ({
         "@type": "PropertyValue",

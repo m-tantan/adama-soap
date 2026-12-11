@@ -1,36 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-
-declare global {
-  interface Window {
-    cartPaypal?: {
-      Cart: (config: { id: string }) => void;
-      AddToCart: (config: { id: string }) => void;
-    };
-  }
-}
+import { onPayPalCartReady } from "@/lib/paypalCart";
 
 export default function PayPalCartButton() {
-  useEffect(() => {
-    const initialize = () => {
-      if (window.cartPaypal) {
-        window.cartPaypal.Cart({ id: "pp-view-cart" });
-      }
-    };
-
-    if (window.cartPaypal) {
-      initialize();
-    } else {
-      const script = document.querySelector(
-        'script[src*="cart.js"]'
-      ) as HTMLScriptElement | null;
-      if (script) {
-        script.addEventListener("load", initialize);
-        return () => script.removeEventListener("load", initialize);
-      }
-    }
-  }, []);
+  useEffect(() => onPayPalCartReady((cartPaypal) => cartPaypal.Cart({ id: "pp-view-cart" })), []);
 
   // paypal-cart-button is a PayPal web component registered by cart.js
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useLocale, useTranslations } from "next-intl";
 import { Product } from "@/types";
+import { usePriceFormatter } from "./PriceInfo";
 
 interface BestSellersCarouselProps {
   products: Product[];
@@ -16,6 +17,7 @@ export default function BestSellersCarousel({
   const [currentIndex, setCurrentIndex] = useState(0);
   const locale = useLocale();
   const t = useTranslations();
+  const formatPrice = usePriceFormatter();
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % products.length);
@@ -142,10 +144,10 @@ export default function BestSellersCarousel({
                       <span
                         style={{ textDecoration: "line-through", opacity: 0.7 }}
                       >
-                        €{product.price.toFixed(2)}
+                        {formatPrice(product.price)}
                       </span>
                       <span style={{ fontWeight: "600" }}>
-                        €{product.salePrice.toFixed(2)}
+                        {formatPrice(product.salePrice)}
                       </span>
                     </div>
                   ) : (
@@ -154,7 +156,7 @@ export default function BestSellersCarousel({
                         {t("shop.price")}
                       </span>
                       <div style={{ fontWeight: "600" }}>
-                        €{product.price.toFixed(2)}
+                        {formatPrice(product.price)}
                       </div>
                     </div>
                   )}
