@@ -1,10 +1,5 @@
-import Link from "next/link";
-import LegalPage, {
-  legalButtonStyle,
-  legalLinkClass,
-  legalSecondaryButtonStyle,
-  type LegalSection,
-} from "@/components/LegalPage";
+import type { ReactNode } from "react";
+import LegalPage, { LegalLink, legalButtonStyle, legalLinkClass, type LegalSection } from "@/components/LegalPage";
 import Paragraphs from "@/components/Paragraphs";
 import { RETURN_ADDRESS, SELLER } from "@/lib/legal";
 
@@ -20,11 +15,27 @@ export async function generateMetadata({
 }
 
 // Statutory model text (Anlage 1 zu Art. 246a § 1 Abs. 2 Satz 2 EGBGB). The German text is binding.
-// Withdrawals are made by email or letter; there is no online withdrawal function.
+// Withdrawals are made by email (or letter); there is no online form. The "Vorzeitiges
+// Erlöschen" section is the statutory exception for sealed hygiene goods (§ 312g Abs. 2 Nr. 3 BGB).
 // Do not change the wording except for the values in lib/legal.ts.
 
 const sellerDe = `${SELLER.name}, ${SELLER.owners}, ${SELLER.street}, ${SELLER.postcode} ${SELLER.city.de}, E-Mail: ${SELLER.email}`;
 const sellerEn = `${SELLER.name}, ${SELLER.owners}, ${SELLER.street}, ${SELLER.postcode} ${SELLER.city.en}, ${SELLER.country.en}, email: ${SELLER.email}`;
+
+function mailto(subject: string, body: string) {
+  return `mailto:${SELLER.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function EmailSection({ text, button, href }: { text: ReactNode; button: string; href: string }) {
+  return (
+    <>
+      <p className="mb-6">{text}</p>
+      <a href={href} className={`font-button ${legalLinkClass}`} style={legalButtonStyle}>
+        {button}
+      </a>
+    </>
+  );
+}
 
 function FormLines({ lines }: { lines: string[] }) {
   return (
@@ -40,13 +51,32 @@ function FormLines({ lines }: { lines: string[] }) {
 
 const content: Record<
   "de" | "en",
-  { title: string; intro: string; sections: LegalSection[]; pdf: string; withdraw: string }
+  { title: string; intro: string; sections: LegalSection[] }
 > = {
   de: {
     title: "Widerrufsbelehrung",
     intro:
       "Verbraucher haben ein vierzehntägiges Widerrufsrecht. Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können.",
     sections: [
+      {
+        heading: "Widerruf per E-Mail",
+        body: (
+          <EmailSection
+            text={
+              <>
+                Am einfachsten widerrufen Sie mit einer E-Mail an{" "}
+                <LegalLink href={`mailto:${SELLER.email}`}>{SELLER.email}</LegalLink>. Bitte geben Sie Ihren Namen,
+                Ihre Anschrift, das Bestelldatum und die Bestellnummer oder den PayPal-Transaktionscode an.
+              </>
+            }
+            button="E-Mail schreiben"
+            href={mailto(
+              "Widerruf",
+              "Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der folgenden Waren:\n\nBestellt am / erhalten am:\nBestellnummer oder PayPal-Transaktionscode:\nName:\nAnschrift:",
+            )}
+          />
+        ),
+      },
       {
         heading: "Widerrufsrecht",
         body: (
@@ -75,6 +105,17 @@ const content: Record<
         ),
       },
       {
+        heading: "Vorzeitiges Erlöschen des Widerrufsrechts",
+        body: (
+          <Paragraphs
+            items={[
+              "Das Widerrufsrecht erlischt vorzeitig bei Verträgen zur Lieferung versiegelter Waren, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zur Rückgabe geeignet sind, wenn ihre Versiegelung nach der Lieferung entfernt wurde.",
+              "Unsere Seifen werden versiegelt geliefert: Das Papierband mit Etikett um jede Seife ist die Versiegelung. Ein Widerruf ist daher nur für Seifen möglich, die noch ungeöffnet und unbenutzt in ihrer Verpackung sind.",
+            ]}
+          />
+        ),
+      },
+      {
         heading: "Muster-Widerrufsformular",
         body: (
           <Paragraphs
@@ -98,14 +139,31 @@ const content: Record<
         ),
       },
     ],
-    pdf: "Muster-Widerrufsformular (PDF)",
-    withdraw: "Vertrag widerrufen",
   },
   en: {
     title: "Right of withdrawal",
     intro:
       "Consumers have a fourteen-day right of withdrawal. A consumer is any natural person who enters into a legal transaction for purposes that are predominantly outside their trade, business or profession.",
     sections: [
+      {
+        heading: "Withdrawal by email",
+        body: (
+          <EmailSection
+            text={
+              <>
+                The easiest way to withdraw is to email us at{" "}
+                <LegalLink href={`mailto:${SELLER.email}`}>{SELLER.email}</LegalLink>. Please include your name,
+                your address, the order date and the order number or PayPal transaction ID.
+              </>
+            }
+            button="Write an email"
+            href={mailto(
+              "Withdrawal",
+              "I hereby give notice that I withdraw from my contract of sale of the following goods:\n\nOrdered on / received on:\nOrder number or PayPal transaction ID:\nName:\nAddress:",
+            )}
+          />
+        ),
+      },
       {
         heading: "Right of withdrawal",
         body: (
@@ -134,6 +192,17 @@ const content: Record<
         ),
       },
       {
+        heading: "Early expiry of the right of withdrawal",
+        body: (
+          <Paragraphs
+            items={[
+              "The right of withdrawal expires early for contracts for the supply of sealed goods which are not suitable for return due to health protection or hygiene reasons, if their seal has been removed after delivery.",
+              "Our soaps are delivered sealed: the paper band with its label around each soap is the seal. A withdrawal is therefore only possible for soaps that are still unopened and unused in their packaging.",
+            ]}
+          />
+        ),
+      },
+      {
         heading: "Model withdrawal form",
         body: (
           <Paragraphs
@@ -157,8 +226,6 @@ const content: Record<
         ),
       },
     ],
-    pdf: "Model withdrawal form (PDF)",
-    withdraw: "Withdraw from contract",
   },
 };
 
@@ -171,16 +238,5 @@ export default async function WiderrufPage({
   const lang = locale === "de" ? "de" : "en";
   const c = content[lang];
 
-  return (
-    <LegalPage eyebrow="Legal" title={c.title} intro={c.intro} sections={c.sections}>
-      <div className="flex flex-wrap" style={{ gap: "16px" }}>
-        <Link href={`/${lang}/vertrag-widerrufen`} className={`font-button ${legalLinkClass}`} style={legalButtonStyle}>
-          {c.withdraw}
-        </Link>
-        <a href="/muster-widerrufsformular.pdf" download className={`font-button ${legalLinkClass}`} style={legalSecondaryButtonStyle}>
-          {c.pdf}
-        </a>
-      </div>
-    </LegalPage>
-  );
+  return <LegalPage eyebrow="Legal" title={c.title} intro={c.intro} sections={c.sections} />;
 }

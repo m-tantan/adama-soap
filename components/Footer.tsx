@@ -113,25 +113,6 @@ export default function Footer() {
                 </Link>
               ))}
             </div>
-            {/* Required by § 356a BGB: visible on every page and clearly highlighted */}
-            <Link
-              href={`/${locale}/vertrag-widerrufen`}
-              className="inline-block font-button transition-opacity duration-300 hover:opacity-80"
-              style={{
-                marginTop: "20px",
-                padding: "8px 20px",
-                fontSize: "15px",
-                lineHeight: "24px",
-                fontWeight: "600",
-                color: "rgb(255, 255, 255)",
-                border: "1px solid rgb(255, 255, 255)",
-                borderRadius: "300px",
-                textDecoration: "underline",
-                textUnderlineOffset: "4px",
-              }}
-            >
-              {t("withdrawContract")}
-            </Link>
           </nav>
         </div>
 

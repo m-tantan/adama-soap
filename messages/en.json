@@ -181,8 +181,7 @@
     "stayInTouch": "Stay in Touch",
     "emailPlaceholder": "Enter your email here",
     "newsletterConsent": "Yes, subscribe me to your newsletter.*",
-    "subscribe": "Subscribe",
-    "withdrawContract": "Withdraw from contract"
+    "subscribe": "Subscribe"
   },
   "cookieConsent": {
     "description": "We use Microsoft Clarity to understand how visitors use our site. This involves cookies and session recordings.",

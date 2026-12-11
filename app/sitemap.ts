@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/agb",
     "/versand",
     "/widerruf",
-    "/vertrag-widerrufen",
   ];
   for (const locale of locales) {
     for (const page of staticPages) {
