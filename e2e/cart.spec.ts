@@ -53,6 +53,25 @@ test.describe("Cart", () => {
     await expect(page.getByTestId("cart-button").first()).toContainText("(0)");
   });
 
+  test("at most 5 of each product", async ({ page }) => {
+    await page.goto("/de/shop/calm", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#quantity option")).toHaveCount(5);
+    await page.locator("#quantity").selectOption("5");
+    await page.getByRole("button", { name: "In den Warenkorb" }).click();
+    await page.getByRole("button", { name: "In den Warenkorb" }).click();
+    await page.goto("/de/warenkorb");
+    await expect(page.getByTestId("cart-line")).toContainText("5");
+    await expect(page.getByTestId("total")).toHaveText("42,50 €");
+    await expect(page.getByRole("button", { name: "Menge erhöhen: Calm" })).toBeDisabled();
+  });
+
+  test("an older saved cart with more than 5 is capped at 5", async ({ page }) => {
+    await page.goto("/de/warenkorb");
+    await page.evaluate(() => localStorage.setItem("adama-cart-v1", JSON.stringify([{ slug: "calm", quantity: 8 }])));
+    await page.reload();
+    await expect(page.getByTestId("total")).toHaveText("42,50 €");
+  });
+
   test("Christmas Duo needs two soaps; same pair in any order is one line", async ({ page }) => {
     await page.goto("/de/shop/adama-christmas-duo", { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "In den Warenkorb" }).click();
@@ -135,7 +154,7 @@ test.describe("Checkout API", () => {
     const res = await request.post("/api/checkout/order", { data: { locale: "de", lines: [] } });
     expect(res.status()).toBe(400);
     const bad = await request.post("/api/checkout/order", {
-      data: { locale: "de", lines: [{ slug: "calm", quantity: 99 }] },
+      data: { locale: "de", lines: [{ slug: "calm", quantity: 6 }] },
     });
     expect(bad.status()).toBe(400);
   });

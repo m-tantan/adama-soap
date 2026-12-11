@@ -7,7 +7,7 @@ import type { Product } from "@/types";
 
 export const SHIPPING_FEE_CENTS = 295;
 export const FREE_SHIPPING_FROM_CENTS = 1500;
-export const MAX_QUANTITY = 10;
+export const MAX_QUANTITY = 5;
 
 /** Products whose customer picks two soaps (the Christmas Duo). */
 export const SCENT_CHOICE_PRODUCTS = ["adama-christmas-duo"] as const;
@@ -91,8 +91,10 @@ export function priceCents(product: Product) {
 export function normalizeLine(line: CartLine): CartLine | null {
   const product = findProduct(line.slug);
   if (!product || !isPurchasable(product)) return null;
-  const quantity = Math.floor(line.quantity);
-  if (!(quantity >= 1 && quantity <= MAX_QUANTITY)) return null;
+  // Carts saved before the limit was lowered keep the item, capped at the limit.
+  // (The checkout API itself rejects larger quantities.)
+  const quantity = Math.min(MAX_QUANTITY, Math.floor(line.quantity));
+  if (!(quantity >= 1)) return null;
   if (needsScents(line.slug)) {
     if (!line.scents || line.scents.length !== 2 || !line.scents.every(isScent)) return null;
     return { slug: line.slug, quantity, scents: sortScents(line.scents[0], line.scents[1]) };
