@@ -9,7 +9,9 @@ import { SELLER, formatPrice } from "@/lib/legal";
 // Environment variables (Vercel), kept out of the public repository:
 //   INVOICE_TAX_NUMBER   Steuernummer, printed on every invoice
 //   INVOICE_IBAN         optional, printed as "Bankverbindung"
-//   INVOICE_PHONE        optional, printed in the footer
+
+// Phone number: printed only in the invoice footer, nowhere else on the site.
+const INVOICE_PHONE = "+49 157 30104878";
 
 export interface InvoiceLine {
   name: string;
@@ -272,12 +274,11 @@ export async function createInvoicePdf(data: InvoiceData) {
       color,
     }),
   );
-  const phone = process.env.INVOICE_PHONE?.trim();
   const footer = [
     SELLER.name,
     SELLER.street,
     `${SELLER.postcode} ${SELLER.city.de}`,
-    ...(phone ? [`${l.tel}: ${phone}`] : []),
+    `${l.tel}: ${INVOICE_PHONE}`,
     `${l.mail}: ${SELLER.email}`,
   ];
   footer.forEach((line, i) => textRight(line, RIGHT, barTop + 48 + i * 14, { font: bold }));
