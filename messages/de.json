@@ -62,7 +62,7 @@
     "freeShipping": "versandkostenfrei",
     "plusShipping": "zzgl. Versand",
     "deliveryTime": "Lieferzeit {time}",
-    "orderNotice": "Ihre Bestellung schließen Sie im Warenkorb über PayPal zahlungspflichtig ab. Es gelten unsere <terms>AGB</terms>. Informationen zu Ihrem <withdrawal>Widerrufsrecht</withdrawal>."
+    "orderNotice": "Ihre Bestellung prüfen und schließen Sie im Warenkorb mit „Zahlungspflichtig bestellen“ ab. Es gelten unsere <terms>AGB</terms>. Informationen zu Ihrem <withdrawal>Widerrufsrecht</withdrawal>."
   },
   "products": {
     "calm": {
@@ -191,6 +191,66 @@
   },
   "common": {
     "learnMore": "Mehr erfahren",
-    "viewProduct": "Produkt ansehen"
+    "viewProduct": "Produkt ansehen",
+    "back": "Zurück"
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "button": "Warenkorb, {count} Artikel",
+    "empty": "Ihr Warenkorb ist leer.",
+    "continueShopping": "Weiter einkaufen",
+    "quantity": "Menge",
+    "remove": "Entfernen",
+    "increase": "Menge erhöhen",
+    "decrease": "Menge verringern",
+    "subtotal": "Zwischensumme",
+    "shipping": "Versand (DHL)",
+    "free": "kostenlos",
+    "total": "Gesamt",
+    "noVat": "Kein Ausweis der USt. gem. § 19 UStG",
+    "freeShippingMissing": "Noch {amount} bis zum kostenlosen Versand",
+    "freeShippingReached": "Ihre Bestellung wird kostenlos versendet.",
+    "delivery": "Lieferung innerhalb Deutschlands, Lieferzeit {time}.",
+    "payHeading": "Bezahlen",
+    "payNote": "Im nächsten Schritt wählen Sie bei PayPal Zahlungsart und Lieferadresse. Danach prüfen Sie Ihre Bestellung hier noch einmal und schließen sie mit „Zahlungspflichtig bestellen“ ab.",
+    "unavailable": "Die Kasse ist gerade nicht verfügbar. Bitte versuchen Sie es später erneut oder schreiben Sie uns an {email}.",
+    "paypalError": "PayPal konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.",
+    "added": "Im Warenkorb",
+    "toCart": "Zum Warenkorb",
+    "chooseScents": "Ihre zwei Seifen",
+    "soap1": "Seife 1",
+    "soap2": "Seife 2",
+    "choose": "Bitte wählen",
+    "scentsRequired": "Bitte wählen Sie zwei Seifen.",
+    "review": {
+      "title": "Bestellung prüfen",
+      "loading": "Bestellung wird geladen …",
+      "intro": "Bitte prüfen Sie Ihre Angaben. Ihre Bestellung ist erst mit Klick auf „Zahlungspflichtig bestellen“ abgeschlossen.",
+      "address": "Lieferadresse",
+      "email": "Bestellbestätigung an",
+      "payment": "Zahlungsart",
+      "paypal": "PayPal",
+      "items": "Ihre Artikel",
+      "change": "Lieferadresse oder Zahlungsart ändern",
+      "terms": "Es gelten unsere <terms>AGB</terms>. Informationen zu Ihrem <withdrawal>Widerrufsrecht</withdrawal> finden Sie in der Widerrufsbelehrung.",
+      "order": "Zahlungspflichtig bestellen",
+      "ordering": "Bestellung wird abgeschlossen …"
+    },
+    "errors": {
+      "country": "Wir liefern nur innerhalb Deutschlands. Bitte wählen Sie bei PayPal eine Lieferadresse in Deutschland.",
+      "mismatch": "Die Bestellung passt nicht zu unseren aktuellen Preisen. Bitte starten Sie die Zahlung im Warenkorb erneut.",
+      "not_approved": "Die Zahlung wurde bei PayPal noch nicht freigegeben. Bitte starten Sie die Zahlung im Warenkorb erneut.",
+      "not_found": "Diese Bestellung wurde nicht gefunden. Bitte starten Sie die Zahlung im Warenkorb erneut.",
+      "declined": "PayPal hat die Zahlung abgelehnt. Bitte starten Sie die Zahlung erneut und wählen Sie eine andere Zahlungsart.",
+      "not_configured": "Die Kasse ist gerade nicht verfügbar. Bitte schreiben Sie uns an {email}.",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns an {email}.",
+      "backToCart": "Zurück zum Warenkorb"
+    },
+    "done": {
+      "title": "Vielen Dank für Ihre Bestellung!",
+      "text": "Wir haben Ihnen die Bestellbestätigung an {email} geschickt.",
+      "shipping": "Wir versenden Ihre Seifen mit DHL, Lieferzeit {time}.",
+      "back": "Zurück zum Shop"
+    }
   }
 }

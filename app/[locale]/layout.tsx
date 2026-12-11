@@ -1,7 +1,6 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
@@ -77,13 +76,6 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <head>
-        <Script
-          src="https://www.paypalobjects.com/ncp/cart/cart.js"
-          data-merchant-id="UDUB5AVZ5MY3G"
-          strategy="afterInteractive"
-        />
-      </head>
       <body>
         <NextIntlClientProvider messages={messages} locale={locale}>
           <Header />

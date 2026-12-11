@@ -5,9 +5,9 @@ import { useState } from 'react';
 import { useLocale, useTranslations, useMessages } from "next-intl";
 import { Product } from "@/types";
 import Link from "next/link";
-import PayPalAddToCartButton from "./PayPalAddToCartButton";
+import AddToCartButton from "./AddToCartButton";
+import BackButton from "./BackButton";
 import PriceInfo, { usePriceFormatter } from "./PriceInfo";
-import { getPayPalAddToCartButtonId } from "@/data/paypal-buttons";
 
 type Tab = "story" | "ingredients";
 
@@ -27,7 +27,6 @@ export default function ProductDetails({ product }: { product: Product }) {
   const locale = useLocale() === "de" ? "de" : "en";
   const formatPrice = usePriceFormatter();
 
-  const addToCartButtonId = getPayPalAddToCartButtonId(product.slug);
 
   // Use localized description and ingredients from translation messages, fallback to product data
   const productMessages = messages?.products?.[product.slug];
@@ -44,8 +43,9 @@ export default function ProductDetails({ product }: { product: Product }) {
   return (
     <div
       className="max-w-[980px] mx-auto px-6 lg:px-8"
-      style={{ paddingTop: "48px", paddingBottom: "64px" }}
+      style={{ paddingTop: "32px", paddingBottom: "64px" }}
     >
+      <BackButton />
       <div className="grid md:grid-cols-2" style={{ gap: "64px" }}>
         {/* Images: stay in view below the sticky header while the text scrolls (desktop) */}
         <div className="md:sticky md:self-start" style={{ top: "124px" }}>
@@ -179,12 +179,15 @@ export default function ProductDetails({ product }: { product: Product }) {
               </span>
             )}
             <PriceInfo product={product} color="rgba(215, 213, 172, 0.8)" />
-            <p
-              className="font-body"
-              style={{ fontSize: "14px", lineHeight: "22px", color: "#D7D5AC", marginTop: "8px" }}
-            >
-              {t("netWeight")}: {product.contents ? product.contents[locale] : `${product.weightGrams} g`}
-            </p>
+            {/* Sets already show their contents in the price line above. */}
+            {!product.contents && (
+              <p
+                className="font-body"
+                style={{ fontSize: "14px", lineHeight: "22px", color: "#D7D5AC", marginTop: "8px" }}
+              >
+                {t("netWeight")}: {product.weightGrams} g
+              </p>
+            )}
           </div>
 
           {localizedAvailableFrom && (
@@ -196,7 +199,7 @@ export default function ProductDetails({ product }: { product: Product }) {
             </div>
           )}
 
-          {/* PayPal Button / Out of Stock (hidden while not yet available) */}
+          {/* Add to cart / Out of Stock (hidden while not yet available) */}
           {localizedAvailableFrom ? null : !product.inStock ? (
             <div
               className="mb-6 font-button text-center"
@@ -214,9 +217,9 @@ export default function ProductDetails({ product }: { product: Product }) {
               {t("outOfStock")}
             </div>
           ) : (
-            addToCartButtonId && (
+            (
               <div className="mb-6">
-                <PayPalAddToCartButton buttonId={addToCartButtonId} />
+                <AddToCartButton slug={product.slug} />
                 <p
                   className="font-body mt-3"
                   style={{ fontSize: "13px", lineHeight: "20px", color: "rgba(215, 213, 172, 0.8)" }}

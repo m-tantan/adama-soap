@@ -39,8 +39,8 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[]; up
           <Paragraphs
             items={[
               "(1) Die Darstellung der Produkte im Onlineshop ist kein rechtlich bindendes Angebot, sondern eine Aufforderung zur Bestellung.",
-              "(2) Sie legen Produkte über die Schaltfläche „In den Warenkorb“ in den Warenkorb. Im Warenkorb können Sie Produkte und Mengen prüfen und ändern. Über die PayPal-Schaltfläche gelangen Sie zu PayPal, melden sich dort an und sehen eine Übersicht Ihrer Bestellung einschließlich Versandkosten. Bis zur abschließenden Bestätigung können Sie Eingabefehler jederzeit korrigieren oder den Vorgang abbrechen.",
-              "(3) Mit dem Klick auf die abschließende Zahlungsschaltfläche bei PayPal geben Sie ein verbindliches Angebot zum Kauf der Waren im Warenkorb ab. Der Vertrag kommt zustande, sobald die Zahlung bei PayPal abgeschlossen ist.",
+              "(2) Sie legen Produkte über die Schaltfläche „In den Warenkorb“ in den Warenkorb. Im Warenkorb können Sie Produkte und Mengen prüfen und ändern und sehen die Versandkosten. Über die PayPal-Schaltfläche wählen Sie bei PayPal Zahlungsart und Lieferadresse. Anschließend sehen Sie auf der Seite „Bestellung prüfen“ alle Angaben noch einmal. Bis dahin können Sie Eingabefehler jederzeit korrigieren oder den Vorgang abbrechen.",
+              "(3) Mit dem Klick auf die Schaltfläche „Zahlungspflichtig bestellen“ geben Sie ein verbindliches Angebot zum Kauf der Waren im Warenkorb ab. Der Vertrag kommt zustande, sobald die Zahlung über PayPal ausgeführt ist; das bestätigen wir Ihnen unmittelbar auf der Seite und per E-Mail.",
               "(4) Wir senden Ihnen nach der Bestellung eine Bestellbestätigung per E-Mail mit den Vertragsinhalten, diesen AGB und der Widerrufsbelehrung.",
             ]}
           />
@@ -64,7 +64,8 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[]; up
             items={[
               "(1) Alle Preise sind Endpreise. Als Kleinunternehmer im Sinne von § 19 UStG erheben und weisen wir keine Umsatzsteuer aus.",
               <>
-                (2) Hinzu kommen gegebenenfalls Versandkosten. Diese sind auf der Seite „
+                (2) Hinzu kommen Versandkosten von 2,95 € pro Bestellung; ab 15 € Bestellwert liefern wir
+                versandkostenfrei. Einzelheiten stehen auf der Seite „
                 <LegalLink href="/de/versand">Versand</LegalLink>“ angegeben und werden vor Abschluss der Bestellung
                 angezeigt.
               </>,
@@ -128,8 +129,8 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[]; up
           <Paragraphs
             items={[
               "(1) The products shown in the online shop are not a legally binding offer but an invitation to order.",
-              "(2) You add products to the cart with the “Add to cart” button. In the cart you can check and change products and quantities. The PayPal button takes you to PayPal, where you log in and see a summary of your order including shipping costs. Until you give final confirmation, you can correct input errors or cancel at any time.",
-              "(3) By clicking the final payment button at PayPal, you make a binding offer to buy the goods in your cart. The contract is concluded once payment at PayPal is completed.",
+              "(2) You add products to the cart with the “Add to cart” button. In the cart you can check and change products and quantities and see the shipping costs. With the PayPal button you choose your payment method and delivery address at PayPal. You then see all details again on the “Review your order” page. Until then, you can correct input errors or cancel at any time.",
+              "(3) By clicking the “Place order and pay” button (German: „Zahlungspflichtig bestellen“), you make a binding offer to buy the goods in your cart. The contract is concluded once payment via PayPal has been carried out; we confirm this immediately on the page and by email.",
               "(4) After your order, we send you an order confirmation by email with the contract details, these terms and the withdrawal information.",
             ]}
           />
@@ -153,8 +154,7 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[]; up
             items={[
               "(1) All prices are final prices. As a small business under § 19 UStG (German VAT Act), we do not charge or show VAT.",
               <>
-                (2) Shipping costs may be added. They are listed on the “
-                <LegalLink href="/en/versand">Shipping</LegalLink>” page and shown before you complete your order.
+                (2) Shipping costs of €2.95 per order are added; orders of €15 or more ship for free. Details are on the “<LegalLink href="/en/versand">Shipping</LegalLink>” page and shown before you complete your order.
               </>,
             ]}
           />

@@ -5,6 +5,11 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // Files the checkout reads at runtime: the AGB/Widerruf PDFs attached to the
+  // order confirmation.
+  outputFileTracingIncludes: {
+    "/api/checkout/capture": ["./lib/server/assets/**/*"],
+  },
   images: {
     remotePatterns: [
       {

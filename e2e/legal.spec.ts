@@ -126,8 +126,8 @@ test.describe("Price information", () => {
     await page.goto("/en/shop/calm", { waitUntil: "domcontentloaded" });
     await expect(page.getByText(/€85\.00 \/ 1 kg/)).toBeVisible();
     await expect(page.getByText("Net weight: 100 g")).toBeVisible();
-    await expect(page.getByText(/You complete your paid order in the cart via PayPal/)).toBeVisible();
-    await expect(page.getByRole("link", { name: "free shipping" })).toHaveAttribute("href", "/en/versand");
+    await expect(page.getByText(/You review and complete your order in the cart with “Place order and pay”/)).toBeVisible();
+    await expect(page.getByRole("link", { name: "plus shipping" })).toHaveAttribute("href", "/en/versand");
   });
 });
 

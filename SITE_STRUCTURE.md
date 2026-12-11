@@ -145,7 +145,6 @@
      - **Column 1**: Brand & Social
        - "Adama Soaps" (37px, font_4)
      - **Column 2**: Contact Info
-       - Phone: 015730104878
        - Email: info@mysite.com
        - Address: Holzstr.11 2/a, Germany
        - Social Media Icons: Facebook, Instagram, X (Twitter), TikTok
@@ -217,7 +216,6 @@
 
 ## Contact Information
 
-- **Phone**: 015730104878
 - **Email**: info@mysite.com
 - **Address**: Holzstr.11 2/a, Germany
 

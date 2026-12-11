@@ -62,7 +62,7 @@
     "freeShipping": "free shipping",
     "plusShipping": "plus shipping",
     "deliveryTime": "Delivery {time}",
-    "orderNotice": "You complete your paid order in the cart via PayPal. Our <terms>Terms & Conditions</terms> apply. Information on your <withdrawal>right of withdrawal</withdrawal>."
+    "orderNotice": "You review and complete your order in the cart with “Place order and pay”. Our <terms>Terms & Conditions</terms> apply. Information on your <withdrawal>right of withdrawal</withdrawal>."
   },
   "products": {
     "calm": {
@@ -191,6 +191,66 @@
   },
   "common": {
     "learnMore": "Learn More",
-    "viewProduct": "View Product"
+    "viewProduct": "View Product",
+    "back": "Back"
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "button": "Shopping cart, {count} items",
+    "empty": "Your cart is empty.",
+    "continueShopping": "Continue shopping",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping (DHL)",
+    "free": "free",
+    "total": "Total",
+    "noVat": "No VAT shown (§ 19 UStG)",
+    "freeShippingMissing": "{amount} more for free shipping",
+    "freeShippingReached": "Your order ships for free.",
+    "delivery": "Delivery within Germany, {time}.",
+    "payHeading": "Payment",
+    "payNote": "Next, choose your payment method and delivery address at PayPal. Then you check your order here once more and complete it with “Place order and pay”.",
+    "unavailable": "Checkout is not available right now. Please try again later or email us at {email}.",
+    "paypalError": "PayPal could not be opened. Please try again.",
+    "added": "In your cart",
+    "toCart": "View cart",
+    "chooseScents": "Your two soaps",
+    "soap1": "Soap 1",
+    "soap2": "Soap 2",
+    "choose": "Please choose",
+    "scentsRequired": "Please choose two soaps.",
+    "review": {
+      "title": "Review your order",
+      "loading": "Loading your order …",
+      "intro": "Please check your details. Your order is only placed when you click “Place order and pay”.",
+      "address": "Delivery address",
+      "email": "Order confirmation to",
+      "payment": "Payment method",
+      "paypal": "PayPal",
+      "items": "Your items",
+      "change": "Change delivery address or payment method",
+      "terms": "Our <terms>Terms & Conditions</terms> apply. Information on your <withdrawal>right of withdrawal</withdrawal> is in the withdrawal information.",
+      "order": "Place order and pay",
+      "ordering": "Placing your order …"
+    },
+    "errors": {
+      "country": "We only deliver within Germany. Please choose a delivery address in Germany at PayPal.",
+      "mismatch": "This order does not match our current prices. Please start the payment again from your cart.",
+      "not_approved": "The payment has not been approved at PayPal yet. Please start the payment again from your cart.",
+      "not_found": "This order was not found. Please start the payment again from your cart.",
+      "declined": "PayPal declined the payment. Please start the payment again and choose a different payment method.",
+      "not_configured": "Checkout is not available right now. Please email us at {email}.",
+      "generic": "Something went wrong. Please try again or email us at {email}.",
+      "backToCart": "Back to cart"
+    },
+    "done": {
+      "title": "Thank you for your order!",
+      "text": "We have sent the order confirmation to {email}.",
+      "shipping": "We ship your soaps with DHL, delivery {time}.",
+      "back": "Back to the shop"
+    }
   }
 }
