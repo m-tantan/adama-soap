@@ -191,7 +191,8 @@
   },
   "common": {
     "learnMore": "Learn More",
-    "viewProduct": "View Product"
+    "viewProduct": "View Product",
+    "back": "Back"
   },
   "cart": {
     "title": "Shopping cart",

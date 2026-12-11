@@ -160,3 +160,19 @@ test.describe("Shipping texts", () => {
     await expect(page.getByText(/„Zahlungspflichtig bestellen“ geben Sie ein verbindliches Angebot/)).toBeVisible();
   });
 });
+
+test.describe("Back button on product pages", () => {
+  test("goes back to the home page after opening a product from there", async ({ page }) => {
+    await page.goto("/de");
+    await page.locator('a[href^="/de/shop/"]').first().click();
+    await expect(page).toHaveURL(/\/de\/shop\/[a-z-]+$/);
+    await page.getByRole("link", { name: "Zurück" }).click();
+    await expect(page).toHaveURL(/\/de\/?$/);
+  });
+
+  test("direct visitors are taken to the home page", async ({ page }) => {
+    await page.goto("/en/shop/forest", { waitUntil: "domcontentloaded" });
+    await page.getByRole("link", { name: "Back" }).click();
+    await expect(page).toHaveURL(/\/en\/?$/);
+  });
+});

@@ -6,6 +6,7 @@ import { useLocale, useTranslations, useMessages } from "next-intl";
 import { Product } from "@/types";
 import Link from "next/link";
 import AddToCartButton from "./AddToCartButton";
+import BackButton from "./BackButton";
 import PriceInfo, { usePriceFormatter } from "./PriceInfo";
 
 type Tab = "story" | "ingredients";
@@ -42,8 +43,9 @@ export default function ProductDetails({ product }: { product: Product }) {
   return (
     <div
       className="max-w-[980px] mx-auto px-6 lg:px-8"
-      style={{ paddingTop: "48px", paddingBottom: "64px" }}
+      style={{ paddingTop: "32px", paddingBottom: "64px" }}
     >
+      <BackButton />
       <div className="grid md:grid-cols-2" style={{ gap: "64px" }}>
         {/* Images: stay in view below the sticky header while the text scrolls (desktop) */}
         <div className="md:sticky md:self-start" style={{ top: "124px" }}>
