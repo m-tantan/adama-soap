@@ -103,11 +103,18 @@ test.describe("Price information", () => {
 
   test("product photos stay in view while scrolling (desktop)", async ({ page, isMobile }) => {
     test.skip(isMobile, "single column on phones");
+    // Layout check only: keep PayPal's form out so the page height is the same everywhere.
+    await page.route(/paypalobjects\.com/, (route) => route.abort());
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/en/shop/calm", { waitUntil: "domcontentloaded" });
     const photo = page.locator("main img").first();
-    await page.mouse.wheel(0, 700);
-    await page.waitForTimeout(400);
+    await expect(photo).toBeVisible();
+    // The photo column is sticky below the 100 px header…
+    const column = photo.locator("xpath=ancestor::div[contains(@class, 'md:sticky')][1]");
+    await expect(column).toHaveCSS("position", "sticky");
+    // …so after a short scroll the photo is still fully below the header.
+    await page.evaluate(() => window.scrollTo(0, 300));
+    await page.waitForTimeout(300);
     const box = await photo.boundingBox();
     expect(box?.y ?? -1).toBeGreaterThanOrEqual(100);
   });
