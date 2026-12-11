@@ -19,11 +19,15 @@ export const RETURN_ADDRESS = {
 export const DELIVERY_TIME = { de: "3–5 Werktage", en: "3–5 business days" } as const;
 export const CARRIER = "DHL";
 
-// Until our own cart (Phase 3) can charge shipping, every order ships free.
-export const FREE_SHIPPING = true;
+// Shipping within Germany: 2,95 €, free from an order value of 15 €.
+// The amounts the cart charges live in lib/shop.ts (SHIPPING_FEE_CENTS, FREE_SHIPPING_FROM_CENTS).
+export const SHIPPING_TEXT = {
+  de: "2,95 € pro Bestellung; ab 15 € Bestellwert versandkostenfrei",
+  en: "€2.95 per order; free shipping from an order value of €15",
+} as const;
 
 // Date the legal texts went live, shown as "Stand" / "Last updated".
-export const LEGAL_LAST_UPDATED = { de: "10. Dezember 2026", en: "10 December 2026" } as const;
+export const LEGAL_LAST_UPDATED = { de: "11. Dezember 2026", en: "11 December 2026" } as const;
 
 
 export type Locale = "de" | "en";

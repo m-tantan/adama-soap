@@ -63,7 +63,12 @@ const content = {
             (Art. 6 Abs. 1 lit. b DSGVO).<br /><br />
             Steuer- und handelsrechtlich relevante Daten (z. B. Rechnungen) werden gemäß §§ 147 AO, 257 HGB
             für 10 Jahre aufbewahrt. Sonstige bestellbezogene Daten werden nach vollständiger Abwicklung gelöscht,
-            sofern keine gesetzliche Aufbewahrungspflicht besteht.
+            sofern keine gesetzliche Aufbewahrungspflicht besteht.<br /><br />
+            Ihre Bestelldaten erhalten wir von PayPal, nachdem Sie dort Zahlungsart und Lieferadresse gewählt haben.
+            Rechnungen und Bestellbestätigungen senden wir Ihnen per E-Mail (siehe „E-Mail-Versand“). Für die
+            fortlaufende Vergabe der Rechnungsnummern speichern wir die Rechnungsnummer und die PayPal-Bestellkennung
+            (ohne Namen, Adressen oder E-Mail-Adressen) bei Upstash, Inc., USA, auf Servern in Frankfurt am Main.
+            Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
           </>
         ),
       },
@@ -92,7 +97,9 @@ const content = {
           <>
             Für die Zahlungsabwicklung setzen wir PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal,
             L-2449 Luxemburg ein. Wenn Sie PayPal als Zahlungsmethode wählen, werden die zur Abwicklung notwendigen
-            Daten (Name, Adresse, Bestelldaten) an PayPal übermittelt.<br /><br />
+            Daten (Name, Adresse, Bestelldaten) an PayPal übermittelt. Auf der Warenkorbseite laden wir dazu die
+            PayPal-Schaltflächen direkt von PayPal; dabei verarbeitet PayPal Ihre IP-Adresse und kann zur
+            Betrugsprävention Cookies setzen.<br /><br />
             PayPal verarbeitet diese Daten als eigenständig Verantwortlicher im Sinne der DSGVO.
             Rechtsgrundlage für die Übermittlung ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).
             Weitere Informationen:{" "}
@@ -201,7 +208,12 @@ const content = {
             (Art. 6(1)(b) GDPR).<br /><br />
             Data required by tax and commercial law (e.g. invoices) is retained for 10 years in accordance with
             §§ 147 AO, 257 HGB. Other order-related data is deleted after full completion of the transaction,
-            unless a statutory retention obligation applies.
+            unless a statutory retention obligation applies.<br /><br />
+            We receive your order data from PayPal after you have chosen your payment method and delivery address
+            there. We send invoices and order confirmations by email (see “Sending emails”). To number invoices
+            consecutively, we store the invoice number and the PayPal order ID (without names, addresses or email
+            addresses) with Upstash, Inc., USA, on servers in Frankfurt am Main. A data processing agreement
+            pursuant to Art. 28 GDPR has been concluded with the provider.
           </>
         ),
       },
@@ -230,7 +242,8 @@ const content = {
           <>
             We use PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxembourg for payment
             processing. When you select PayPal as your payment method, the data required to process the transaction
-            (name, address, order data) is transmitted to PayPal.<br /><br />
+            (name, address, order data) is transmitted to PayPal. On the cart page we load the PayPal buttons
+            directly from PayPal; PayPal processes your IP address and may set cookies for fraud prevention.<br /><br />
             PayPal processes this data as an independent controller under GDPR.
             The legal basis for the transfer is Art. 6(1)(b) GDPR (performance of a contract).
             More information:{" "}

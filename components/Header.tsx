@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter, usePathname } from "next/navigation";
 import { withBasePath } from "@/lib/utils";
-import PayPalCartButton from "./PayPalCartButton";
+import CartButton from "./CartButton";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -116,7 +116,7 @@ export default function Header() {
             className="flex items-center justify-end"
             style={{ gap: "32px", flex: "1" }}
           >
-            <PayPalCartButton />
+            <CartButton />
             <select
               value={locale}
               onChange={(e) => switchLocale(e.target.value)}
@@ -162,14 +162,17 @@ export default function Header() {
             />
           </Link>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="text-2xl"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            style={{ color: "#FFFFFF" }}
-          >
-            ☰
-          </button>
+          <div className="flex items-center" style={{ gap: "20px" }}>
+            <CartButton />
+            {/* Mobile Menu Button */}
+            <button
+              className="text-2xl"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              style={{ color: "#FFFFFF" }}
+            >
+              ☰
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
@@ -238,7 +241,6 @@ export default function Header() {
                 Deutsch
               </option>
             </select>
-            <PayPalCartButton />
           </div>
         )}
       </nav>

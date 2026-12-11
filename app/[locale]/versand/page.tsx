@@ -12,8 +12,7 @@ export async function generateMetadata({
     : { title: "Shipping & Delivery | Adama Soaps", description: "Shipping, delivery time and payment – Adama GbR" };
 }
 
-// Shipping costs use variant B (free shipping) until our own cart (Phase 3) can
-// charge a fee. Then switch to variant A from the legal brief.
+// Shipping costs: variant A (2,95 €, free from 15 €), charged by our own cart (lib/shop.ts).
 const emailLink = <LegalLink href={`mailto:${SELLER.email}`}>{SELLER.email}</LegalLink>;
 
 const content: Record<"de" | "en", { title: string; sections: LegalSection[] }> = {
@@ -21,7 +20,10 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[] }> 
     title: "Versand & Lieferung",
     sections: [
       { heading: "Liefergebiet", body: "Wir liefern derzeit nur innerhalb Deutschlands." },
-      { heading: "Versandkosten", body: "Wir liefern innerhalb Deutschlands versandkostenfrei." },
+      {
+        heading: "Versandkosten",
+        body: "Innerhalb Deutschlands berechnen wir 2,95 € Versandkosten pro Bestellung. Ab einem Bestellwert von 15 € liefern wir versandkostenfrei. Die Versandkosten sehen Sie im Warenkorb, bevor Sie bestellen.",
+      },
       {
         heading: "Lieferzeit",
         body: `Die Lieferzeit beträgt ${DELIVERY_TIME.de} nach Zahlungseingang. Wir versenden mit ${CARRIER}. Jede Seife wird bei uns in München von Hand gefertigt; ist ein Produkt vorübergehend nicht vorrätig, informieren wir Sie umgehend per E-Mail.`,
@@ -50,7 +52,10 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[] }> 
     title: "Shipping & delivery",
     sections: [
       { heading: "Delivery area", body: "We currently deliver within Germany only." },
-      { heading: "Shipping costs", body: "Shipping within Germany is free." },
+      {
+        heading: "Shipping costs",
+        body: "Within Germany we charge €2.95 shipping per order. Orders of €15 or more ship for free. You see the shipping costs in the cart before you order.",
+      },
       {
         heading: "Delivery time",
         body: `Delivery takes ${DELIVERY_TIME.en} after payment is received. We ship with ${CARRIER}. Every soap is made by hand in Munich; if a product is temporarily out of stock, we will let you know by email straight away.`,

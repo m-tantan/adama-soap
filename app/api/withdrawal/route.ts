@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { RETURN_ADDRESS, SELLER } from "@/lib/legal";
+import { sendEmail } from "@/lib/server/email";
 import { formatOrderDate, withdrawalSchema, type Withdrawal, type WithdrawalReceipt } from "@/lib/withdrawal";
 
 // Online withdrawal function (§ 356a BGB).
@@ -7,17 +8,12 @@ import { formatOrderDate, withdrawalSchema, type Withdrawal, type WithdrawalRece
 // (email 2) via Resend (resend.com, free up to 3,000 emails a month). Nothing is
 // stored: the emails are the record. Replies go to our Gmail address.
 //
-// Environment variables (Vercel):
-//   RESEND_API_KEY        required, from resend.com → API Keys
-//   RESEND_FROM           optional, default "Adama Soaps <info@adamasoaps.com>"
-//                         (adamasoaps.com must be verified in Resend → Domains)
+// Environment variables (Vercel): RESEND_API_KEY (see lib/server/email.ts) and
 //   WITHDRAWAL_NOTIFY_TO  optional, where our copy goes (default: adamasoaps@gmail.com)
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const RESEND_API_URL = process.env.RESEND_API_URL || "https://api.resend.com/emails";
-const FROM = process.env.RESEND_FROM || "Adama Soaps <info@adamasoaps.com>";
 const NOTIFY_TO = process.env.WITHDRAWAL_NOTIFY_TO || SELLER.email;
 
 // Simple per-instance rate limit against spam: 5 submissions per IP per 10 minutes.
@@ -67,14 +63,6 @@ function berlinTimestamp(date: Date) {
     },
     iso: date.toISOString(),
   };
-}
-
-function escapeHtml(s: string) {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-}
-
-function textToHtml(text: string) {
-  return `<div style="font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#29291F;white-space:pre-wrap">${escapeHtml(text)}</div>`;
 }
 
 function customerEmail(w: Withdrawal, ts: ReturnType<typeof berlinTimestamp>) {
@@ -147,20 +135,6 @@ function ownerEmail(w: Withdrawal, ts: ReturnType<typeof berlinTimestamp>) {
   };
 }
 
-async function sendEmail(to: string, subject: string, text: string, replyTo: string) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) throw new Error("RESEND_API_KEY is not set");
-  const res = await fetch(RESEND_API_URL, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [to], reply_to: replyTo, subject, text, html: textToHtml(text) }),
-    signal: AbortSignal.timeout(15_000),
-  });
-  if (!res.ok) {
-    throw new Error(`Resend responded ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  }
-}
-
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (isRateLimited(ip)) {
@@ -189,7 +163,7 @@ export async function POST(request: Request) {
   // Email 1: acknowledgement to the customer. Only report success if this was sent.
   const ack = customerEmail(withdrawal, ts);
   try {
-    await sendEmail(withdrawal.email, ack.subject, ack.text, SELLER.email);
+    await sendEmail({ to: withdrawal.email, subject: ack.subject, text: ack.text, replyTo: SELLER.email });
   } catch (err) {
     console.error("[withdrawal] acknowledgement email failed", err);
     return NextResponse.json({ error: "email_failed" }, { status: 502 });
@@ -198,7 +172,7 @@ export async function POST(request: Request) {
   // Email 2: our copy. A failure here must not hide the customer's success.
   const copy = ownerEmail(withdrawal, ts);
   try {
-    await sendEmail(NOTIFY_TO, copy.subject, copy.text, withdrawal.email);
+    await sendEmail({ to: NOTIFY_TO, subject: copy.subject, text: copy.text, replyTo: withdrawal.email });
   } catch (err) {
     console.error("[withdrawal] owner notification failed", { receivedAt: ts.iso, err });
   }

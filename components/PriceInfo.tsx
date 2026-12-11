@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { Product } from "@/types";
-import { DELIVERY_TIME, FREE_SHIPPING, asLocale, formatPrice, pricePerKg } from "@/lib/legal";
+import { DELIVERY_TIME, asLocale, formatPrice, pricePerKg } from "@/lib/legal";
 
 /**
  * Line under the price on the product page: price per kg (Grundpreis, PAngV),
@@ -28,7 +28,7 @@ export default function PriceInfo({
   }
   parts.push(t("noVat"));
 
-  const shippingText = FREE_SHIPPING ? t("freeShipping") : t("plusShipping");
+  const shippingText = t("plusShipping");
   const delivery = t("deliveryTime", { time: DELIVERY_TIME[locale] });
 
   return (
