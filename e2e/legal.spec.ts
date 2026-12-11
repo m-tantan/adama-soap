@@ -6,14 +6,14 @@ const legalPages = {
     ["datenschutz", "Datenschutzerklärung"],
     ["agb", "Allgemeine Geschäftsbedingungen (AGB)"],
     ["versand", "Versand & Lieferung"],
-    ["widerruf", "Widerrufsbelehrung"],
+    ["widerruf", "Vertrag widerrufen"],
   ],
   en: [
     ["impressum", "Legal Notice"],
     ["datenschutz", "Privacy Policy"],
     ["agb", "Terms and Conditions"],
     ["versand", "Shipping & delivery"],
-    ["widerruf", "Right of withdrawal"],
+    ["widerruf", "Withdraw from contract"],
   ],
 } as const;
 
@@ -54,7 +54,7 @@ test.describe("Legal pages", () => {
 });
 
 test.describe("Footer legal links", () => {
-  test("German footer lists every legal page and the withdraw button", async ({ page }) => {
+  test("German footer lists every legal page; Vertrag widerrufen opens the withdrawal page", async ({ page }) => {
     await page.goto("/de/");
     const footer = page.locator("footer");
     for (const [name, href] of [
@@ -62,17 +62,17 @@ test.describe("Footer legal links", () => {
       ["Datenschutz", "/de/datenschutz"],
       ["AGB", "/de/agb"],
       ["Versand", "/de/versand"],
-      ["Widerrufsbelehrung", "/de/widerruf"],
+      ["Vertrag widerrufen", "/de/widerruf"],
     ]) {
       await expect(footer.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
     }
   });
 
-  test("footer has no separate withdraw button", async ({ page }) => {
+  test("English footer: the withdrawal link is a single plain link", async ({ page }) => {
     await page.goto("/en/shop");
     const footer = page.locator("footer");
-    await expect(footer.getByRole("link", { name: "Right of withdrawal" })).toHaveAttribute("href", "/en/widerruf");
-    await expect(footer.getByRole("link", { name: /Withdraw from contract/ })).toHaveCount(0);
+    await expect(footer.getByRole("link", { name: "Withdraw from contract" })).toHaveAttribute("href", "/en/widerruf");
+    await expect(footer.getByRole("link", { name: /Withdraw|withdrawal/ })).toHaveCount(1);
   });
 });
 
@@ -131,38 +131,82 @@ test.describe("Price information", () => {
   });
 });
 
-test.describe("Withdrawal by email (Widerrufsbelehrung)", () => {
-  test("German page has an email button with a pre-filled email", async ({ page }) => {
+test.describe("Online withdrawal (footer link Vertrag widerrufen → /widerruf)", () => {
+  test("form sits above the Widerrufsbelehrung and has one button", async ({ page }) => {
     await page.goto("/de/widerruf");
-    await expect(page.getByRole("heading", { name: "Widerruf per E-Mail" })).toBeVisible();
-    const href = (await page.getByRole("link", { name: "E-Mail schreiben" }).getAttribute("href")) ?? "";
-    expect(href.startsWith("mailto:adamasoaps@gmail.com?subject=Widerruf")).toBe(true);
-    expect(decodeURIComponent(href)).toContain("Hiermit widerrufe ich");
-    await expect(page.locator("main form")).toHaveCount(0);
+    const form = page.locator("main form");
+    await expect(form).toBeVisible();
+    await expect(form.getByRole("button")).toHaveCount(1);
+    await expect(form.getByRole("button", { name: "Widerruf bestätigen" })).toBeVisible();
+    const formY = (await form.boundingBox())!.y;
+    const chapterY = (await page.getByRole("heading", { name: "Widerrufsbelehrung", exact: true }).boundingBox())!.y;
+    expect(formY).toBeLessThan(chapterY);
+    await expect(page.getByRole("link", { name: "E-Mail schreiben" })).toHaveCount(0);
   });
 
-  test("English page has the email button", async ({ page }) => {
+  test("submits and shows the receipt time", async ({ page }) => {
+    let sent: Record<string, unknown> | null = null;
+    await page.route("**/api/withdrawal", async (route) => {
+      sent = route.request().postDataJSON();
+      await route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify({ receivedDate: "11.12.2026", receivedTime: "14:32", email: "erika@example.com" }),
+      });
+    });
+    await page.goto("/de/widerruf");
+    await page.getByLabel("Ihr Name").fill("Erika Mustermann");
+    await page.getByLabel("E-Mail-Adresse für die Eingangsbestätigung").fill("erika@example.com");
+    await page.getByLabel("Bestelldatum").fill("2026-12-05");
+    await page.getByRole("button", { name: "Widerruf bestätigen" }).click();
+    await expect(page.getByText(/am 11\.12\.2026 um 14:32 Uhr bei uns eingegangen/)).toBeVisible();
+    expect(sent).toMatchObject({ locale: "de", name: "Erika Mustermann", orderDate: "2026-12-05" });
+  });
+
+  test("required fields block sending", async ({ page }) => {
+    let called = false;
+    await page.route("**/api/withdrawal", (route) => {
+      called = true;
+      return route.abort();
+    });
     await page.goto("/en/widerruf");
-    await expect(page.getByRole("link", { name: "Write an email" })).toHaveAttribute(
-      "href",
-      /^mailto:adamasoaps@gmail\.com\?subject=Withdrawal/,
-    );
+    await page.getByRole("button", { name: "Confirm withdrawal" }).click();
+    await page.waitForTimeout(300);
+    expect(called).toBe(false);
   });
 
-  test("hygiene seal exception is stated (DE + EN)", async ({ page }) => {
+  test("shows an email fallback when sending fails", async ({ page }) => {
+    await page.route("**/api/withdrawal", (route) =>
+      route.fulfill({ status: 502, contentType: "application/json", body: '{"error":"email_failed"}' }),
+    );
+    await page.goto("/en/widerruf");
+    await page.getByLabel("Your name").fill("Jane Doe");
+    await page.getByLabel("Email address for the acknowledgement of receipt").fill("jane@example.com");
+    await page.getByLabel("Order date").fill("2026-12-01");
+    await page.getByRole("button", { name: "Confirm withdrawal" }).click();
+    await expect(page.getByText(/could not be sent just now/)).toBeVisible();
+    await expect(page.getByRole("alert").getByRole("link", { name: "adamasoaps@gmail.com" })).toBeVisible();
+  });
+
+  test("API rejects a request without the required fields", async ({ request }) => {
+    const res = await request.post("/api/withdrawal", {
+      data: { locale: "de" },
+      headers: { "x-forwarded-for": "203.0.113.7" },
+    });
+    expect(res.status()).toBe(400);
+  });
+
+  test("statutory text mentions the online function; hygiene exception stated", async ({ page }) => {
     await page.goto("/de/widerruf");
-    await expect(page.getByRole("heading", { name: "Vorzeitiges Erlöschen des Widerrufsrechts" })).toBeVisible();
+    await expect(page.getByText(/auch online über die Funktion „Vertrag widerrufen“/)).toBeVisible();
     await expect(page.getByText(/noch ungeöffnet und unbenutzt in ihrer Verpackung/)).toBeVisible();
     await page.goto("/en/widerruf");
     await expect(page.getByText(/still unopened and unused in their packaging/)).toBeVisible();
+    await page.goto("/de/agb");
+    await expect(page.getByText(/über die Funktion „Vertrag widerrufen“/)).toBeVisible();
   });
 
-  test("old withdrawal page is gone and no text promises an online function", async ({ page }) => {
+  test("old separate withdrawal page stays gone", async ({ page }) => {
     const res = await page.goto("/de/vertrag-widerrufen");
     expect(res?.status()).toBe(404);
-    await page.goto("/de/widerruf");
-    await expect(page.getByText(/auch online unter/)).toHaveCount(0);
-    await page.goto("/de/agb");
-    await expect(page.getByText(/auch online über die Schaltfläche/)).toHaveCount(0);
   });
 });

@@ -94,8 +94,8 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[]; up
           <>
             Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Einzelheiten finden Sie in unserer
             Widerrufsbelehrung unter <LegalLink href="/de/widerruf">www.adamasoaps.com/de/widerruf</LegalLink>. Den
-            Widerruf können Sie z. B. per E-Mail an{" "}
-            <LegalLink href={`mailto:${SELLER.email}`}>{SELLER.email}</LegalLink> erklären.
+            Widerruf können Sie über die Funktion „Vertrag widerrufen“ (Link im Seitenfuß jeder Seite) oder z. B. per
+            E-Mail an <LegalLink href={`mailto:${SELLER.email}`}>{SELLER.email}</LegalLink> erklären.
           </>
         ),
       },
@@ -181,8 +181,9 @@ const content: Record<"de" | "en", { title: string; sections: LegalSection[]; up
         body: (
           <>
             Consumers have a statutory right of withdrawal. Details are in our withdrawal information at{" "}
-            <LegalLink href="/en/widerruf">www.adamasoaps.com/en/widerruf</LegalLink>. You can, for example, withdraw by
-            email to <LegalLink href={`mailto:${SELLER.email}`}>{SELLER.email}</LegalLink>.
+            <LegalLink href="/en/widerruf">www.adamasoaps.com/en/widerruf</LegalLink>. You can withdraw using the “Withdraw from contract”
+            function (link in the footer of every page) or, for example, by email to{" "}
+            <LegalLink href={`mailto:${SELLER.email}`}>{SELLER.email}</LegalLink>.
           </>
         ),
       },

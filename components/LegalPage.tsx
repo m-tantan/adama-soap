@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 
-// Shared layout for Impressum, Datenschutz, AGB, Versand, Widerruf and
-// Vertrag widerrufen, so every legal page looks the same.
+// Shared layout for Impressum, Datenschutz, AGB, Versand and Widerruf,
+// so every legal page looks the same.
 
 export const legalColors = {
   background: "#29291F",
@@ -28,6 +28,8 @@ const smallCapsStyle: CSSProperties = {
 export interface LegalSection {
   heading: string;
   body: ReactNode;
+  /** Optional larger heading that starts a new part of the page above this section. */
+  chapter?: string;
 }
 
 export function LegalLink({
@@ -127,10 +129,25 @@ export default function LegalPage({
           </div>
         )}
         {sections.map((section, i) => (
-          <section key={i} className={i < sections.length - 1 || children ? "mb-10" : ""}>
-            <LegalSectionHeading>{section.heading}</LegalSectionHeading>
-            <LegalBody>{section.body}</LegalBody>
-          </section>
+          <div key={i}>
+            {section.chapter && (
+              <h2
+                className="font-title font-bold mb-8 pt-12"
+                style={{
+                  fontSize: "28px",
+                  lineHeight: "1.2em",
+                  color: legalColors.heading,
+                  borderTop: "1px solid rgba(207, 203, 192, 0.2)",
+                }}
+              >
+                {section.chapter}
+              </h2>
+            )}
+            <section className={i < sections.length - 1 || children ? "mb-10" : ""}>
+              <LegalSectionHeading>{section.heading}</LegalSectionHeading>
+              <LegalBody>{section.body}</LegalBody>
+            </section>
+          </div>
         ))}
         {children}
       </div>

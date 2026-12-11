@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import LegalPage, { LegalLink, legalButtonStyle, legalLinkClass, type LegalSection } from "@/components/LegalPage";
+import LegalPage, { LegalLink, type LegalSection } from "@/components/LegalPage";
+import WithdrawalForm from "@/components/WithdrawalForm";
 import Paragraphs from "@/components/Paragraphs";
 import { RETURN_ADDRESS, SELLER } from "@/lib/legal";
 
@@ -10,32 +10,18 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   return locale === "de"
-    ? { title: "Widerrufsbelehrung | Adama Soaps", description: "Widerrufsbelehrung und Muster-Widerrufsformular – Adama GbR" }
-    : { title: "Right of withdrawal | Adama Soaps", description: "Right of withdrawal and model withdrawal form – Adama GbR" };
+    ? { title: "Vertrag widerrufen | Adama Soaps", description: "Vertrag online widerrufen, Widerrufsbelehrung und Muster-Widerrufsformular – Adama GbR" }
+    : { title: "Withdraw from contract | Adama Soaps", description: "Withdraw from your contract online, right of withdrawal and model withdrawal form – Adama GbR" };
 }
 
 // Statutory model text (Anlage 1 zu Art. 246a § 1 Abs. 2 Satz 2 EGBGB). The German text is binding.
-// Withdrawals are made by email (or letter); there is no online form. The "Vorzeitiges
+// The page starts with the online withdrawal function (§ 356a BGB; the footer link
+// "Vertrag widerrufen" leads here), followed by the Widerrufsbelehrung. The "Vorzeitiges
 // Erlöschen" section is the statutory exception for sealed hygiene goods (§ 312g Abs. 2 Nr. 3 BGB).
 // Do not change the wording except for the values in lib/legal.ts.
 
 const sellerDe = `${SELLER.name}, ${SELLER.owners}, ${SELLER.street}, ${SELLER.postcode} ${SELLER.city.de}, E-Mail: ${SELLER.email}`;
 const sellerEn = `${SELLER.name}, ${SELLER.owners}, ${SELLER.street}, ${SELLER.postcode} ${SELLER.city.en}, ${SELLER.country.en}, email: ${SELLER.email}`;
-
-function mailto(subject: string, body: string) {
-  return `mailto:${SELLER.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
-function EmailSection({ text, button, href }: { text: ReactNode; button: string; href: string }) {
-  return (
-    <>
-      <p className="mb-6">{text}</p>
-      <a href={href} className={`font-button ${legalLinkClass}`} style={legalButtonStyle}>
-        {button}
-      </a>
-    </>
-  );
-}
 
 function FormLines({ lines }: { lines: string[] }) {
   return (
@@ -51,40 +37,34 @@ function FormLines({ lines }: { lines: string[] }) {
 
 const content: Record<
   "de" | "en",
-  { title: string; intro: string; sections: LegalSection[] }
+  { title: string; intro: string; sections: (locale: "de" | "en") => LegalSection[] }
 > = {
   de: {
-    title: "Widerrufsbelehrung",
+    title: "Vertrag widerrufen",
     intro:
-      "Verbraucher haben ein vierzehntägiges Widerrufsrecht. Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können.",
-    sections: [
+      "Hier können Sie Ihren Vertrag ohne Angabe von Gründen widerrufen. Darunter finden Sie die vollständige Widerrufsbelehrung.",
+    sections: (locale) => [
       {
-        heading: "Widerruf per E-Mail",
-        body: (
-          <EmailSection
-            text={
-              <>
-                Am einfachsten widerrufen Sie mit einer E-Mail an{" "}
-                <LegalLink href={`mailto:${SELLER.email}`}>{SELLER.email}</LegalLink>. Bitte geben Sie Ihren Namen,
-                Ihre Anschrift, das Bestelldatum und die Bestellnummer oder den PayPal-Transaktionscode an.
-              </>
-            }
-            button="E-Mail schreiben"
-            href={mailto(
-              "Widerruf",
-              "Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der folgenden Waren:\n\nBestellt am / erhalten am:\nBestellnummer oder PayPal-Transaktionscode:\nName:\nAnschrift:",
-            )}
-          />
-        ),
+        heading: "Widerruf erklären",
+        body: <WithdrawalForm locale={locale} />,
       },
       {
+        chapter: "Widerrufsbelehrung",
         heading: "Widerrufsrecht",
         body: (
           <Paragraphs
             items={[
+              "Verbraucher haben ein vierzehntägiges Widerrufsrecht. Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können.",
               "Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.",
               "Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen haben bzw. hat.",
               `Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (${sellerDe}) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.`,
+              <>
+                Sie können Ihr Widerrufsrecht auch online über die Funktion „Vertrag widerrufen“ oben auf dieser
+                Seite ausüben (<LegalLink href="/de/widerruf">www.adamasoaps.com/de/widerruf</LegalLink>, Link im
+                Seitenfuß jeder Seite). Wenn Sie diese Funktion nutzen, übermitteln wir Ihnen auf einem dauerhaften
+                Datenträger (z. B. durch eine E-Mail) unverzüglich eine Eingangsbestätigung mit Informationen zum Inhalt
+                der Widerrufserklärung sowie dem Datum und der Uhrzeit ihres Eingangs.
+              </>,
               "Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.",
             ]}
           />
@@ -141,37 +121,31 @@ const content: Record<
     ],
   },
   en: {
-    title: "Right of withdrawal",
+    title: "Withdraw from contract",
     intro:
-      "Consumers have a fourteen-day right of withdrawal. A consumer is any natural person who enters into a legal transaction for purposes that are predominantly outside their trade, business or profession.",
-    sections: [
+      "Here you can withdraw from your contract without giving any reason. The full withdrawal information follows below.",
+    sections: (locale) => [
       {
-        heading: "Withdrawal by email",
-        body: (
-          <EmailSection
-            text={
-              <>
-                The easiest way to withdraw is to email us at{" "}
-                <LegalLink href={`mailto:${SELLER.email}`}>{SELLER.email}</LegalLink>. Please include your name,
-                your address, the order date and the order number or PayPal transaction ID.
-              </>
-            }
-            button="Write an email"
-            href={mailto(
-              "Withdrawal",
-              "I hereby give notice that I withdraw from my contract of sale of the following goods:\n\nOrdered on / received on:\nOrder number or PayPal transaction ID:\nName:\nAddress:",
-            )}
-          />
-        ),
+        heading: "Declare withdrawal",
+        body: <WithdrawalForm locale={locale} />,
       },
       {
+        chapter: "Right of withdrawal",
         heading: "Right of withdrawal",
         body: (
           <Paragraphs
             items={[
+              "Consumers have a fourteen-day right of withdrawal. A consumer is any natural person who enters into a legal transaction for purposes that are predominantly outside their trade, business or profession.",
               "You have the right to withdraw from this contract within fourteen days without giving any reason.",
               "The withdrawal period will expire after fourteen days from the day on which you acquire, or a third party other than the carrier and indicated by you acquires, physical possession of the goods.",
               `To exercise the right of withdrawal, you must inform us (${sellerEn}) of your decision to withdraw from this contract by an unequivocal statement (e.g. a letter sent by post or an email). You may use the attached model withdrawal form, but it is not obligatory.`,
+              <>
+                You can also exercise your right of withdrawal online using the “Withdraw from contract” function at
+                the top of this page (<LegalLink href="/en/widerruf">www.adamasoaps.com/en/widerruf</LegalLink>, link in
+                the footer of every page). If you use this function, we will send you an acknowledgement of receipt on a
+                durable medium (e.g. by email) without delay, stating the content of your withdrawal and the date and
+                time it was received.
+              </>,
               "To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.",
             ]}
           />
@@ -238,5 +212,5 @@ export default async function WiderrufPage({
   const lang = locale === "de" ? "de" : "en";
   const c = content[lang];
 
-  return <LegalPage eyebrow="Legal" title={c.title} intro={c.intro} sections={c.sections} />;
+  return <LegalPage eyebrow="Legal" title={c.title} intro={c.intro} sections={c.sections(lang)} />;
 }
