@@ -71,6 +71,26 @@ test.describe("Homepage", () => {
   test("renders CafePartners section", async ({ page }) => {
     await expect(page.getByText(/Our Partners/i)).toBeVisible();
     await expect(page.getByText(/Cafe Faber/i)).toBeVisible();
+    // 8 partners, one of them with two places
+    await expect(page.locator("button[aria-pressed]")).toHaveCount(9);
+  });
+
+  test("pointing at a partner opens it on the map", async ({ page, isMobile }) => {
+    const address = page.getByRole("button", { name: "St.-Anna-Straße 11, 80538 München", exact: true });
+    await expect(page.getByTestId("map-popup")).toHaveCount(0);
+    if (isMobile) await address.tap();
+    else await address.hover();
+    const popup = page.getByTestId("map-popup");
+    await expect(popup).toContainText("Café Dukatz");
+    await expect(popup).toContainText("St.-Anna-Straße 11");
+    await expect(popup.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute("href", /google\.com\/maps/);
+    await expect(popup).toBeInViewport();
+
+    // A tap on the map closes the popup, so it never blocks another pin
+    await page.getByAltText("Map of Munich with our partner cafés and shops").click({ position: { x: 12, y: 12 } });
+    await expect(popup).toHaveCount(0);
+    await page.getByRole("button", { name: /^Café Blá, / }).click();
+    await expect(popup).toContainText("Lilienstraße 34");
   });
 
   test("renders sustainability partners", async ({ page }) => {

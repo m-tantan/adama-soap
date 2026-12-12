@@ -36,14 +36,17 @@
     "whyText": "Our commitment to the environment guides every step - from collecting coffee grounds at Munich cafés to our zero waste kraft paper packaging. Every bar of sustainable soap you choose supports a healthier planet."
   },
   "cafePartners": {
-    "title": "We turn their coffee waste into soaps - you'll find Adama available in these cafés.",
+    "title": "We turn their coffee waste into soaps - you'll find Adama in these cafés and shops.",
     "ourPartners": "Our Partners",
     "onlineShop": "Online Shop",
     "cooperationText": "Cooperation with a local cafe, turning their Coffee waste into soaps",
+    "cafes": "Cafés",
+    "mapAlt": "Map of Munich with our partner cafés and shops",
+    "mapData": "Map data:",
+    "openInMaps": "Open in Google Maps",
     "joinTitle": "Your café here?",
     "joinText": "Partner with us and turn your coffee waste into something beautiful.",
-    "sustainabilityPartners": "Sustainability Partners",
-    "sustainabilityTitle": "You can also find Adama at these eco-friendly stores."
+    "sustainabilityPartners": "Sustainability Partners"
   },
   "followUs": {
     "title": "Follow Us"
