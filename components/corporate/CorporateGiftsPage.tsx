@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { getMessages, getTranslations } from "next-intl/server";
 import { legalButtonStyle, legalLinkClass, legalSecondaryButtonStyle } from "@/components/LegalPage";
-import { googleReviews } from "@/data/corporateGifts";
+import { corporateClients, googleReviews } from "@/data/corporateGifts";
 import { asLocale } from "@/lib/legal";
 import { withBasePath } from "@/lib/utils";
 import GiftPlanner, { WholesaleButton } from "./GiftPlanner";
@@ -216,6 +216,11 @@ export default async function CorporateGiftsPage({ locale: localeParam }: { loca
           <p className="font-body mt-6" style={smallText}>
             {t("reviews.note")}
           </p>
+          {corporateClients.length > 0 && (
+            <p className="font-body mt-6" style={bodyText}>
+              {t("reviews.trustedBy")} <strong>{corporateClients.join(" · ")}</strong>
+            </p>
+          )}
         </Section>
 
         <Section background={DARK}>

@@ -121,6 +121,9 @@ export const googleReviews = [
   { name: "Angela S.", text: "These wonderful soaps are an absolute must-have!" },
 ];
 
+/** Companies shown under "Trusted by". Only add names with the company's permission. */
+export const corporateClients = ["CE Haus & Gartenservice"];
+
 export interface GiftEstimate {
   discountPercent: number;
   /** Everything for one recipient: the set after the discount plus extras. */
