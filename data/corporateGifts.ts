@@ -125,8 +125,8 @@ export interface CorporateClient {
   name: string;
   order: Text;
   text: Text;
-  /** Paths under /public. */
-  images: { src: string; alt: Text }[];
+  /** Background photo of the section, path under /public. */
+  image: string;
   /** One sentence from the company, in their own words. Shown only when filled in. */
   quote?: Text;
 }
@@ -140,16 +140,7 @@ export const corporateClients: CorporateClient[] = [
       en: "Each soap came in our Adama band, tied with cord and a sprig of fir. The note carries their logo and their own Christmas greeting.",
       de: "Jede Seife kam in unserer Adama-Banderole, gebunden mit Kordel und einem Tannenzweig. Auf der Karte: ihr Logo und ihr eigener Weihnachtsgruß.",
     },
-    images: [
-      {
-        src: "/images/corporate/ce-christmas-soap.jpg",
-        alt: { en: "Adama soap with a fir sprig and a note with the company's logo", de: "Adama-Seife mit Tannenzweig und einer Karte mit dem Firmenlogo" },
-      },
-      {
-        src: "/images/corporate/ce-christmas-box.jpg",
-        alt: { en: "A box full of Forest soaps with company notes, ready to hand out", de: "Eine Kiste voller Forest-Seifen mit Firmenkarten, bereit zum Verschenken" },
-      },
-    ],
+    image: "/images/corporate/ce-christmas-box.jpg",
   },
 ];
 

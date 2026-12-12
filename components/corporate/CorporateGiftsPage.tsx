@@ -161,44 +161,49 @@ export default async function CorporateGiftsPage({ locale: localeParam }: { loca
 
       {/* Gift sets, calculator and (below the sections in between) the quote form */}
       <GiftPlanner locale={locale}>
-        {corporateClients.length > 0 && (
-          <Section background={DARK}>
-            <SectionTitle>{t("clients.title")}</SectionTitle>
-            {corporateClients.map((client) => (
-              <article key={client.name} className="bg-white/10 rounded-lg overflow-hidden grid md:grid-cols-2 mb-6 last:mb-0">
-                <div className="grid gap-1">
-                  {client.images.map((image) => (
-                    <div key={image.src} className="relative" style={{ aspectRatio: "16 / 9" }}>
-                      <Image
-                        src={withBasePath(image.src)}
-                        alt={image.alt[locale]}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 460px"
-                      />
-                    </div>
-                  ))}
-                </div>
-                <div className="p-6 md:p-8 flex flex-col justify-center">
-                  <h3 className="font-title font-bold mb-2" style={{ fontSize: "25px", lineHeight: "1.3em", color: "#FFFFFF" }}>
-                    {client.name}
-                  </h3>
-                  <p className="font-heading mb-4" style={{ fontSize: "17px", lineHeight: "1.5em", color: "#D7D5AC", fontWeight: 600 }}>
-                    {client.order[locale]}
-                  </p>
-                  <p className="font-body" style={bodyText}>
-                    {client.text[locale]}
-                  </p>
-                  {client.quote && (
-                    <blockquote className="font-body mt-5 pl-4" style={{ ...bodyText, borderLeft: "2px solid #D7D5AC" }}>
-                      “{client.quote[locale]}”
-                    </blockquote>
-                  )}
-                </div>
-              </article>
-            ))}
-          </Section>
-        )}
+        {/* Company orders: the photo fills the section, a dark fade keeps the text readable */}
+        {corporateClients.map((client, i) => (
+          <section key={client.name} className="relative overflow-hidden" style={{ backgroundColor: DARK }}>
+            {/* Phones: photo on top. Larger screens: photo on the right. */}
+            <div className="absolute inset-x-0 top-0 h-[430px] md:h-auto md:bottom-0 md:left-[36%]">
+              <Image
+                src={withBasePath(client.image)}
+                alt=""
+                fill
+                className="object-cover"
+                style={{ objectPosition: "50% 42%" }}
+                sizes="(max-width: 768px) 100vw, 64vw"
+              />
+              <div
+                className="absolute inset-0 md:hidden"
+                style={{ background: "linear-gradient(to top, rgb(41, 41, 31) 2%, rgba(41, 41, 31, 0) 45%)" }}
+              />
+              <div
+                className="absolute inset-0 hidden md:block"
+                style={{ background: "linear-gradient(to right, rgb(41, 41, 31) 2%, rgba(41, 41, 31, 0) 45%)" }}
+              />
+            </div>
+            <div className="relative max-w-[980px] mx-auto px-6 lg:px-8 flex flex-col md:justify-center md:min-h-[560px] pt-[400px] pb-16 md:pt-16">
+              <div className="md:max-w-[380px]">
+                {i === 0 && <SectionTitle>{t("clients.title")}</SectionTitle>}
+                <h3 className="font-title font-bold mb-2" style={{ fontSize: "25px", lineHeight: "1.3em", color: "#FFFFFF" }}>
+                  {client.name}
+                </h3>
+                <p className="font-heading mb-4" style={{ fontSize: "17px", lineHeight: "1.5em", color: "#D7D5AC", fontWeight: 600 }}>
+                  {client.order[locale]}
+                </p>
+                <p className="font-body" style={bodyText}>
+                  {client.text[locale]}
+                </p>
+                {client.quote && (
+                  <blockquote className="font-body mt-5 pl-4" style={{ ...bodyText, borderLeft: "2px solid #D7D5AC" }}>
+                    “{client.quote[locale]}”
+                  </blockquote>
+                )}
+              </div>
+            </div>
+          </section>
+        ))}
 
         <Section background={OLIVE}>
           <SectionTitle>{t("occasions.title")}</SectionTitle>
