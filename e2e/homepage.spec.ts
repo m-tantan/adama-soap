@@ -28,16 +28,20 @@ test.describe("Homepage", () => {
     await expect(logo).toBeVisible();
   });
 
-  test("renders DiscoverSoaps section with products", async ({ page }) => {
+  test("renders DiscoverSoaps section with products", async ({ page, isMobile }) => {
     // Shop title area
     await expect(page.getByRole("heading", { name: "Shop", exact: true })).toBeVisible();
     await expect(
       page.getByRole("link", { name: /Explore Shop/i }),
     ).toBeVisible();
 
-    // The carousel opens on Forest, Vibrant and the Christmas Duo
-    await expect(page.getByText("Forest").first()).toBeVisible();
-    await expect(page.getByText("Vibrant").first()).toBeVisible();
+    // The carousel opens on Forest, Vibrant and the Christmas Duo;
+    // phones show the Duo first
+    await expect(page.locator("#shop h3:visible")).toHaveText(
+      isMobile
+        ? [/Christmas Duo/, /Forest/, /Vibrant/]
+        : [/Forest/, /Vibrant/, /Christmas Duo/],
+    );
   });
 
   test("renders HeroSection with title and description", async ({ page }) => {

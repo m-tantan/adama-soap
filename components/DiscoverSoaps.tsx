@@ -18,6 +18,14 @@ export default function DiscoverSoaps() {
     ...products.filter((p) => !featuredOrder.includes(p.slug)),
   ];
 
+  // Phones stack the cards, so the Christmas Duo goes on top there
+  const isDuo = (p: (typeof products)[number]) =>
+    p.slug === "adama-christmas-duo";
+  const mobileBestSellers = [
+    ...bestSellers.filter(isDuo),
+    ...bestSellers.filter((p) => !isDuo(p)),
+  ];
+
   return (
     <section
       id="shop"
@@ -54,7 +62,12 @@ export default function DiscoverSoaps() {
             {t("shop.exploreShop")}
           </Link>
         </div>
-        <BestSellersCarousel products={bestSellers} />
+        <div className="md:hidden">
+          <BestSellersCarousel products={mobileBestSellers} />
+        </div>
+        <div className="hidden md:block">
+          <BestSellersCarousel products={bestSellers} />
+        </div>
       </div>
     </section>
   );
