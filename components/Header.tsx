@@ -14,6 +14,7 @@ export default function Header() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
+  const corporatePath = locale === "de" ? "firmengeschenke" : "corporate-gifts";
 
   const switchLocale = (newLocale: string) => {
     const pathWithoutLocale = pathname.replace(`/${locale}`, "") || "/";
@@ -33,15 +34,15 @@ export default function Header() {
       <nav className="max-w-[1400px] mx-auto px-6 lg:px-8">
         {/* Desktop Nav - using inline media query style due to Tailwind v4 !important issue */}
         <style>{`
-          @media (max-width: 767px) { .desktop-nav { display: none !important; } }
-          @media (min-width: 768px) { .mobile-nav { display: none !important; } }
+          @media (max-width: 1149px) { .desktop-nav { display: none !important; } }
+          @media (min-width: 1150px) { .mobile-nav { display: none !important; } }
         `}</style>
         <div
           className="desktop-nav flex justify-between items-center"
           style={{ height: "100px" }}
         >
           {/* Left Nav */}
-          <div className="flex" style={{ gap: "32px", flex: "1" }}>
+          <div className="flex" style={{ gap: "24px", flex: "1" }}>
             <Link
               href={`/${locale}`}
               className="font-menu transition-opacity duration-300 hover:opacity-70"
@@ -79,6 +80,19 @@ export default function Header() {
             >
               {t("about")}
             </Link>
+            <Link
+              href={`/${locale}/${corporatePath}`}
+              className="font-menu transition-opacity duration-300 hover:opacity-70"
+              style={{
+                fontSize: "16px",
+                lineHeight: "1.4em",
+                color: "#FFFFFF",
+                fontWeight: "400",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {t("corporateGifts")}
+            </Link>
             <a
               href="https://instagram.com/adamasoaps"
               target="_blank"
@@ -99,7 +113,7 @@ export default function Header() {
           <Link
             href={`/${locale}`}
             className="transition-opacity duration-300 hover:opacity-80"
-            style={{ flex: "0 0 auto", margin: "0 60px" }}
+            style={{ flex: "0 0 auto", margin: "0 32px" }}
           >
             <Image
               src={withBasePath("/adama-svg-logo.svg")}
@@ -208,6 +222,16 @@ export default function Header() {
               }}
             >
               {t("about")}
+            </Link>
+            <Link
+              href={`/${locale}/${corporatePath}`}
+              className="block font-menu"
+              style={{
+                fontSize: "16px",
+                color: "#FFFFFF",
+              }}
+            >
+              {t("corporateGifts")}
             </Link>
             <a
               href="https://instagram.com/adamasoaps"

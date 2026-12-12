@@ -107,8 +107,8 @@ const content = {
         ),
       },
       {
-        heading: "6. Kontakt per E-Mail",
-        body: "Wenn Sie uns per E-Mail kontaktieren, speichern wir Ihre Angaben zur Bearbeitung Ihrer Anfrage. Diese Daten werden nicht ohne Ihre Einwilligung weitergegeben und nach Abschluss der Anfrage gelöscht, sofern keine Aufbewahrungspflicht besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.",
+        heading: "6. Kontakt per E-Mail und Anfrageformular",
+        body: "Wenn Sie uns per E-Mail oder über das Anfrageformular für Firmengeschenke kontaktieren (Firma, Name, E-Mail-Adresse, optional Telefonnummer und Logo, Angaben zur gewünschten Bestellung), speichern wir Ihre Angaben zur Bearbeitung Ihrer Anfrage. Diese Daten werden nicht ohne Ihre Einwilligung weitergegeben und nach Abschluss der Anfrage gelöscht, sofern keine Aufbewahrungspflicht besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO.",
       },
       {
         heading: "7. Online-Widerruf",
@@ -118,7 +118,7 @@ const content = {
         heading: "8. E-Mail-Versand",
         body: (
           <>
-            Für den Versand von Eingangs- und Bestellbestätigungen nutzen wir Resend, Inc., USA. Dabei werden Ihr
+            Für den Versand von Anfragen, Eingangs- und Bestellbestätigungen nutzen wir Resend, Inc., USA. Dabei werden Ihr
             Name, Ihre E-Mail-Adresse und der Inhalt der Nachricht bei Resend verarbeitet. Mit dem Anbieter besteht
             ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Die Datenübertragung in die USA erfolgt auf
             Grundlage des EU-US Data Privacy Framework (Art. 45 DSGVO) sowie ergänzend der EU-Standardvertragsklauseln.
@@ -248,8 +248,8 @@ const content = {
         ),
       },
       {
-        heading: "6. Contact by email",
-        body: "If you contact us by email, we store your details to process your enquiry. This data will not be passed on without your consent and will be deleted once the enquiry is resolved, unless a retention obligation applies. The legal basis is Art. 6(1)(f) GDPR.",
+        heading: "6. Contact by email and quote form",
+        body: "If you contact us by email or through the quote form for corporate gifts (company, name, email address, optionally phone number and logo, details of the order you have in mind), we store your details to process your enquiry. This data will not be passed on without your consent and will be deleted once the enquiry is resolved, unless a retention obligation applies. The legal basis is Art. 6(1)(b) GDPR (steps prior to entering into a contract) or Art. 6(1)(f) GDPR.",
       },
       {
         heading: "7. Online withdrawal",
@@ -259,7 +259,7 @@ const content = {
         heading: "8. Sending emails",
         body: (
           <>
-            We use Resend, Inc., USA, to send acknowledgements of receipt and order confirmations. Your name, email
+            We use Resend, Inc., USA, to send enquiries, acknowledgements of receipt and order confirmations. Your name, email
             address and the content of the message are processed by Resend. A data processing agreement pursuant to
             Art. 28 GDPR has been concluded with the provider. Data transfer to the USA is based on the EU-US Data
             Privacy Framework (Art. 45 GDPR) and, in addition, the EU Standard Contractual Clauses.

@@ -11,6 +11,7 @@
     "home": "Startseite",
     "shop": "Shop",
     "about": "Über uns",
+    "corporateGifts": "Firmengeschenke",
     "instagram": "Instagram",
     "cart": "Warenkorb",
     "language": "Deutsch"
@@ -251,6 +252,203 @@
       "text": "Wir haben Ihnen die Bestellbestätigung an {email} geschickt.",
       "shipping": "Wir versenden Ihre Seifen mit DHL, Lieferzeit {time}.",
       "back": "Zurück zum Shop"
+    }
+  },
+  "corporateGifts": {
+    "meta": {
+      "title": "Firmengeschenke aus München - Handgemachte Seife mit Ihrem Logo | Adama Soaps",
+      "description": "Handgemachte vegane Kaffeeseife als Firmengeschenk: Ihr Logo auf der Kraftpapier-Banderole, jedes Set unter 50 €, ab 10 Stück. Jetzt Angebot anfragen."
+    },
+    "hero": {
+      "eyebrow": "Firmengeschenke · Handgemacht in München",
+      "title": "Geschenke, die Ihr Team wirklich benutzt.",
+      "text": "Handgemachte vegane Seife mit Upcycling-Kaffeesatz aus Münchner Cafés, verpackt in Kraftpapier mit Ihrem Logo auf der Banderole. Für Mitarbeitende, Kunden und Events, ab 10 Stück.",
+      "quote": "Angebot anfragen",
+      "catalogue": "Katalog herunterladen"
+    },
+    "trust": [
+      {
+        "title": "5,0 ★",
+        "text": "auf Google"
+      },
+      {
+        "title": "Handgemacht",
+        "text": "Kaltgerührt, in München"
+      },
+      {
+        "title": "Zero Waste",
+        "text": "Upcycling-Kaffeesatz, in Kraftpapier verpackt"
+      },
+      {
+        "title": "Unter 50 €",
+        "text": "Jedes Set, pro Person"
+      }
+    ],
+    "why": {
+      "title": "Ein Geschenk mit einer Geschichte, die bleibt",
+      "items": [
+        {
+          "title": "Lokal und upgecycelt",
+          "text": "In jeder Seife steckt Kaffeesatz, den wir in Münchner Cafés abholen. Eine echte lokale Geschichte, die man sehen und fühlen kann."
+        },
+        {
+          "title": "Ihr Logo, unsere Banderole",
+          "text": "Wir drucken Ihr Logo selbst auf die Kraftpapier-Banderole. So wirken auch kleine Mengen wie für Sie gemacht. Das ist in jedem Set enthalten, ohne Einrichtungskosten."
+        },
+        {
+          "title": "Passend zur 50-€-Grenze",
+          "text": "In Deutschland sind Geschenke an Kunden bis 50 € netto pro Person und Jahr abziehbar, Geschenke an Mitarbeitende bis 50 € im Monat steuerfrei. Darüber zählt der gesamte Betrag. Jedes Set bleibt darunter."
+        }
+      ],
+      "taxNote": "Andere Geschenke und Sachbezüge an dieselbe Person werden mitgerechnet. Was für Sie gilt, klärt Ihre Steuerberatung."
+    },
+    "plans": {
+      "title": "Wählen Sie Ihr Geschenk",
+      "text": "Preise pro Stück, inklusive Ihrer Logo-Banderole und Lieferung innerhalb Münchens. Mischen Sie unsere vier Düfte, wie Sie möchten: Calm (Lavendel), Vibrant (Zitronengras), Sunny Sage (Orange + Salbei) und Forest (Zedernholz + Kiefer).",
+      "perPiece": "pro Stück · ab {min} Stück",
+      "choose": "Auswählen",
+      "photoSoon": "Foto folgt",
+      "note": "Kein Ausweis der Umsatzsteuer (Kleinunternehmer, § 19 UStG). Größere Mengen auf Anfrage. Den Versand außerhalb Münchens bieten wir separat an."
+    },
+    "calculator": {
+      "title": "Preisrechner",
+      "plan": "Geschenkset",
+      "quantity": "Stückzahl",
+      "extras": "Extras",
+      "earlyBird": "Weihnachtsbestellung, bestätigt bis 31. Oktober",
+      "off": "{percent} % Rabatt",
+      "volume": "{percent} % Rabatt ab {from} Stück",
+      "belowMin": "Die Mindestmenge für dieses Set beträgt {min} Stück.",
+      "invalid": "Bitte geben Sie eine ganze Zahl bis {max} ein.",
+      "unit": "Pro Stück",
+      "discount": "inklusive {percent} % Rabatt auf das Set",
+      "total": "Gesamt",
+      "overLimit": "Mit Einzelversand liegen Sie bei mehr als 50 € pro Person. Versandkosten können bei Geschenken an Mitarbeitende auf die Grenze angerechnet werden. Bitte klären Sie das mit Ihrer Steuerberatung.",
+      "note": "Richtpreis, kein verbindliches Angebot. Kein Ausweis der Umsatzsteuer (§ 19 UStG).",
+      "cta": "Dafür ein Angebot anfragen"
+    },
+    "occasions": {
+      "title": "Nicht nur zu Weihnachten",
+      "items": [
+        "Weihnachten und Jahresende",
+        "Willkommenspakete für neue Mitarbeitende",
+        "Geburtstage von Mitarbeitenden",
+        "Dankeschön an Kunden",
+        "Events und Konferenzen",
+        "Willkommensgeschenke für Hotels und Coworking",
+        "Schlüsselübergaben für Immobilienbüros"
+      ]
+    },
+    "how": {
+      "title": "So funktioniert es",
+      "steps": [
+        {
+          "title": "Anfrage senden",
+          "text": "Nennen Sie uns Menge, Anlass und Termin. Ihr Logo können Sie gleich mitschicken."
+        },
+        {
+          "title": "Angebot erhalten",
+          "text": "Sie bekommen innerhalb von 2 Werktagen ein Angebot. Bei konkretem Interesse bringen wir in München ein Muster vorbei."
+        },
+        {
+          "title": "Banderole freigeben",
+          "text": "Wir schicken Ihnen eine Vorschau der Banderole mit Ihrem Logo. Nach Ihrer Freigabe legen wir los."
+        },
+        {
+          "title": "Geliefert, bereit zum Verschenken",
+          "text": "In München persönlich geliefert oder deutschlandweit versendet, etwa 2–3 Wochen nach Ihrer Logo-Freigabe. Zahlung auf Rechnung."
+        }
+      ],
+      "deadline": "Weihnachtsbestellungen: bitte bis zum <strong>15. November</strong> bestellen. Unsere Seifen reifen mehrere Wochen, bevor sie fertig sind."
+    },
+    "reviews": {
+      "title": "Das sagen unsere Kunden",
+      "stars": "5 von 5 Sternen",
+      "source": "Google-Bewertung",
+      "note": "Bewertungen aus unserem Google-Unternehmensprofil. Wir prüfen nicht, ob die Bewertungen von Personen stammen, die bei uns gekauft haben."
+    },
+    "wholesale": {
+      "title": "Cafés, Läden und Hotels",
+      "text": "Möchten Sie Adama selbst verkaufen oder Ihren Gästen anbieten? Wir beliefern Cafés, Läden, Studios und Hotels. Erzählen Sie uns von Ihrem Betrieb, dann schicken wir Ihnen unsere Großhandelskonditionen.",
+      "cta": "Großhandel anfragen"
+    },
+    "form": {
+      "title": "Angebot anfragen",
+      "text": "Erzählen Sie uns, was Sie sich vorstellen. Wir antworten innerhalb von 2 Werktagen.",
+      "talk": "Schreiben Sie uns lieber direkt?",
+      "company": "Firma",
+      "name": "Ihr Name",
+      "email": "E-Mail",
+      "phone": "Telefon (optional)",
+      "giftType": "Geschenk",
+      "unsure": "Noch unsicher",
+      "wholesale": "Großhandel",
+      "quantity": "Menge",
+      "occasion": "Anlass",
+      "choose": "Bitte wählen",
+      "occasions": {
+        "christmas": "Weihnachten und Jahresende",
+        "onboarding": "Willkommenspakete für neue Mitarbeitende",
+        "birthdays": "Geburtstage von Mitarbeitenden",
+        "clients": "Dankeschön an Kunden",
+        "events": "Events und Konferenzen",
+        "other": "Anderer Anlass"
+      },
+      "neededBy": "Benötigt bis",
+      "logo": "Ihr Logo (optional; PNG, SVG oder PDF, max. 4 MB)",
+      "message": "Nachricht (optional)",
+      "messagePlaceholder": "Kartentext, Düfte, Lieferadresse …",
+      "extras": "Extras aus dem Preisrechner: {list}",
+      "privacy": "Wir verwenden Ihre Angaben, um Ihre Anfrage zu beantworten. Mehr dazu in unserer <link>Datenschutzerklärung</link>.",
+      "send": "Anfrage senden",
+      "sending": "Wird gesendet …",
+      "success": "Vielen Dank! Ihre Anfrage ist bei uns eingegangen. Wir antworten innerhalb von 2 Werktagen.",
+      "errors": {
+        "rate_limited": "Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut.",
+        "invalid": "Bitte prüfen Sie Ihre Angaben.",
+        "date": "Bitte wählen Sie ein Datum, das nicht in der Vergangenheit liegt.",
+        "logo": "Bitte wählen Sie eine PNG-, SVG- oder PDF-Datei bis 4 MB. Größere Dateien können Sie uns auch per E-Mail schicken.",
+        "generic": "Ihre Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns an"
+      }
+    },
+    "faq": {
+      "title": "Fragen und Antworten",
+      "items": [
+        {
+          "q": "Wie hoch ist die Mindestmenge?",
+          "a": "Je nach Set 10 bis 30 Stück. Für kleinere Mengen passt unser Christmas Duo aus dem Shop, ohne Logo."
+        },
+        {
+          "q": "Wie lange dauert es?",
+          "a": "Etwa 2–3 Wochen ab Ihrer Logo-Freigabe. Für Weihnachten bestellen Sie bitte bis zum 15. November."
+        },
+        {
+          "q": "Können wir Düfte mischen?",
+          "a": "Ja. Wählen Sie einen Duft für alle oder eine beliebige Mischung aus Calm, Vibrant, Sunny Sage und Forest."
+        },
+        {
+          "q": "Was kostet die Logo-Banderole?",
+          "a": "Nichts extra. Sie ist in jedem Set enthalten, und es gibt keine Einrichtungskosten."
+        },
+        {
+          "q": "Können Sie direkt zu unseren Mitarbeitenden nach Hause liefern?",
+          "a": "Ja, innerhalb Deutschlands. Der Versand an einzelne Adressen kostet 4,95 € pro Paket."
+        },
+        {
+          "q": "Was steckt in den Seifen?",
+          "a": "Pflanzenöle, ätherische Öle und Upcycling-Kaffeesatz. Alle Inhaltsstoffe finden Sie auf den Produktseiten in unserem Shop."
+        },
+        {
+          "q": "Wie bezahlen wir?",
+          "a": "Auf Rechnung. Bei Bestellungen über 500 € bitten wir bei der Bestätigung um 50 % Anzahlung. Als Kleinunternehmer berechnen wir keine Umsatzsteuer (§ 19 UStG)."
+        }
+      ]
+    },
+    "pdf": {
+      "title": "Firmengeschenke",
+      "volume": "Mengenrabatte",
+      "extras": "Extras",
+      "contact": "Angebot anfragen"
     }
   }
 }
