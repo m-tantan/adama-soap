@@ -16,7 +16,7 @@ test.describe("Localization - German", () => {
     await openMenuIfMobile(page);
     const header = page.locator("header");
     // Navigation links should use German text
-    await expect(header.getByRole("link", { name: /Startseite/i })).toBeVisible();
+    await expect(header.getByRole("link", { name: "Firmengeschenke" })).toBeVisible();
     await expect(header.getByRole("link", { name: /Über uns/i })).toBeVisible();
   });
 
