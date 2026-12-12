@@ -16,8 +16,12 @@ test.describe("Homepage", () => {
     await expect(header).toBeVisible();
     await openMenuIfMobile(page);
 
-    await expect(header.getByRole("link", { name: "Home" })).toBeVisible();
-    await expect(header.getByRole("link", { name: "About" })).toBeVisible();
+    // Order: Shop, Corporate gifts, About
+    await expect(header.locator("a.font-menu:visible").filter({ hasNotText: "Instagram" })).toHaveText([
+      "Shop",
+      "Corporate gifts",
+      "About",
+    ]);
     await expect(
       header.getByRole("link", { name: "Instagram" }),
     ).toBeVisible();

@@ -15,6 +15,16 @@ export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
 
+  // Menu order. The logo leads to the home page.
+  const menuLinks = [
+    { href: `/${locale}/shop`, label: t("shop") },
+    {
+      href: `/${locale}/${locale === "de" ? "firmengeschenke" : "corporate-gifts"}`,
+      label: t("corporateGifts"),
+    },
+    { href: `/${locale}/about`, label: t("about") },
+  ];
+
   const switchLocale = (newLocale: string) => {
     const pathWithoutLocale = pathname.replace(`/${locale}`, "") || "/";
     router.push(`/${newLocale}${pathWithoutLocale}`);
@@ -33,73 +43,38 @@ export default function Header() {
       <nav className="max-w-[1400px] mx-auto px-6 lg:px-8">
         {/* Desktop Nav - using inline media query style due to Tailwind v4 !important issue */}
         <style>{`
-          @media (max-width: 767px) { .desktop-nav { display: none !important; } }
-          @media (min-width: 768px) { .mobile-nav { display: none !important; } }
+          @media (max-width: 1149px) { .desktop-nav { display: none !important; } }
+          @media (min-width: 1150px) { .mobile-nav { display: none !important; } }
         `}</style>
         <div
           className="desktop-nav flex justify-between items-center"
           style={{ height: "100px" }}
         >
           {/* Left Nav */}
-          <div className="flex" style={{ gap: "32px", flex: "1" }}>
-            <Link
-              href={`/${locale}`}
-              className="font-menu transition-opacity duration-300 hover:opacity-70"
-              style={{
-                fontSize: "16px",
-                lineHeight: "1.4em",
-                color: "#FFFFFF",
-                fontWeight: "400",
-              }}
-            >
-              {t("home")}
-            </Link>
-            {/* Shop link commented out - not needed with only 2 soaps both displayed on homepage */}
-            {/* <Link
-              href={`/${locale}/shop`}
-              className="font-menu transition-opacity duration-300 hover:opacity-70"
-              style={{
-                fontSize: "16px",
-                lineHeight: "1.4em",
-                color: "#FFFFFF",
-                fontWeight: "400",
-              }}
-            >
-              {t("shop")}
-            </Link> */}
-            <Link
-              href={`/${locale}/about`}
-              className="font-menu transition-opacity duration-300 hover:opacity-70"
-              style={{
-                fontSize: "16px",
-                lineHeight: "1.4em",
-                color: "#FFFFFF",
-                fontWeight: "400",
-              }}
-            >
-              {t("about")}
-            </Link>
-            <a
-              href="https://instagram.com/adamasoaps"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-menu transition-opacity duration-300 hover:opacity-70"
-              style={{
-                fontSize: "16px",
-                lineHeight: "1.4em",
-                color: "#FFFFFF",
-                fontWeight: "400",
-              }}
-            >
-              {t("instagram")}
-            </a>
+          <div className="flex" style={{ gap: "24px", flex: "1" }}>
+            {menuLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="font-menu transition-opacity duration-300 hover:opacity-70"
+                style={{
+                  fontSize: "16px",
+                  lineHeight: "1.4em",
+                  color: "#FFFFFF",
+                  fontWeight: "400",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
           {/* Logo (Center) */}
           <Link
             href={`/${locale}`}
             className="transition-opacity duration-300 hover:opacity-80"
-            style={{ flex: "0 0 auto", margin: "0 60px" }}
+            style={{ flex: "0 0 auto", margin: "0 32px" }}
           >
             <Image
               src={withBasePath("/adama-svg-logo.svg")}
@@ -111,11 +86,25 @@ export default function Header() {
             />
           </Link>
 
-          {/* Right Nav - Language Switcher + Cart */}
+          {/* Right Nav - Instagram + Cart + Language Switcher */}
           <div
             className="flex items-center justify-end"
-            style={{ gap: "32px", flex: "1" }}
+            style={{ gap: "24px", flex: "1" }}
           >
+            <a
+              href="https://instagram.com/adamasoaps"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("instagram")}
+              className="transition-opacity duration-300 hover:opacity-70"
+              style={{ color: "#FFFFFF" }}
+            >
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
+              </svg>
+            </a>
             <CartButton />
             <select
               value={locale}
@@ -178,37 +167,19 @@ export default function Header() {
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="mobile-nav pb-4 space-y-3">
-            <Link
-              href={`/${locale}`}
-              className="block font-menu"
-              style={{
-                fontSize: "16px",
-                color: "#FFFFFF",
-              }}
-            >
-              {t("home")}
-            </Link>
-            {/* Shop link commented out - not needed with only 2 soaps both displayed on homepage */}
-            {/* <Link
-              href={`/${locale}/shop`}
-              className="block font-menu"
-              style={{
-                fontSize: "16px",
-                color: "#FFFFFF",
-              }}
-            >
-              {t("shop")}
-            </Link> */}
-            <Link
-              href={`/${locale}/about`}
-              className="block font-menu"
-              style={{
-                fontSize: "16px",
-                color: "#FFFFFF",
-              }}
-            >
-              {t("about")}
-            </Link>
+            {menuLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="block font-menu"
+                style={{
+                  fontSize: "16px",
+                  color: "#FFFFFF",
+                }}
+              >
+                {link.label}
+              </Link>
+            ))}
             <a
               href="https://instagram.com/adamasoaps"
               target="_blank"

@@ -11,6 +11,7 @@
     "home": "Home",
     "shop": "Shop",
     "about": "About",
+    "corporateGifts": "Corporate gifts",
     "instagram": "Instagram",
     "cart": "Cart",
     "language": "English"
@@ -251,6 +252,206 @@
       "text": "We have sent the order confirmation to {email}.",
       "shipping": "We ship your soaps with DHL, delivery {time}.",
       "back": "Back to the shop"
+    }
+  },
+  "corporateGifts": {
+    "meta": {
+      "title": "Corporate Gifts from Munich - Handmade Soap with Your Own Note | Adama Soaps",
+      "description": "Handmade vegan coffee soap as a corporate gift: a thank-you note with your logo, every set under €50, from 10 pieces. Request a quote from Adama Soaps in Munich."
+    },
+    "hero": {
+      "eyebrow": "Corporate gifts · Handmade in Munich",
+      "title": "Gifts your team will actually use.",
+      "text": "Handmade vegan soap with upcycled coffee grounds from Munich cafés, wrapped in kraft paper and given with a thank-you note carrying your logo. For staff, clients and events, from 10 pieces.",
+      "quote": "Request a quote",
+      "catalogue": "Download catalogue"
+    },
+    "trust": [
+      {
+        "title": "5.0 ★",
+        "text": "on Google"
+      },
+      {
+        "title": "Handmade",
+        "text": "Cold-process, in Munich"
+      },
+      {
+        "title": "Zero waste",
+        "text": "Upcycled coffee grounds, wrapped in kraft paper"
+      },
+      {
+        "title": "Under €50",
+        "text": "Every set, per person"
+      }
+    ],
+    "why": {
+      "title": "A gift with a story people remember",
+      "items": [
+        {
+          "title": "Local and upcycled",
+          "text": "Every bar contains coffee grounds we collect from Munich cafés. A real local story your recipients can see and feel."
+        },
+        {
+          "title": "Our soap, your note",
+          "text": "Every soap keeps its Adama kraft band. With it comes a thank-you note that we print with your logo, so even small runs feel made for you. It is included in every set, with no setup fee."
+        },
+        {
+          "title": "Made for the €50 limit",
+          "text": "In Germany, client gifts are deductible up to €50 net per person per year, and staff gifts are tax-free up to €50 a month. Above that, the whole amount counts. Every set stays below it."
+        }
+      ],
+      "taxNote": "Other gifts and benefits to the same person count towards these limits. Your tax adviser can confirm what applies to you."
+    },
+    "plans": {
+      "title": "Choose your gift",
+      "text": "Prices per piece, including the note with your logo and delivery within Munich. Mix any of our four scents: Calm (lavender), Vibrant (lemongrass), Sunny Sage (orange + sage) and Forest (cedarwood + pine).",
+      "perPiece": "per piece · from {min} pieces",
+      "choose": "Choose",
+      "photoSoon": "Photo coming soon",
+      "note": "No VAT shown (small business, § 19 UStG). Larger quantities on request. Shipping outside Munich is quoted separately."
+    },
+    "calculator": {
+      "title": "Price calculator",
+      "plan": "Gift set",
+      "quantity": "Number of pieces",
+      "extras": "Extras",
+      "earlyBird": "Christmas order confirmed by 31 October",
+      "off": "{percent}% off",
+      "volume": "{percent}% off from {from} pieces",
+      "belowMin": "The minimum for this set is {min} pieces.",
+      "invalid": "Please enter a whole number up to {max}.",
+      "unit": "Per piece",
+      "discount": "includes {percent}% off the set",
+      "total": "Total",
+      "overLimit": "With individual shipping this comes to more than €50 per person. Shipping may count towards the limit for staff gifts, so please check with your tax adviser.",
+      "note": "Estimate, not a binding offer. No VAT shown (§ 19 UStG).",
+      "cta": "Request a quote for this"
+    },
+    "occasions": {
+      "title": "Not just for Christmas",
+      "items": [
+        "Christmas and year-end",
+        "Welcome kits for new hires",
+        "Employee birthdays",
+        "Client thank-yous",
+        "Events and conferences",
+        "Hotel and coworking welcome gifts",
+        "Key handovers for estate agents"
+      ]
+    },
+    "how": {
+      "title": "How it works",
+      "steps": [
+        {
+          "title": "Send a request",
+          "text": "Tell us the quantity, occasion and date. Add your logo if you have it."
+        },
+        {
+          "title": "Get your quote",
+          "text": "You receive a quote within 2 working days. For serious enquiries in Munich, we bring a sample by."
+        },
+        {
+          "title": "Approve your note",
+          "text": "We send you a preview of the note with your logo. We start once you approve it."
+        },
+        {
+          "title": "Delivered, ready to give",
+          "text": "Hand-delivered in Munich or shipped across Germany, about 2–3 weeks after you approve your note. Paid by invoice."
+        }
+      ],
+      "deadline": "Christmas orders: please order by <strong>15 November</strong>. Our soaps cure for several weeks before they are ready."
+    },
+    "clients": {
+      "title": "Companies that gift Adama"
+    },
+    "reviews": {
+      "title": "What people say about our soaps",
+      "stars": "5 out of 5 stars",
+      "source": "Google review",
+      "note": "Reviews from our Google Business Profile. We have never paid for reviews. Anyone can post a review on Google, and we do not check whether each reviewer is a customer."
+    },
+    "wholesale": {
+      "title": "Cafés, shops and hotels",
+      "text": "Would you like to sell Adama yourself or offer it to your guests? We supply cafés, shops, studios and hotels. Tell us about your place and we will send you our wholesale terms.",
+      "cta": "Ask about wholesale"
+    },
+    "form": {
+      "title": "Request a quote",
+      "text": "Tell us what you have in mind. We reply within 2 working days.",
+      "talk": "Prefer to write to us directly?",
+      "company": "Company",
+      "name": "Your name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "giftType": "Gift type",
+      "unsure": "Not sure yet",
+      "wholesale": "Wholesale",
+      "quantity": "Quantity",
+      "occasion": "Occasion",
+      "choose": "Please choose",
+      "occasions": {
+        "christmas": "Christmas and year-end",
+        "onboarding": "Welcome kits for new hires",
+        "birthdays": "Employee birthdays",
+        "clients": "Client thank-yous",
+        "events": "Events and conferences",
+        "other": "Other"
+      },
+      "neededBy": "Needed by",
+      "logo": "Your logo (optional; PNG, SVG or PDF, max. 4 MB)",
+      "message": "Message (optional)",
+      "messagePlaceholder": "Text for the note, scents, delivery address …",
+      "extras": "Extras from the calculator: {list}",
+      "privacy": "We use your details to answer your request. More in our <link>privacy policy</link>.",
+      "send": "Send request",
+      "sending": "Sending …",
+      "success": "Thank you! We have received your request and will reply within 2 working days.",
+      "errors": {
+        "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
+        "invalid": "Please check your details.",
+        "date": "Please choose a date that is not in the past.",
+        "logo": "Please choose a PNG, SVG or PDF file up to 4 MB. You can also send us larger files by email.",
+        "generic": "Your request could not be sent just now. Please try again or email us at"
+      }
+    },
+    "faq": {
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the minimum order?",
+          "a": "10 to 30 pieces, depending on the set. For smaller numbers, our Christmas Duo in the shop works well, without a company note."
+        },
+        {
+          "q": "How long does it take?",
+          "a": "About 2–3 weeks from the moment you approve your note. For Christmas, please order by 15 November."
+        },
+        {
+          "q": "Can we mix scents?",
+          "a": "Yes. Choose one scent for everyone or any mix of Calm, Vibrant, Sunny Sage and Forest."
+        },
+        {
+          "q": "What does the note with our logo cost?",
+          "a": "Nothing extra. It is included in every set, and there is no setup fee."
+        },
+        {
+          "q": "Can you ship to our employees at home?",
+          "a": "Yes, within Germany. Shipping to individual addresses costs €4.95 per parcel."
+        },
+        {
+          "q": "What is in the soaps?",
+          "a": "Plant oils, essential oils and upcycled coffee grounds. The full ingredients are on each product page in our shop."
+        },
+        {
+          "q": "How do we pay?",
+          "a": "By invoice. For orders over €500 we ask for a 50% deposit when you confirm. As a small business we do not charge VAT (§ 19 UStG)."
+        }
+      ]
+    },
+    "pdf": {
+      "title": "Corporate gifts",
+      "volume": "Volume discounts",
+      "extras": "Extras",
+      "contact": "Request a quote"
     }
   }
 }

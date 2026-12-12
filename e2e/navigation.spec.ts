@@ -2,11 +2,17 @@ import { test, expect } from "@playwright/test";
 import { openMenuIfMobile } from "./helpers";
 
 test.describe("Navigation", () => {
-  test("Home link navigates to homepage", async ({ page }) => {
+  test("Logo navigates to homepage", async ({ page }) => {
     await page.goto("/en/about");
-    await openMenuIfMobile(page);
-    await page.locator("header").getByRole("link", { name: "Home" }).click();
+    await page.locator('header a:has(img[alt*="Adama"]):visible').click();
     await expect(page).toHaveURL(/\/en\/?$/);
+  });
+
+  test("Shop link navigates to shop page", async ({ page }) => {
+    await page.goto("/en/");
+    await openMenuIfMobile(page);
+    await page.locator("header").getByRole("link", { name: "Shop", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/shop\/?$/);
   });
 
   test("About link navigates to about page", async ({ page }) => {
@@ -59,7 +65,7 @@ test.describe("Navigation - Mobile", () => {
     await menuButton.click();
 
     // Navigation links should now be visible
-    await expect(header.getByRole("link", { name: "Home" })).toBeVisible();
+    await expect(header.getByRole("link", { name: "Shop", exact: true })).toBeVisible();
     await expect(header.getByRole("link", { name: "About" })).toBeVisible();
   });
 
