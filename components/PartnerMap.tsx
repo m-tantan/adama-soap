@@ -152,7 +152,7 @@ export default function PartnerMap() {
 
       <div>
         {groups.map((group) => (
-          <div key={group.type} className="mb-6 last:mb-0">
+          <div key={group.type} className="mb-6">
             <h3
               className="font-heading flex items-center gap-2 mb-2"
               style={{ fontSize: "14px", lineHeight: "20px", color: muted, letterSpacing: "0.1em", textTransform: "uppercase" }}
@@ -210,6 +210,22 @@ export default function PartnerMap() {
             </ul>
           </div>
         ))}
+
+        {/* Invitation for new partners, the same size as a list entry */}
+        <a
+          href="https://docs.google.com/forms/d/1U8a2jbLYp4Rx-kO04PvKSqe6hvEqEA05pNa6qL37wIQ/viewform"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block rounded-lg px-3 py-2 transition-opacity duration-300 hover:opacity-70"
+          style={{ border: "1px dashed rgba(191, 192, 126, 0.5)", backgroundColor: "rgba(191, 192, 126, 0.08)" }}
+        >
+          <span className="font-heading block" style={{ fontSize: "16px", lineHeight: "24px", color: "rgb(191, 192, 126)", fontWeight: 600 }}>
+            + {t("joinTitle")}
+          </span>
+          <span className="font-body block" style={{ fontSize: "13px", lineHeight: "20px", color: muted }}>
+            {t("joinText")}
+          </span>
+        </a>
       </div>
     </div>
   );
