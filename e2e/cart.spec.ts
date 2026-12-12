@@ -183,7 +183,7 @@ test.describe("Shipping texts", () => {
 test.describe("Back button on product pages", () => {
   test("goes back to the home page after opening a product from there", async ({ page }) => {
     await page.goto("/de");
-    await page.locator('a[href^="/de/shop/"]').first().click();
+    await page.locator('a[href^="/de/shop/"]:visible').first().click();
     await expect(page).toHaveURL(/\/de\/shop\/[a-z-]+$/);
     await page.getByRole("link", { name: "Zurück" }).click();
     await expect(page).toHaveURL(/\/de\/?$/);
