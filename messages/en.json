@@ -361,11 +361,13 @@
       ],
       "deadline": "Christmas orders: please order by <strong>15 November</strong>. Our soaps cure for several weeks before they are ready."
     },
+    "clients": {
+      "title": "Companies that gift Adama"
+    },
     "reviews": {
-      "title": "What customers say",
+      "title": "What people say about our soaps",
       "stars": "5 out of 5 stars",
       "source": "Google review",
-      "trustedBy": "Trusted by:",
       "note": "Reviews from our Google Business Profile. We have never paid for reviews. Anyone can post a review on Google, and we do not check whether each reviewer is a customer."
     },
     "wholesale": {

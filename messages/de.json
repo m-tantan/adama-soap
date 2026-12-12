@@ -361,11 +361,13 @@
       ],
       "deadline": "Weihnachtsbestellungen: bitte bis zum <strong>15. November</strong> bestellen. Unsere Seifen reifen mehrere Wochen, bevor sie fertig sind."
     },
+    "clients": {
+      "title": "Firmen, die Adama verschenken"
+    },
     "reviews": {
-      "title": "Das sagen unsere Kunden",
+      "title": "Das sagen andere über unsere Seifen",
       "stars": "5 von 5 Sternen",
       "source": "Google-Bewertung",
-      "trustedBy": "Uns vertrauen:",
       "note": "Bewertungen aus unserem Google-Unternehmensprofil. Wir haben nie für Bewertungen bezahlt. Auf Google kann jede Person eine Bewertung abgeben; wir prüfen nicht, ob sie von Kundinnen oder Kunden stammt."
     },
     "wholesale": {

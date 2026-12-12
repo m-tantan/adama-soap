@@ -51,6 +51,7 @@ test.describe("Corporate gifts page", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gifts your team will actually use.");
     await expect(page.locator("[data-plan]")).toHaveCount(4);
     await expect(page.locator('[data-plan="duo"]')).toContainText("Most popular");
+    await expect(page.getByRole("heading", { name: "CE Haus & Gartenservice" })).toBeVisible();
     await expect(page.getByText(/We have never paid for reviews.*we do not check whether each reviewer is a customer/)).toBeVisible();
   });
 

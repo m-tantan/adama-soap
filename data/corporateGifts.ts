@@ -121,8 +121,37 @@ export const googleReviews = [
   { name: "Angela S.", text: "These wonderful soaps are an absolute must-have!" },
 ];
 
-/** Companies shown under "Trusted by". Only add names with the company's permission. */
-export const corporateClients = ["CE Haus & Gartenservice"];
+export interface CorporateClient {
+  name: string;
+  order: Text;
+  text: Text;
+  /** Paths under /public. */
+  images: { src: string; alt: Text }[];
+  /** One sentence from the company, in their own words. Shown only when filled in. */
+  quote?: Text;
+}
+
+/** Example orders from companies. Only add a company with its permission. */
+export const corporateClients: CorporateClient[] = [
+  {
+    name: "CE Haus & Gartenservice",
+    order: { en: "50 Forest soaps · Christmas gifts for customers", de: "50 Forest-Seifen · Weihnachtsgeschenke für Kunden" },
+    text: {
+      en: "Each soap came in our Adama band, tied with cord and a sprig of fir. The note carries their logo and their own Christmas greeting.",
+      de: "Jede Seife kam in unserer Adama-Banderole, gebunden mit Kordel und einem Tannenzweig. Auf der Karte: ihr Logo und ihr eigener Weihnachtsgruß.",
+    },
+    images: [
+      {
+        src: "/images/corporate/ce-christmas-soap.jpg",
+        alt: { en: "Adama soap with a fir sprig and a note with the company's logo", de: "Adama-Seife mit Tannenzweig und einer Karte mit dem Firmenlogo" },
+      },
+      {
+        src: "/images/corporate/ce-christmas-box.jpg",
+        alt: { en: "A box full of Forest soaps with company notes, ready to hand out", de: "Eine Kiste voller Forest-Seifen mit Firmenkarten, bereit zum Verschenken" },
+      },
+    ],
+  },
+];
 
 export interface GiftEstimate {
   discountPercent: number;

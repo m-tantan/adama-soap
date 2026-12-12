@@ -161,6 +161,45 @@ export default async function CorporateGiftsPage({ locale: localeParam }: { loca
 
       {/* Gift sets, calculator and (below the sections in between) the quote form */}
       <GiftPlanner locale={locale}>
+        {corporateClients.length > 0 && (
+          <Section background={DARK}>
+            <SectionTitle>{t("clients.title")}</SectionTitle>
+            {corporateClients.map((client) => (
+              <article key={client.name} className="bg-white/10 rounded-lg overflow-hidden grid md:grid-cols-2 mb-6 last:mb-0">
+                <div className="grid gap-1">
+                  {client.images.map((image) => (
+                    <div key={image.src} className="relative" style={{ aspectRatio: "16 / 9" }}>
+                      <Image
+                        src={withBasePath(image.src)}
+                        alt={image.alt[locale]}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 460px"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <div className="p-6 md:p-8 flex flex-col justify-center">
+                  <h3 className="font-title font-bold mb-2" style={{ fontSize: "25px", lineHeight: "1.3em", color: "#FFFFFF" }}>
+                    {client.name}
+                  </h3>
+                  <p className="font-heading mb-4" style={{ fontSize: "17px", lineHeight: "1.5em", color: "#D7D5AC", fontWeight: 600 }}>
+                    {client.order[locale]}
+                  </p>
+                  <p className="font-body" style={bodyText}>
+                    {client.text[locale]}
+                  </p>
+                  {client.quote && (
+                    <blockquote className="font-body mt-5 pl-4" style={{ ...bodyText, borderLeft: "2px solid #D7D5AC" }}>
+                      “{client.quote[locale]}”
+                    </blockquote>
+                  )}
+                </div>
+              </article>
+            ))}
+          </Section>
+        )}
+
         <Section background={OLIVE}>
           <SectionTitle>{t("occasions.title")}</SectionTitle>
           <ul className="flex flex-wrap gap-3">
@@ -216,11 +255,6 @@ export default async function CorporateGiftsPage({ locale: localeParam }: { loca
           <p className="font-body mt-6" style={smallText}>
             {t("reviews.note")}
           </p>
-          {corporateClients.length > 0 && (
-            <p className="font-body mt-6" style={bodyText}>
-              {t("reviews.trustedBy")} <strong>{corporateClients.join(" · ")}</strong>
-            </p>
-          )}
         </Section>
 
         <Section background={DARK}>
