@@ -256,13 +256,13 @@
   },
   "corporateGifts": {
     "meta": {
-      "title": "Corporate Gifts from Munich - Handmade Soap with Your Logo | Adama Soaps",
-      "description": "Handmade vegan coffee soap as a corporate gift: your logo on the kraft band, every set under €50, from 10 pieces. Request a quote from Adama Soaps in Munich."
+      "title": "Corporate Gifts from Munich - Handmade Soap with Your Own Note | Adama Soaps",
+      "description": "Handmade vegan coffee soap as a corporate gift: a thank-you note with your logo, every set under €50, from 10 pieces. Request a quote from Adama Soaps in Munich."
     },
     "hero": {
       "eyebrow": "Corporate gifts · Handmade in Munich",
       "title": "Gifts your team will actually use.",
-      "text": "Handmade vegan soap with upcycled coffee grounds from Munich cafés, wrapped in kraft paper with your logo on the band. For staff, clients and events, from 10 pieces.",
+      "text": "Handmade vegan soap with upcycled coffee grounds from Munich cafés, wrapped in kraft paper and given with a thank-you note carrying your logo. For staff, clients and events, from 10 pieces.",
       "quote": "Request a quote",
       "catalogue": "Download catalogue"
     },
@@ -292,8 +292,8 @@
           "text": "Every bar contains coffee grounds we collect from Munich cafés. A real local story your recipients can see and feel."
         },
         {
-          "title": "Your logo, our kraft band",
-          "text": "We print your logo on the kraft paper band ourselves, so even small runs look made for you. It is included in every set, with no setup fee."
+          "title": "Our soap, your note",
+          "text": "Every soap keeps its Adama kraft band. With it comes a thank-you note that we print with your logo, so even small runs feel made for you. It is included in every set, with no setup fee."
         },
         {
           "title": "Made for the €50 limit",
@@ -304,7 +304,7 @@
     },
     "plans": {
       "title": "Choose your gift",
-      "text": "Prices per piece, including your logo band and delivery within Munich. Mix any of our four scents: Calm (lavender), Vibrant (lemongrass), Sunny Sage (orange + sage) and Forest (cedarwood + pine).",
+      "text": "Prices per piece, including the note with your logo and delivery within Munich. Mix any of our four scents: Calm (lavender), Vibrant (lemongrass), Sunny Sage (orange + sage) and Forest (cedarwood + pine).",
       "perPiece": "per piece · from {min} pieces",
       "choose": "Choose",
       "photoSoon": "Photo coming soon",
@@ -351,12 +351,12 @@
           "text": "You receive a quote within 2 working days. For serious enquiries in Munich, we bring a sample by."
         },
         {
-          "title": "Approve your band",
-          "text": "We send you a preview of the band with your logo. We start once you approve it."
+          "title": "Approve your note",
+          "text": "We send you a preview of the note with your logo. We start once you approve it."
         },
         {
           "title": "Delivered, ready to give",
-          "text": "Hand-delivered in Munich or shipped across Germany, about 2–3 weeks after you approve your logo. Paid by invoice."
+          "text": "Hand-delivered in Munich or shipped across Germany, about 2–3 weeks after you approve your note. Paid by invoice."
         }
       ],
       "deadline": "Christmas orders: please order by <strong>15 November</strong>. Our soaps cure for several weeks before they are ready."
@@ -397,7 +397,7 @@
       "neededBy": "Needed by",
       "logo": "Your logo (optional; PNG, SVG or PDF, max. 4 MB)",
       "message": "Message (optional)",
-      "messagePlaceholder": "Card text, scents, delivery address …",
+      "messagePlaceholder": "Text for the note, scents, delivery address …",
       "extras": "Extras from the calculator: {list}",
       "privacy": "We use your details to answer your request. More in our <link>privacy policy</link>.",
       "send": "Send request",
@@ -416,18 +416,18 @@
       "items": [
         {
           "q": "What is the minimum order?",
-          "a": "10 to 30 pieces, depending on the set. For smaller numbers, our Christmas Duo in the shop works well, without a logo."
+          "a": "10 to 30 pieces, depending on the set. For smaller numbers, our Christmas Duo in the shop works well, without a company note."
         },
         {
           "q": "How long does it take?",
-          "a": "About 2–3 weeks from the moment you approve your logo. For Christmas, please order by 15 November."
+          "a": "About 2–3 weeks from the moment you approve your note. For Christmas, please order by 15 November."
         },
         {
           "q": "Can we mix scents?",
           "a": "Yes. Choose one scent for everyone or any mix of Calm, Vibrant, Sunny Sage and Forest."
         },
         {
-          "q": "What does the logo band cost?",
+          "q": "What does the note with our logo cost?",
           "a": "Nothing extra. It is included in every set, and there is no setup fee."
         },
         {

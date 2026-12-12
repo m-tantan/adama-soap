@@ -25,13 +25,13 @@ async function fillForm(page: Page) {
 
 test.describe("Gift prices", () => {
   test("volume and early-bird discounts apply to the set, not the extras", () => {
-    expect(estimateGift("duo", 99, [], false)?.unitCents).toBe(1900);
-    expect(estimateGift("duo", 100, [], false)?.unitCents).toBe(1805);
-    expect(estimateGift("duo", 250, [], false)?.unitCents).toBe(1710);
+    expect(estimateGift("duo", 99, [], false)?.unitCents).toBe(1750);
+    expect(estimateGift("duo", 100, [], false)?.unitCents).toBe(1663);
+    expect(estimateGift("duo", 250, [], false)?.unitCents).toBe(1575);
     expect(estimateGift("duo", 250, ["custom-card"], true)).toEqual({
       discountPercent: 15,
-      unitCents: 1665,
-      totalCents: 416250,
+      unitCents: 1538,
+      totalCents: 384500,
     });
   });
 
@@ -59,7 +59,7 @@ test.describe("Corporate gifts page", () => {
     await switchLanguage(page, "de");
     await expect(page).toHaveURL(/\/de\/firmengeschenke\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Geschenke, die Ihr Team wirklich benutzt.");
-    await expect(page.locator('[data-plan="duo"]')).toContainText("19,00");
+    await expect(page.locator('[data-plan="duo"]')).toContainText("17,50");
   });
 
   for (const path of ["/en/corporate-gifts", "/de/firmengeschenke"]) {
@@ -110,7 +110,7 @@ test.describe("Corporate gifts page", () => {
     await form.getByRole("button", { name: "Send request" }).click();
     await expect(page.getByText(/We have received your request/)).toBeVisible();
     expect(body).toContain("grounded");
-    expect(body).toContain("name-band");
+    expect(body).toContain("name-card");
     expect(body).toContain('filename="logo.svg"');
   });
 

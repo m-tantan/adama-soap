@@ -256,13 +256,13 @@
   },
   "corporateGifts": {
     "meta": {
-      "title": "Firmengeschenke aus München - Handgemachte Seife mit Ihrem Logo | Adama Soaps",
-      "description": "Handgemachte vegane Kaffeeseife als Firmengeschenk: Ihr Logo auf der Kraftpapier-Banderole, jedes Set unter 50 €, ab 10 Stück. Jetzt Angebot anfragen."
+      "title": "Firmengeschenke aus München - Handgemachte Seife mit Ihrer Karte | Adama Soaps",
+      "description": "Handgemachte vegane Kaffeeseife als Firmengeschenk: mit Danke-Karte und Ihrem Logo, jedes Set unter 50 €, ab 10 Stück. Jetzt Angebot anfragen."
     },
     "hero": {
       "eyebrow": "Firmengeschenke · Handgemacht in München",
       "title": "Geschenke, die Ihr Team wirklich benutzt.",
-      "text": "Handgemachte vegane Seife mit Upcycling-Kaffeesatz aus Münchner Cafés, verpackt in Kraftpapier mit Ihrem Logo auf der Banderole. Für Mitarbeitende, Kunden und Events, ab 10 Stück.",
+      "text": "Handgemachte vegane Seife mit Upcycling-Kaffeesatz aus Münchner Cafés, verpackt in Kraftpapier, dazu eine Danke-Karte mit Ihrem Logo. Für Mitarbeitende, Kunden und Events, ab 10 Stück.",
       "quote": "Angebot anfragen",
       "catalogue": "Katalog herunterladen"
     },
@@ -292,8 +292,8 @@
           "text": "In jeder Seife steckt Kaffeesatz, den wir in Münchner Cafés abholen. Eine echte lokale Geschichte, die man sehen und fühlen kann."
         },
         {
-          "title": "Ihr Logo, unsere Banderole",
-          "text": "Wir drucken Ihr Logo selbst auf die Kraftpapier-Banderole. So wirken auch kleine Mengen wie für Sie gemacht. Das ist in jedem Set enthalten, ohne Einrichtungskosten."
+          "title": "Unsere Seife, Ihre Karte",
+          "text": "Jede Seife behält ihre Adama-Banderole. Dazu kommt eine Danke-Karte, die wir mit Ihrem Logo bedrucken. So wirken auch kleine Mengen wie für Sie gemacht. Die Karte ist in jedem Set enthalten, ohne Einrichtungskosten."
         },
         {
           "title": "Passend zur 50-€-Grenze",
@@ -304,7 +304,7 @@
     },
     "plans": {
       "title": "Wählen Sie Ihr Geschenk",
-      "text": "Preise pro Stück, inklusive Ihrer Logo-Banderole und Lieferung innerhalb Münchens. Mischen Sie unsere vier Düfte, wie Sie möchten: Calm (Lavendel), Vibrant (Zitronengras), Sunny Sage (Orange + Salbei) und Forest (Zedernholz + Kiefer).",
+      "text": "Preise pro Stück, inklusive der Karte mit Ihrem Logo und Lieferung innerhalb Münchens. Mischen Sie unsere vier Düfte, wie Sie möchten: Calm (Lavendel), Vibrant (Zitronengras), Sunny Sage (Orange + Salbei) und Forest (Zedernholz + Kiefer).",
       "perPiece": "pro Stück · ab {min} Stück",
       "choose": "Auswählen",
       "photoSoon": "Foto folgt",
@@ -351,12 +351,12 @@
           "text": "Sie bekommen innerhalb von 2 Werktagen ein Angebot. Bei konkretem Interesse bringen wir in München ein Muster vorbei."
         },
         {
-          "title": "Banderole freigeben",
-          "text": "Wir schicken Ihnen eine Vorschau der Banderole mit Ihrem Logo. Nach Ihrer Freigabe legen wir los."
+          "title": "Karte freigeben",
+          "text": "Wir schicken Ihnen eine Vorschau der Karte mit Ihrem Logo. Nach Ihrer Freigabe legen wir los."
         },
         {
           "title": "Geliefert, bereit zum Verschenken",
-          "text": "In München persönlich geliefert oder deutschlandweit versendet, etwa 2–3 Wochen nach Ihrer Logo-Freigabe. Zahlung auf Rechnung."
+          "text": "In München persönlich geliefert oder deutschlandweit versendet, etwa 2–3 Wochen nach Freigabe Ihrer Karte. Zahlung auf Rechnung."
         }
       ],
       "deadline": "Weihnachtsbestellungen: bitte bis zum <strong>15. November</strong> bestellen. Unsere Seifen reifen mehrere Wochen, bevor sie fertig sind."
@@ -416,18 +416,18 @@
       "items": [
         {
           "q": "Wie hoch ist die Mindestmenge?",
-          "a": "Je nach Set 10 bis 30 Stück. Für kleinere Mengen passt unser Christmas Duo aus dem Shop, ohne Logo."
+          "a": "Je nach Set 10 bis 30 Stück. Für kleinere Mengen passt unser Christmas Duo aus dem Shop, ohne Firmenkarte."
         },
         {
           "q": "Wie lange dauert es?",
-          "a": "Etwa 2–3 Wochen ab Ihrer Logo-Freigabe. Für Weihnachten bestellen Sie bitte bis zum 15. November."
+          "a": "Etwa 2–3 Wochen ab Freigabe Ihrer Karte. Für Weihnachten bestellen Sie bitte bis zum 15. November."
         },
         {
           "q": "Können wir Düfte mischen?",
           "a": "Ja. Wählen Sie einen Duft für alle oder eine beliebige Mischung aus Calm, Vibrant, Sunny Sage und Forest."
         },
         {
-          "q": "Was kostet die Logo-Banderole?",
+          "q": "Was kostet die Karte mit unserem Logo?",
           "a": "Nichts extra. Sie ist in jedem Set enthalten, und es gibt keine Einrichtungskosten."
         },
         {

@@ -26,8 +26,8 @@ export const giftPlans: GiftPlan[] = [
     id: "thank-you",
     name: { en: "Thank-you bar", de: "Danke-Seife" },
     contents: {
-      en: "1 soap (100 g), logo band, logo card, jute cord",
-      de: "1 Seife (100 g), Logo-Banderole, Logo-Karte, Juteband",
+      en: "1 soap (100 g) in our Adama kraft band, thank-you note with your logo, jute cord",
+      de: "1 Seife (100 g) in unserer Adama-Banderole, Danke-Karte mit Ihrem Logo, Juteband",
     },
     priceCents: 850,
     minQuantity: 30,
@@ -37,10 +37,10 @@ export const giftPlans: GiftPlan[] = [
     id: "duo",
     name: { en: "Duo box", de: "Duo-Box" },
     contents: {
-      en: "2 soaps in a straw-filled gift box, logo band, small greeting card",
-      de: "2 Seifen in der mit Stroh gefüllten Geschenkbox, Logo-Banderole, kleine Grußkarte",
+      en: "2 soaps in a straw-filled gift box, small thank-you note with your logo",
+      de: "2 Seifen in der mit Stroh gefüllten Geschenkbox, kleine Danke-Karte mit Ihrem Logo",
     },
-    priceCents: 1900,
+    priceCents: 1750,
     minQuantity: 20,
     badge: { en: "Most popular", de: "Am beliebtesten" },
     highlighted: true,
@@ -50,8 +50,8 @@ export const giftPlans: GiftPlan[] = [
     id: "grounded",
     name: { en: "Grounded set", de: "Grounded-Set" },
     contents: {
-      en: "1 soap on a handmade wooden soap dish, logo band, greeting card, jute cord, wood wool, kraft box",
-      de: "1 Seife auf handgefertigter Holz-Seifenschale, Logo-Banderole, Grußkarte, Juteband, Holzwolle, Kraftbox",
+      en: "1 soap on a handmade wooden soap dish, thank-you note with your logo, jute cord, wood wool, kraft box",
+      de: "1 Seife auf handgefertigter Holz-Seifenschale, Danke-Karte mit Ihrem Logo, Juteband, Holzwolle, Kraftbox",
     },
     priceCents: 3400,
     minQuantity: 15,
@@ -61,8 +61,8 @@ export const giftPlans: GiftPlan[] = [
     id: "premium",
     name: { en: "Premium set", de: "Premium-Set" },
     contents: {
-      en: "2 soaps, handmade wooden soap dish, 250 g coffee from a partner café, logo band, greeting card, gift box",
-      de: "2 Seifen, handgefertigte Holz-Seifenschale, 250 g Kaffee aus einem Partnercafé, Logo-Banderole, Grußkarte, Geschenkbox",
+      en: "2 soaps, handmade wooden soap dish, 250 g coffee from a partner café, thank-you note with your logo, gift box",
+      de: "2 Seifen, handgefertigte Holz-Seifenschale, 250 g Kaffee aus einem Partnercafé, Danke-Karte mit Ihrem Logo, Geschenkbox",
     },
     priceCents: 4700,
     minQuantity: 10,
@@ -79,7 +79,7 @@ export const volumeDiscounts = [
 export const EARLY_BIRD_PERCENT = 5;
 
 export interface GiftAddOn {
-  id: "custom-card" | "name-band" | "multi-ship";
+  id: "custom-card" | "name-card" | "multi-ship";
   name: Text;
   priceCents: number;
   unit: Text;
@@ -88,13 +88,13 @@ export interface GiftAddOn {
 export const giftAddOns: GiftAddOn[] = [
   {
     id: "custom-card",
-    name: { en: "Your own message printed on the greeting card", de: "Ihre eigene Botschaft auf der Grußkarte" },
+    name: { en: "Your own message printed on the note", de: "Ihre eigene Botschaft auf der Karte" },
     priceCents: 50,
     unit: { en: "per piece", de: "pro Stück" },
   },
   {
-    id: "name-band",
-    name: { en: "Recipient's name on each band", de: "Name der beschenkten Person auf jeder Banderole" },
+    id: "name-card",
+    name: { en: "Recipient's name on each note", de: "Name der beschenkten Person auf jeder Karte" },
     priceCents: 50,
     unit: { en: "per piece", de: "pro Stück" },
   },
