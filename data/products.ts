@@ -127,7 +127,7 @@ export const products: Product[] = [
     ],
     description:
       "Forest is your walk in the woods.\n\nThe warm, woody scent of Atlas cedarwood meets the fresh, green notes of Scots pine needles and brings the calm of the forest into your shower. Traditionally valued for its grounding, clearing character, this evergreen blend is perfect for slow mornings, after a long day, or whenever you want to feel rooted again.\n\nCombined with the natural exfoliating power of recycled coffee grounds and nourishing plant oils, Forest leaves your skin smooth, cared for and your body firmly grounded.\n\nA deep breath of fresh air. A steady mind. A grounded you.",
-    inStock: true,
+    inStock: false,
     ingredients: [
       "Olea Europaea Fruit Oil",
       "Cocos Nucifera Oil",
@@ -157,7 +157,7 @@ export const products: Product[] = [
     ribbon: "New",
     images: [withBasePath("/images/products/ChristmasDuo/1.png")],
     description:
-      "Two bars. One box. Your choice.\n\nThe Adama Christmas Duo is a gift box with two of our handmade coffee-scrub bars, nestled in straw and ready to give. Pick any two scents - Vibrant (lemongrass), Calm (lavender), Sunny Sage (orange + sage) or Forest (cedarwood + pine) - or choose the same one twice.\n\nEvery bar is cold-processed by hand here in Munich, made with coffee grounds we upcycle from local cafés. Vegan. Wrapped in kraft paper. Nothing in here we wouldn't put on our own skin.\n\nFor someone you'd give something real to. Or for yourself.\n\nWhat's inside:\n- 2 × Adama soap of your choice (100g each)\n- Gift box with straw filling\n\nFor the full ingredient lists, see each soap's product page.\n\nAdama. Stay clean. Stay grounded.",
+      "Two bars. One box. Your choice.\n\nThe Adama Christmas Duo is a gift box with two of our handmade coffee-scrub bars, nestled in straw and ready to give. Pick any two scents - Vibrant (lemongrass), Calm (lavender) or Sunny Sage (orange + sage) - or choose the same one twice.\n\nEvery bar is cold-processed by hand here in Munich, made with coffee grounds we upcycle from local cafés. Vegan. Wrapped in kraft paper. Nothing in here we wouldn't put on our own skin.\n\nFor someone you'd give something real to. Or for yourself.\n\nWhat's inside:\n- 2 × Adama soap of your choice (100g each)\n- Gift box with straw filling\n\nFor the full ingredient lists, see each soap's product page.\n\nAdama. Stay clean. Stay grounded.",
     inStock: true,
   },
 ];
