@@ -92,7 +92,7 @@ test.describe("Cart", () => {
 
   test("sold-out Forest cannot be bought, alone or in the Duo", async ({ page }) => {
     await page.goto("/en/shop/forest", { waitUntil: "domcontentloaded" });
-    await expect(page.getByText("Out of Stock").first()).toBeVisible();
+    await expect(page.getByText("Sold out").first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Add to Cart" })).toHaveCount(0);
 
     await page.goto("/en/shop/adama-christmas-duo", { waitUntil: "domcontentloaded" });
