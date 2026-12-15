@@ -71,8 +71,8 @@ test.describe("Homepage", () => {
   test("renders CafePartners section", async ({ page }) => {
     await expect(page.getByText(/Our Partners/i)).toBeVisible();
     await expect(page.getByText(/Cafe Faber/i)).toBeVisible();
-    // 8 partners, one of them with two places
-    await expect(page.locator("button[aria-pressed]")).toHaveCount(9);
+    // 7 partners, one of them with two places
+    await expect(page.locator("button[aria-pressed]")).toHaveCount(8);
   });
 
   test("pointing at a partner opens it on the map", async ({ page, isMobile }) => {

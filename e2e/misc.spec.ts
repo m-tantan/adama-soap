@@ -43,14 +43,6 @@ test.describe("Responsive - Mobile viewport", () => {
 });
 
 test.describe("Cafe Partner Links", () => {
-  test("ALRIGHTY link opens external site", async ({ page }) => {
-    await page.goto("/en/");
-    const alrightyLink = page.getByRole("link", { name: /ALRIGHTY/i });
-    await expect(alrightyLink).toBeVisible();
-    await expect(alrightyLink).toHaveAttribute("href", /alrighty\.coffee/);
-    await expect(alrightyLink).toHaveAttribute("target", "_blank");
-  });
-
   test("abgefüllt & unverpackt link opens external site", async ({
     page,
   }) => {

@@ -199,7 +199,7 @@ export default function ProductDetails({ product }: { product: Product }) {
             </div>
           )}
 
-          {/* Add to cart / Out of Stock (hidden while not yet available) */}
+          {/* Add to cart / Sold out (hidden while not yet available) */}
           {localizedAvailableFrom ? null : !product.inStock ? (
             <div
               className="mb-6 font-button text-center"

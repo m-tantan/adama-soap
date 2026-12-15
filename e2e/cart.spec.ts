@@ -77,21 +77,44 @@ test.describe("Cart", () => {
     await page.getByRole("button", { name: "In den Warenkorb" }).click();
     await expect(page.getByText("Bitte wählen Sie zwei Seifen.")).toBeVisible();
 
-    await page.locator("#scent-0").selectOption("forest");
+    await page.locator("#scent-0").selectOption("sunny-sage");
     await page.locator("#scent-1").selectOption("calm");
     await page.getByRole("button", { name: "In den Warenkorb" }).click();
     await page.locator("#scent-0").selectOption("calm");
-    await page.locator("#scent-1").selectOption("forest");
+    await page.locator("#scent-1").selectOption("sunny-sage");
     await page.getByRole("button", { name: "In den Warenkorb" }).click();
 
     await page.goto("/de/warenkorb");
     await expect(page.getByTestId("cart-line")).toHaveCount(1);
-    await expect(page.getByTestId("cart-line")).toContainText("Calm + Forest");
+    await expect(page.getByTestId("cart-line")).toContainText("Calm + Sunny Sage");
     await expect(page.getByTestId("total")).toHaveText("39,98 €");
   });
 
-  test("English cart shows English prices and texts", async ({ page }) => {
+  test("sold-out Forest cannot be bought, alone or in the Duo", async ({ page }) => {
     await page.goto("/en/shop/forest", { waitUntil: "domcontentloaded" });
+    await expect(page.getByText("Sold out").first()).toBeVisible();
+    await expect(page.getByRole("button", { name: "Add to Cart" })).toHaveCount(0);
+
+    await page.goto("/en/shop/adama-christmas-duo", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#scent-0 option[value=forest]")).toHaveCount(0);
+
+    // Carts saved before Forest sold out drop those lines.
+    await page.goto("/en/warenkorb");
+    await page.evaluate(() =>
+      localStorage.setItem(
+        "adama-cart-v1",
+        JSON.stringify([
+          { slug: "forest", quantity: 1 },
+          { slug: "adama-christmas-duo", quantity: 1, scents: ["calm", "forest"] },
+        ]),
+      ),
+    );
+    await page.reload();
+    await expect(page.getByTestId("cart-line")).toHaveCount(0);
+  });
+
+  test("English cart shows English prices and texts", async ({ page }) => {
+    await page.goto("/en/shop/calm", { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Add to Cart" }).click();
     await page.goto("/en/warenkorb");
     await expect(page.getByRole("heading", { name: "Shopping cart" })).toBeVisible();

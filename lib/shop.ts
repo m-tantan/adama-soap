@@ -51,6 +51,17 @@ export function isScent(value: string): value is Scent {
   return (SCENTS as readonly string[]).includes(value);
 }
 
+/** Can this soap be chosen for the Duo right now? (Not when it is sold out.) */
+export function isScentAvailable(scent: Scent) {
+  const product = products.find((p) => p.slug === scent);
+  return !!product && isPurchasable(product);
+}
+
+/** Soaps that can be chosen for the Duo right now. */
+export function availableScents(): Scent[] {
+  return SCENTS.filter(isScentAvailable);
+}
+
 export function scentName(scent: Scent) {
   return products.find((p) => p.slug === scent)?.name ?? scent;
 }
@@ -97,6 +108,7 @@ export function normalizeLine(line: CartLine): CartLine | null {
   if (!(quantity >= 1)) return null;
   if (needsScents(line.slug)) {
     if (!line.scents || line.scents.length !== 2 || !line.scents.every(isScent)) return null;
+    if (!line.scents.every(isScentAvailable)) return null;
     return { slug: line.slug, quantity, scents: sortScents(line.scents[0], line.scents[1]) };
   }
   return { slug: line.slug, quantity };

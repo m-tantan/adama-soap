@@ -54,13 +54,6 @@ export const partners: Partner[] = [
     ],
   },
   {
-    name: "ALRIGHTY Roastery & Coffee Shop",
-    type: "cafe",
-    href: "https://alrighty.coffee/",
-    linkLabel: "alrighty.coffee",
-    locations: [{ address: "Speicherstraße 28, 81671 München", lat: 48.12322, lon: 11.60661 }],
-  },
-  {
     name: "Poppi Farmer",
     type: "cafe",
     href: "https://www.poppifarmer.de/",
