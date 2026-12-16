@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
+import HolidayNotice from "@/components/HolidayNotice";
 import { routing } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -82,6 +83,7 @@ export default async function LocaleLayout({
           <main className="min-h-screen">{children}</main>
           <Footer />
           <CookieConsent />
+          <HolidayNotice />
         </NextIntlClientProvider>
       </body>
     </html>

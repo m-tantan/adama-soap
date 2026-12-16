@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { addToCart } from "@/lib/cartStore";
-import { MAX_QUANTITY, SCENTS, isScent, needsScents, scentName, type Scent } from "@/lib/shop";
+import { MAX_QUANTITY, availableScents, isScent, needsScents, scentName, type Scent } from "@/lib/shop";
 
 const selectStyle: CSSProperties = {
   backgroundColor: "rgb(41, 41, 31)",
@@ -86,7 +86,7 @@ export default function AddToCartButton({ slug }: { slug: string }) {
                   aria-invalid={showScentError && scents[i] === ""}
                 >
                   <option value="">{i === 0 ? t("soap1") : t("soap2")}: {t("choose")}</option>
-                  {SCENTS.map((s) => (
+                  {availableScents().map((s) => (
                     <option key={s} value={s}>
                       {scentName(s)}
                     </option>

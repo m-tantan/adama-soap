@@ -37,14 +37,17 @@
     "whyText": "Our commitment to the environment guides every step - from collecting coffee grounds at Munich cafés to our zero waste kraft paper packaging. Every bar of sustainable soap you choose supports a healthier planet."
   },
   "cafePartners": {
-    "title": "We turn their coffee waste into soaps - you'll find Adama available in these cafés.",
+    "title": "We turn their coffee waste into soaps - you'll find Adama in these cafés and shops.",
     "ourPartners": "Our Partners",
     "onlineShop": "Online Shop",
     "cooperationText": "Cooperation with a local cafe, turning their Coffee waste into soaps",
+    "cafes": "Cafés",
+    "mapAlt": "Map of Munich with our partner cafés and shops",
+    "mapData": "Map data:",
+    "openInMaps": "Open in Google Maps",
     "joinTitle": "Your café here?",
     "joinText": "Partner with us and turn your coffee waste into something beautiful.",
-    "sustainabilityPartners": "Sustainability Partners",
-    "sustainabilityTitle": "You can also find Adama at these eco-friendly stores."
+    "sustainabilityPartners": "Sustainability Partners"
   },
   "followUs": {
     "title": "Follow Us"
@@ -56,7 +59,7 @@
     "ecoFriendly": "Vegan, wrapped in kraft paper and zero waste",
     "handcraftedIn": "Handmade cold-process soap from Munich, Germany",
     "addToCart": "Add to Cart",
-    "outOfStock": "Out of Stock",
+    "outOfStock": "Sold out",
     "netWeight": "Net weight",
     "pricePerKg": "/ 1 kg",
     "noVat": "No VAT shown (small business, § 19 UStG)",
@@ -149,7 +152,7 @@
     },
     "adama-christmas-duo": {
       "name": "Adama Christmas Duo",
-      "description": "Two bars. One box. Your choice.\n\nThe Adama Christmas Duo is a gift box with two of our handmade coffee-scrub bars, nestled in straw and ready to give. Pick any two scents - Vibrant (lemongrass), Calm (lavender), Sunny Sage (orange + sage) or Forest (cedarwood + pine) - or choose the same one twice.\n\nEvery bar is cold-processed by hand here in Munich, made with coffee grounds we upcycle from local cafés. Vegan. Wrapped in kraft paper. Nothing in here we wouldn't put on our own skin.\n\nFor someone you'd give something real to. Or for yourself.\n\nWhat's inside:\n- 2 × Adama soap of your choice (100g each)\n- Gift box with straw filling\n\nFor the full ingredient lists, see each soap's product page.\n\nAdama. Stay clean. Stay grounded."
+      "description": "Two bars. One box. Your choice.\n\nThe Adama Christmas Duo is a gift box with two of our handmade coffee-scrub bars, nestled in straw and ready to give. Pick any two scents - Vibrant (lemongrass), Calm (lavender) or Sunny Sage (orange + sage) - or choose the same one twice.\n\nEvery bar is cold-processed by hand here in Munich, made with coffee grounds we upcycle from local cafés. Vegan. Wrapped in kraft paper. Nothing in here we wouldn't put on our own skin.\n\nFor someone you'd give something real to. Or for yourself.\n\nWhat's inside:\n- 2 × Adama soap of your choice (100g each)\n- Gift box with straw filling\n\nFor the full ingredient lists, see each soap's product page.\n\nAdama. Stay clean. Stay grounded."
     }
   },
   "ribbons": {
@@ -183,6 +186,14 @@
     "emailPlaceholder": "Enter your email here",
     "newsletterConsent": "Yes, subscribe me to your newsletter.*",
     "subscribe": "Subscribe"
+  },
+  "holidayNotice": {
+    "title": "We're taking a holiday break",
+    "break": "From 19 to 31 December we're on holiday, so no orders will be shipped during that time.",
+    "orders": "You can still order as usual – we'll send everything out from 2 January.",
+    "thanks": "Thank you for your patience, and happy holidays!",
+    "ok": "Got it",
+    "close": "Close"
   },
   "cookieConsent": {
     "description": "We use Microsoft Clarity to understand how visitors use our site. This involves cookies and session recordings.",

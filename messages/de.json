@@ -37,14 +37,17 @@
     "whyText": ""
   },
   "cafePartners": {
-    "title": "Wir verwandeln ihren Kaffeeabfall in Seifen - Sie finden Adama in diesen Cafés.",
+    "title": "Wir verwandeln ihren Kaffeeabfall in Seifen - Sie finden Adama in diesen Cafés und Läden.",
     "ourPartners": "Unsere Partner",
     "onlineShop": "Online-Shop",
     "cooperationText": "Zusammenarbeit mit einem lokalen Café, um deren Kaffeeabfall in Seifen zu verwandeln",
+    "cafes": "Cafés",
+    "mapAlt": "Karte von München mit unseren Partnercafés und Läden",
+    "mapData": "Kartendaten:",
+    "openInMaps": "In Google Maps öffnen",
     "joinTitle": "Ihr Café hier?",
     "joinText": "Werden Sie Partner und verwandeln Sie Ihren Kaffeesatz in etwas Schönes.",
-    "sustainabilityPartners": "Nachhaltigkeitspartner",
-    "sustainabilityTitle": "Adama finden Sie auch in diesen umweltfreundlichen Geschäften."
+    "sustainabilityPartners": "Nachhaltigkeitspartner"
   },
   "followUs": {
     "title": "Folgen Sie uns"
@@ -149,7 +152,7 @@
     },
     "adama-christmas-duo": {
       "name": "Adama Christmas Duo",
-      "description": "Zwei Seifen. Eine Box. Deine Wahl.\n\nDas Adama Christmas Duo vereint zwei unserer handgemachten Kaffee-Peeling-Seifen in einer liebevoll mit Stroh gefüllten Geschenkbox. Bereit zum Verschenken.\n\nWähle deine zwei Lieblingsdüfte: Vibrant (Zitronengras), Calm (Lavendel), Sunny Sage (Orange + Salbei) oder Forest (Zedernholz + Kiefer). Natürlich kannst du auch zweimal deinen Favoriten wählen.\n\nJede Seife wird hier in München produziert, mit Kaffeesatz, den wir aus lokalen Cafés retten und zu einem wertvollen Peeling-Inhaltsstoff upcyceln. Vegan. In Kraftpapier verpackt. Und nur mit Zutaten, die wir auch selbst auf unsere Haut geben würden.\n\nFür jemanden, dem du etwas Natürliches schenken möchtest. Oder einfach für dich selbst.\n\nWas drin ist:\n- 2 × Adama Seifen deiner Wahl (je 100 g)\n- Eine Geschenkbox mit natürlicher Strohfüllung\n\nDie vollständigen Zutatenlisten findest du auf den jeweiligen Produktseiten der einzelnen Seifen.\n\nAdama. Stay clean. Stay grounded."
+      "description": "Zwei Seifen. Eine Box. Deine Wahl.\n\nDas Adama Christmas Duo vereint zwei unserer handgemachten Kaffee-Peeling-Seifen in einer liebevoll mit Stroh gefüllten Geschenkbox. Bereit zum Verschenken.\n\nWähle deine zwei Lieblingsdüfte: Vibrant (Zitronengras), Calm (Lavendel) oder Sunny Sage (Orange + Salbei). Natürlich kannst du auch zweimal deinen Favoriten wählen.\n\nJede Seife wird hier in München produziert, mit Kaffeesatz, den wir aus lokalen Cafés retten und zu einem wertvollen Peeling-Inhaltsstoff upcyceln. Vegan. In Kraftpapier verpackt. Und nur mit Zutaten, die wir auch selbst auf unsere Haut geben würden.\n\nFür jemanden, dem du etwas Natürliches schenken möchtest. Oder einfach für dich selbst.\n\nWas drin ist:\n- 2 × Adama Seifen deiner Wahl (je 100 g)\n- Eine Geschenkbox mit natürlicher Strohfüllung\n\nDie vollständigen Zutatenlisten findest du auf den jeweiligen Produktseiten der einzelnen Seifen.\n\nAdama. Stay clean. Stay grounded."
     }
   },
   "ribbons": {
@@ -183,6 +186,14 @@
     "emailPlaceholder": "Geben Sie hier Ihre E-Mail ein",
     "newsletterConsent": "Ja, ich möchte den Newsletter abonnieren.*",
     "subscribe": "Abonnieren"
+  },
+  "holidayNotice": {
+    "title": "Wir machen Weihnachtspause",
+    "break": "Vom 19. bis 31. Dezember sind wir im Urlaub – in dieser Zeit verschicken wir keine Bestellungen.",
+    "orders": "Bestellen kannst du trotzdem wie gewohnt: Ab dem 2. Januar geht alles wieder auf den Weg.",
+    "thanks": "Danke für deine Geduld und frohe Feiertage!",
+    "ok": "Alles klar",
+    "close": "Schließen"
   },
   "cookieConsent": {
     "description": "Wir verwenden Microsoft Clarity, um zu verstehen, wie Besucher unsere Website nutzen. Dies umfasst Cookies und Sitzungsaufzeichnungen.",

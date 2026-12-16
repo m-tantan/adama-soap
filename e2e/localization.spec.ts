@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 import { openMenuIfMobile, switchLanguage } from "./helpers";
 
 test.describe("Localization - German", () => {
