@@ -186,6 +186,14 @@
     "newsletterConsent": "Ja, ich möchte den Newsletter abonnieren.*",
     "subscribe": "Abonnieren"
   },
+  "holidayNotice": {
+    "title": "Wir machen Weihnachtspause",
+    "break": "Vom 20. bis 31. Dezember sind wir im Urlaub – in dieser Zeit verschicken wir keine Bestellungen.",
+    "orders": "Bestellen kannst du trotzdem wie gewohnt: Ab dem 2. Januar geht alles wieder auf den Weg.",
+    "thanks": "Danke für deine Geduld und frohe Feiertage!",
+    "ok": "Alles klar",
+    "close": "Schließen"
+  },
   "cookieConsent": {
     "description": "Wir verwenden Microsoft Clarity, um zu verstehen, wie Besucher unsere Website nutzen. Dies umfasst Cookies und Sitzungsaufzeichnungen.",
     "learnMore": "Datenschutz",

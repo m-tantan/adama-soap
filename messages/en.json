@@ -186,6 +186,14 @@
     "newsletterConsent": "Yes, subscribe me to your newsletter.*",
     "subscribe": "Subscribe"
   },
+  "holidayNotice": {
+    "title": "We're taking a holiday break",
+    "break": "From 20 to 31 December we're on holiday, so no orders will be shipped during that time.",
+    "orders": "You can still order as usual – we'll send everything out from 2 January.",
+    "thanks": "Thank you for your patience, and happy holidays!",
+    "ok": "Got it",
+    "close": "Close"
+  },
   "cookieConsent": {
     "description": "We use Microsoft Clarity to understand how visitors use our site. This involves cookies and session recordings.",
     "learnMore": "Privacy Policy",

@@ -10,6 +10,11 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:3000",
     trace: "on-first-retry",
+    // The holiday pop-up would cover the page in every other test; e2e/holiday-notice.spec.ts tests it.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: "http://localhost:3000", localStorage: [{ name: "adama-holiday-notice-2026", value: "closed" }] }],
+    },
   },
   projects: [
     {
