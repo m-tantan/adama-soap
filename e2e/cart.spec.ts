@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 // Own cart (Phase 3): add to cart, shipping rules, review page and checkout API.
 // PayPal itself is not called here: CI has no PayPal keys, and the review page

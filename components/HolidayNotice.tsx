@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 
-// Pop-up about the shipping break over the holidays. Each visitor sees it once
-// (until they close it), and it disappears by itself once shipping restarts.
+// Pop-up about the shipping break over the holidays. It shows once per visit:
+// closing it lasts until the browser tab is closed, so returning visitors are
+// reminded. It disappears by itself once shipping restarts.
 // For a future break: change SHOW_UNTIL and the texts under "holidayNotice" in
 // messages/*.json, and bump the key so everyone sees the new message.
 export const HOLIDAY_NOTICE_KEY = "adama-holiday-notice-2026";
@@ -13,9 +14,9 @@ const SHOW_UNTIL = "2027-01-02";
 
 const noSubscription = () => () => {};
 
-/** Not closed before, and shipping has not restarted yet. Always false on the server. */
+/** Not closed during this visit, and shipping has not restarted yet. Always false on the server. */
 function shouldShow() {
-  return isBeforeEnd() && !localStorage.getItem(HOLIDAY_NOTICE_KEY);
+  return isBeforeEnd() && !sessionStorage.getItem(HOLIDAY_NOTICE_KEY);
 }
 
 function isBeforeEnd() {
@@ -31,7 +32,7 @@ export default function HolidayNotice() {
   const dialogRef = useRef<HTMLDivElement>(null);
 
   function close() {
-    localStorage.setItem(HOLIDAY_NOTICE_KEY, "closed");
+    sessionStorage.setItem(HOLIDAY_NOTICE_KEY, "closed");
     setClosed(true);
   }
 

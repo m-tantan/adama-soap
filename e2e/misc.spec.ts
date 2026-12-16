@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test.describe("Responsive - Mobile viewport", () => {
   test.use({ viewport: { width: 390, height: 844 } });

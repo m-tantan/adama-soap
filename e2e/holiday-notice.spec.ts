@@ -1,10 +1,9 @@
 import { test, expect } from "@playwright/test";
 
-// Fresh visitor: nothing saved, so the pop-up is not pre-closed.
-test.use({ storageState: { cookies: [], origins: [] } });
+// Uses the plain Playwright test (not ./fixtures), so the pop-up is not pre-closed.
 
 test.describe("Holiday shipping pop-up", () => {
-  test("shows in English once, until closed", async ({ page }) => {
+  test("shows in English once per visit", async ({ page, context }) => {
     await page.clock.setFixedTime(new Date("2026-12-22T10:00:00+01:00"));
     await page.goto("/en/");
     const dialog = page.getByRole("dialog", { name: "We're taking a holiday break" });
@@ -13,9 +12,16 @@ test.describe("Holiday shipping pop-up", () => {
     await dialog.getByRole("button", { name: "Got it" }).click();
     await expect(dialog).toHaveCount(0);
 
-    await page.reload();
+    // Same visit: other pages and reloads stay free of it.
+    await page.goto("/en/about");
     await expect(page.locator("footer")).toBeVisible();
     await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    // A new visit (new tab) shows it again.
+    const next = await context.newPage();
+    await next.clock.setFixedTime(new Date("2026-12-22T10:00:00+01:00"));
+    await next.goto("/en/");
+    await expect(next.getByRole("dialog", { name: "We're taking a holiday break" })).toBeVisible();
   });
 
   test("shows in German and closes with Escape", async ({ page }) => {
