@@ -17,8 +17,8 @@ export interface GiftPlan {
   badge?: Text;
   /** Shown with a highlighted frame. */
   highlighted?: boolean;
-  /** Paths under /public. The first one is also used in the PDF catalogue. Square photos fit best. */
-  images: string[];
+  /** Photo, path under /public. Also used in the PDF catalogue. Square photos fit best. */
+  image: string;
 }
 
 export const giftPlans: GiftPlan[] = [
@@ -31,7 +31,7 @@ export const giftPlans: GiftPlan[] = [
     },
     priceCents: 850,
     minQuantity: 30,
-    images: ["/images/corporate/thank-you-1.jpg", "/images/products/VibrantLemonGrass/1.png"],
+    image: "/images/corporate/thank-you.jpg",
   },
   {
     id: "duo",
@@ -44,7 +44,7 @@ export const giftPlans: GiftPlan[] = [
     minQuantity: 20,
     badge: { en: "Most popular", de: "Am beliebtesten" },
     highlighted: true,
-    images: ["/images/products/ChristmasDuo/1.png"],
+    image: "/images/products/ChristmasDuo/1.png",
   },
   {
     id: "grounded",
@@ -56,7 +56,7 @@ export const giftPlans: GiftPlan[] = [
     priceCents: 3400,
     minQuantity: 15,
     badge: { en: "Handmade dish", de: "Handgefertigte Schale" },
-    images: ["/images/corporate/grounded-1.jpg", "/images/corporate/grounded-2.jpg", "/images/corporate/grounded-3.jpg"],
+    image: "/images/corporate/grounded.jpg",
   },
   {
     id: "premium",
@@ -67,7 +67,7 @@ export const giftPlans: GiftPlan[] = [
     },
     priceCents: 4700,
     minQuantity: 10,
-    images: ["/images/corporate/premium-1.jpg", "/images/corporate/premium-2.jpg", "/images/corporate/premium-3.jpg"],
+    image: "/images/corporate/premium.jpg",
   },
 ];
 

@@ -32,7 +32,7 @@ async function html(locale) {
   const plans = await Promise.all(
     giftPlans.map(
       async (p) => `<article>
-        <div class="photo"><img src="${await photo(p.images[0])}" alt=""></div>
+        <div class="photo"><img src="${await photo(p.image)}" alt=""></div>
         <div class="info">
           ${p.badge ? `<span class="badge">${esc(p.badge[locale])}</span>` : ""}
           <h2>${esc(p.name[locale])}</h2>

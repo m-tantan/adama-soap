@@ -55,16 +55,14 @@ test.describe("Corporate gifts page", () => {
     await expect(page.getByText(/We have never paid for reviews.*we do not check whether each reviewer is a customer/)).toBeVisible();
   });
 
-  test("gift sets have photos to browse", async ({ page }) => {
+  test("every gift set shows one photo", async ({ page }) => {
     await page.goto("/en/corporate-gifts");
-    for (const [id, count] of [["thank-you", 2], ["duo", 1], ["grounded", 3], ["premium", 3]] as const) {
-      await expect(page.locator(`[data-plan="${id}"] img`)).toHaveCount(count);
+    for (const id of ["thank-you", "duo", "grounded", "premium"]) {
+      const photo = page.locator(`[data-plan="${id}"] img`);
+      await expect(photo).toHaveCount(1);
+      await photo.scrollIntoViewIfNeeded();
+      await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     }
-    const premium = page.locator('[data-plan="premium"]');
-    await premium.getByRole("button", { name: "Next photo" }).click();
-    await expect(premium.getByRole("img", { name: "Premium set (2/3)" })).toBeInViewport({ ratio: 0.9 });
-    await premium.getByRole("button", { name: "Previous photo" }).click();
-    await expect(premium.getByRole("img", { name: "Premium set (1/3)" })).toBeInViewport({ ratio: 0.9 });
   });
 
   test("the language picker leads to the other address", async ({ page }) => {

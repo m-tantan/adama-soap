@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { LegalLink, legalButtonStyle, legalLinkClass, legalSecondaryButtonStyle } from "@/components/LegalPage";
 import {
@@ -14,7 +15,7 @@ import {
 } from "@/data/corporateGifts";
 import { SELLER, formatPrice, type Locale } from "@/lib/legal";
 import { MAX_LOGO_BYTES, giftTypes, logoExtension, minQuantity, occasions, todayInBerlin } from "@/lib/quoteRequest";
-import PlanPhotos from "./PlanPhotos";
+import { withBasePath } from "@/lib/utils";
 
 // Gift set cards, price calculator and quote form. They share the chosen set and
 // quantity, so the form is already filled in when a visitor gets there. The page
@@ -194,7 +195,13 @@ export default function GiftPlanner({ locale, children }: { locale: Locale; chil
                       {p.badge[locale]}
                     </span>
                   )}
-                  <PlanPhotos images={p.images} name={p.name[locale]} />
+                  <Image
+                    src={withBasePath(p.image)}
+                    alt={p.name[locale]}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
                 </div>
                 <div className="p-5 flex flex-col flex-1">
                   <h3 className="font-heading mb-2" style={{ fontSize: "20px", lineHeight: "1.4em", color: "#FFFFFF", fontWeight: 600 }}>
