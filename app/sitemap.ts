@@ -32,6 +32,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  // Corporate gifts: a different address per language
+  for (const path of ["/en/corporate-gifts", "/de/firmengeschenke"]) {
+    entries.push({ url: `${baseUrl}${path}/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 });
+  }
+
   // Product pages per locale
   for (const locale of locales) {
     for (const product of products) {

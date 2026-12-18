@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/checkout/capture": ["./lib/server/assets/**/*"],
   },
+  // The corporate gifts page has its own address in each language.
+  async redirects() {
+    return [
+      { source: "/de/corporate-gifts", destination: "/de/firmengeschenke", permanent: true },
+      { source: "/en/firmengeschenke", destination: "/en/corporate-gifts", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {
