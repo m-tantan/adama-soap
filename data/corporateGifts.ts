@@ -77,7 +77,7 @@ export const volumeDiscounts = [
   { fromQuantity: 100, percent: 5 },
 ];
 
-/** Extra discount for Christmas orders confirmed by 31 October; added to the volume discount. */
+/** Extra discount for Christmas orders confirmed by 30 September; added to the volume discount. */
 export const EARLY_BIRD_PERCENT = 5;
 
 export interface GiftAddOn {

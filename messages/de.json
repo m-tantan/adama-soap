@@ -325,7 +325,7 @@
       "plan": "Geschenkset",
       "quantity": "Stückzahl",
       "extras": "Extras",
-      "earlyBird": "Weihnachtsbestellung, bestätigt bis 31. Oktober",
+      "earlyBird": "Weihnachtsbestellung, bestätigt bis 30. September",
       "off": "{percent} % Rabatt",
       "volume": "{percent} % Rabatt ab {from} Stück",
       "belowMin": "Die Mindestmenge für dieses Set beträgt {min} Stück.",

@@ -61,7 +61,7 @@ function giftName(type: string, locale: "de" | "en") {
 function ownerEmail(q: QuoteRequest, hasLogo: boolean) {
   const estimate = estimateGift(q.giftType, q.quantity, q.addOns, q.earlyBird);
   const addOns = giftAddOns.filter((a) => q.addOns.includes(a.id)).map((a) => a.name.de);
-  if (q.earlyBird) addOns.push("Frühbucher (Bestätigung bis 31. Oktober)");
+  if (q.earlyBird) addOns.push("Frühbucher (Bestätigung bis 30. September)");
   return {
     subject: `Neue Firmenanfrage: ${q.company} – ${q.quantity} × ${giftName(q.giftType, "de")}`,
     text: [
