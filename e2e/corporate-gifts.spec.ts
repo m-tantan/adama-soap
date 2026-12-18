@@ -52,6 +52,7 @@ test.describe("Corporate gifts page", () => {
     await expect(page.locator("[data-plan]")).toHaveCount(4);
     await expect(page.locator('[data-plan="duo"]')).toContainText("Most popular");
     await expect(page.getByRole("heading", { name: "CE Haus & Gartenservice" })).toBeVisible();
+    await expect(page.locator("blockquote").filter({ hasText: "They smell amazing!" })).toBeVisible();
     await expect(page.getByText(/We have never paid for reviews.*we do not check whether each reviewer is a customer/)).toBeVisible();
   });
 
@@ -71,6 +72,7 @@ test.describe("Corporate gifts page", () => {
     await expect(page).toHaveURL(/\/de\/firmengeschenke\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Geschenke, die Ihr Team wirklich benutzt.");
     await expect(page.locator('[data-plan="duo"]')).toContainText("17,50");
+    await expect(page.locator("blockquote").filter({ hasText: "Sie riechen mega!" })).toBeVisible();
   });
 
   for (const path of ["/en/corporate-gifts", "/de/firmengeschenke"]) {

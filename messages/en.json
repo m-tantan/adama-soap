@@ -366,13 +366,14 @@
         },
         {
           "title": "Delivered, ready to give",
-          "text": "Hand-delivered in Munich or shipped across Germany, about 2–3 weeks after you approve your note. Paid by invoice."
+          "text": "Hand-delivered in Munich or shipped across Germany, usually 2–3 weeks after you approve your note (up to 6 weeks). Paid by invoice."
         }
       ],
-      "deadline": "Christmas orders: please order by <strong>15 November</strong>. Our soaps cure for several weeks before they are ready."
+      "deadline": "Christmas orders: please order by <strong>1 November</strong>. Our soaps cure for several weeks before they are ready."
     },
     "clients": {
-      "title": "Companies that gift Adama"
+      "title": "Companies that gift Adama",
+      "translated": "(Message translated from German.)"
     },
     "reviews": {
       "title": "What people say about our soaps",
@@ -433,7 +434,7 @@
         },
         {
           "q": "How long does it take?",
-          "a": "About 2–3 weeks from the moment you approve your note. For Christmas, please order by 15 November."
+          "a": "Usually about 2–3 weeks from the moment you approve your note, but it can take up to 6 weeks. For Christmas, please order by 1 November."
         },
         {
           "q": "Can we mix scents?",

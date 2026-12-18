@@ -186,20 +186,38 @@ export default async function CorporateGiftsPage({ locale: localeParam }: { loca
             <div className="relative max-w-[980px] mx-auto px-6 lg:px-8 flex flex-col md:justify-center md:min-h-[560px] pt-[400px] pb-16 md:pt-16">
               <div className="md:max-w-[380px]">
                 {i === 0 && <SectionTitle>{t("clients.title")}</SectionTitle>}
-                <h3 className="font-title font-bold mb-2" style={{ fontSize: "25px", lineHeight: "1.3em", color: "#FFFFFF" }}>
-                  {client.name}
-                </h3>
-                <p className="font-heading mb-4" style={{ fontSize: "17px", lineHeight: "1.5em", color: "#D7D5AC", fontWeight: 600 }}>
-                  {client.order[locale]}
-                </p>
-                <p className="font-body" style={bodyText}>
-                  {client.text[locale]}
-                </p>
                 {client.quote && (
-                  <blockquote className="font-body mt-5 pl-4" style={{ ...bodyText, borderLeft: "2px solid #D7D5AC" }}>
-                    “{client.quote[locale]}”
+                  <blockquote className="mb-6">
+                    <span
+                      aria-hidden="true"
+                      className="font-title block"
+                      style={{ fontSize: "72px", lineHeight: "1", height: "40px", color: "#D7D5AC" }}
+                    >
+                      “
+                    </span>
+                    {client.quote[locale].map((paragraph, n) => (
+                      <p
+                        key={paragraph}
+                        className={n === 0 ? "font-heading mb-3" : "font-body"}
+                        style={n === 0 ? { fontSize: "22px", lineHeight: "1.45em", color: "#F5F5DC" } : bodyText}
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
                   </blockquote>
                 )}
+                <div style={client.quote && { borderTop: "1px solid rgba(215, 213, 172, 0.4)", paddingTop: "20px" }}>
+                  <h3 className="font-title font-bold mb-1" style={{ fontSize: "20px", lineHeight: "1.3em", color: "#FFFFFF" }}>
+                    {client.name}
+                  </h3>
+                  <p className="font-heading mb-3" style={{ fontSize: "15px", lineHeight: "1.5em", color: "#D7D5AC", fontWeight: 600 }}>
+                    {client.order[locale]}
+                  </p>
+                  <p className="font-body" style={smallText}>
+                    {client.text[locale]}
+                    {client.quote && locale === "en" && ` ${t("clients.translated")}`}
+                  </p>
+                </div>
               </div>
             </div>
           </section>

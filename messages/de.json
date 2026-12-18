@@ -366,13 +366,14 @@
         },
         {
           "title": "Geliefert, bereit zum Verschenken",
-          "text": "In München persönlich geliefert oder deutschlandweit versendet, etwa 2–3 Wochen nach Freigabe Ihrer Karte. Zahlung auf Rechnung."
+          "text": "In München persönlich geliefert oder deutschlandweit versendet, in der Regel 2–3 Wochen nach Freigabe Ihrer Karte (maximal 6 Wochen). Zahlung auf Rechnung."
         }
       ],
-      "deadline": "Weihnachtsbestellungen: bitte bis zum <strong>15. November</strong> bestellen. Unsere Seifen reifen mehrere Wochen, bevor sie fertig sind."
+      "deadline": "Weihnachtsbestellungen: bitte bis zum <strong>1. November</strong> bestellen. Unsere Seifen reifen mehrere Wochen, bevor sie fertig sind."
     },
     "clients": {
-      "title": "Firmen, die Adama verschenken"
+      "title": "Firmen, die Adama verschenken",
+      "translated": "(Nachricht aus dem Deutschen übersetzt.)"
     },
     "reviews": {
       "title": "Das sagen andere über unsere Seifen",
@@ -433,7 +434,7 @@
         },
         {
           "q": "Wie lange dauert es?",
-          "a": "Etwa 2–3 Wochen ab Freigabe Ihrer Karte. Für Weihnachten bestellen Sie bitte bis zum 15. November."
+          "a": "In der Regel etwa 2–3 Wochen ab Freigabe Ihrer Karte, es kann aber bis zu 6 Wochen dauern. Für Weihnachten bestellen Sie bitte bis zum 1. November."
         },
         {
           "q": "Können wir Düfte mischen?",
