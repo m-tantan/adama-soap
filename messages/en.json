@@ -325,7 +325,7 @@
       "plan": "Gift set",
       "quantity": "Number of pieces",
       "extras": "Extras",
-      "earlyBird": "Christmas order confirmed by 31 October",
+      "earlyBird": "Christmas order confirmed by 30 September",
       "off": "{percent}% off",
       "volume": "{percent}% off from {from} pieces",
       "belowMin": "The minimum for this set is {min} pieces.",

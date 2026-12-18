@@ -187,23 +187,8 @@ export default async function CorporateGiftsPage({ locale: localeParam }: { loca
               <div className="md:max-w-[380px]">
                 {i === 0 && <SectionTitle>{t("clients.title")}</SectionTitle>}
                 {client.quote && (
-                  <blockquote className="mb-6">
-                    <span
-                      aria-hidden="true"
-                      className="font-title block"
-                      style={{ fontSize: "72px", lineHeight: "1", height: "40px", color: "#D7D5AC" }}
-                    >
-                      “
-                    </span>
-                    {client.quote[locale].map((paragraph, n) => (
-                      <p
-                        key={paragraph}
-                        className={n === 0 ? "font-heading mb-3" : "font-body"}
-                        style={n === 0 ? { fontSize: "22px", lineHeight: "1.45em", color: "#F5F5DC" } : bodyText}
-                      >
-                        {paragraph}
-                      </p>
-                    ))}
+                  <blockquote className="font-heading mb-6" style={{ fontSize: "20px", lineHeight: "1.5em", color: "#F5F5DC" }}>
+                    {locale === "de" ? `„${client.quote.de}“` : `“${client.quote.en}”`}
                   </blockquote>
                 )}
                 <div style={client.quote && { borderTop: "1px solid rgba(215, 213, 172, 0.4)", paddingTop: "20px" }}>

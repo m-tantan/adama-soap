@@ -77,7 +77,7 @@ export const volumeDiscounts = [
   { fromQuantity: 100, percent: 5 },
 ];
 
-/** Extra discount for Christmas orders confirmed by 31 October; added to the volume discount. */
+/** Extra discount for Christmas orders confirmed by 30 September; added to the volume discount. */
 export const EARLY_BIRD_PERCENT = 5;
 
 export interface GiftAddOn {
@@ -129,8 +129,8 @@ export interface CorporateClient {
   text: Text;
   /** Background photo of the section, path under /public. */
   image: string;
-  /** Message from the company, one entry per paragraph; the first is shown larger. German is word for word, English is a translation. */
-  quote?: { en: string[]; de: string[] };
+  /** Message from the company, without quotation marks. German is word for word, English is a translation. */
+  quote?: Text;
 }
 
 /** Example orders from companies. Only add a company with its permission. */
@@ -144,14 +144,8 @@ export const corporateClients: CorporateClient[] = [
     },
     image: "/images/corporate/ce-christmas-box.jpg",
     quote: {
-      en: [
-        "I just wanted to thank you once again for the soaps, which turned out so beautifully. They smell amazing!",
-        "Thank you so much! I'm already looking forward to giving them to our customers.",
-      ],
-      de: [
-        "Ich wollte mich noch einmal für die wunderschön gewordenen Seifen bedanken. Sie riechen mega!",
-        "Vielen lieben Dank dafür! Ich freue mich schon darauf, sie an unsere Kunden weitergeben zu dürfen.",
-      ],
+      en: "I just wanted to thank you once again for the soaps, which turned out so beautifully. They smell amazing! Thank you so much! I'm already looking forward to giving them to our customers.",
+      de: "Ich wollte mich noch einmal für die wunderschön gewordenen Seifen bedanken. Sie riechen mega! Vielen lieben Dank dafür! Ich freue mich schon darauf, sie an unsere Kunden weitergeben zu dürfen.",
     },
   },
 ];
