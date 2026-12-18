@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./fixtures";
 import { estimateGift } from "../data/corporateGifts";
 import { openMenuIfMobile, switchLanguage } from "./helpers";
 
@@ -53,6 +53,18 @@ test.describe("Corporate gifts page", () => {
     await expect(page.locator('[data-plan="duo"]')).toContainText("Most popular");
     await expect(page.getByRole("heading", { name: "CE Haus & Gartenservice" })).toBeVisible();
     await expect(page.getByText(/We have never paid for reviews.*we do not check whether each reviewer is a customer/)).toBeVisible();
+  });
+
+  test("gift sets have photos to browse", async ({ page }) => {
+    await page.goto("/en/corporate-gifts");
+    for (const [id, count] of [["thank-you", 2], ["duo", 1], ["grounded", 3], ["premium", 3]] as const) {
+      await expect(page.locator(`[data-plan="${id}"] img`)).toHaveCount(count);
+    }
+    const premium = page.locator('[data-plan="premium"]');
+    await premium.getByRole("button", { name: "Next photo" }).click();
+    await expect(premium.getByRole("img", { name: "Premium set (2/3)" })).toBeInViewport({ ratio: 0.9 });
+    await premium.getByRole("button", { name: "Previous photo" }).click();
+    await expect(premium.getByRole("img", { name: "Premium set (1/3)" })).toBeInViewport({ ratio: 0.9 });
   });
 
   test("the language picker leads to the other address", async ({ page }) => {
