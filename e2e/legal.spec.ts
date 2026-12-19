@@ -195,12 +195,12 @@ test.describe("Online withdrawal (footer link Vertrag widerrufen → /widerruf)"
     expect(res.status()).toBe(400);
   });
 
-  test("statutory text mentions the online function; hygiene exception stated", async ({ page }) => {
+  test("statutory text mentions the online function; no hygiene-seal exception", async ({ page }) => {
     await page.goto("/de/widerruf");
     await expect(page.getByText(/auch online über die Funktion „Vertrag widerrufen“/)).toBeVisible();
-    await expect(page.getByText(/noch ungeöffnet und unbenutzt in ihrer Verpackung/)).toBeVisible();
+    await expect(page.getByText(/Vorzeitiges Erlöschen|versiegelt/)).toHaveCount(0);
     await page.goto("/en/widerruf");
-    await expect(page.getByText(/still unopened and unused in their packaging/)).toBeVisible();
+    await expect(page.getByText(/Early expiry|delivered sealed/)).toHaveCount(0);
     await page.goto("/de/agb");
     await expect(page.getByText(/über die Funktion „Vertrag widerrufen“/)).toBeVisible();
   });

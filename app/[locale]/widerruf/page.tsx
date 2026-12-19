@@ -16,8 +16,9 @@ export async function generateMetadata({
 
 // Statutory model text (Anlage 1 zu Art. 246a § 1 Abs. 2 Satz 2 EGBGB). The German text is binding.
 // The page starts with the online withdrawal function (§ 356a BGB; the footer link
-// "Vertrag widerrufen" leads here), followed by the Widerrufsbelehrung. The "Vorzeitiges
-// Erlöschen" section is the statutory exception for sealed hygiene goods (§ 312g Abs. 2 Nr. 3 BGB).
+// "Vertrag widerrufen" leads here), followed by the Widerrufsbelehrung. There is deliberately no
+// "Vorzeitiges Erlöschen" section: the paper band around the soaps is not a hygiene seal in the
+// sense of § 312g Abs. 2 Nr. 3 BGB, so claiming that exception would mislead customers.
 // Do not change the wording except for the values in lib/legal.ts.
 
 const sellerDe = `${SELLER.name}, ${SELLER.owners}, ${SELLER.street}, ${SELLER.postcode} ${SELLER.city.de}, E-Mail: ${SELLER.email}`;
@@ -80,17 +81,6 @@ const content: Record<
               `Sie haben die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem Sie uns über den Widerruf dieses Vertrags unterrichten, an uns (${SELLER.name}, ${RETURN_ADDRESS.de}) zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn Sie die Waren vor Ablauf der Frist von vierzehn Tagen absenden.`,
               "Sie tragen die unmittelbaren Kosten der Rücksendung der Waren.",
               "Sie müssen für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.",
-            ]}
-          />
-        ),
-      },
-      {
-        heading: "Vorzeitiges Erlöschen des Widerrufsrechts",
-        body: (
-          <Paragraphs
-            items={[
-              "Das Widerrufsrecht erlischt vorzeitig bei Verträgen zur Lieferung versiegelter Waren, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zur Rückgabe geeignet sind, wenn ihre Versiegelung nach der Lieferung entfernt wurde.",
-              "Unsere Seifen werden versiegelt geliefert: Das Papierband mit Etikett um jede Seife ist die Versiegelung. Ein Widerruf ist daher nur für Seifen möglich, die noch ungeöffnet und unbenutzt in ihrer Verpackung sind.",
             ]}
           />
         ),
@@ -161,17 +151,6 @@ const content: Record<
               `You shall send back the goods or hand them over to us (${SELLER.name}, ${RETURN_ADDRESS.en}) without undue delay and in any event not later than fourteen days from the day on which you communicate your withdrawal from this contract to us. The deadline is met if you send back the goods before the period of fourteen days has expired.`,
               "You will have to bear the direct cost of returning the goods.",
               "You are only liable for any diminished value of the goods resulting from handling other than what is necessary to establish the nature, characteristics and functioning of the goods.",
-            ]}
-          />
-        ),
-      },
-      {
-        heading: "Early expiry of the right of withdrawal",
-        body: (
-          <Paragraphs
-            items={[
-              "The right of withdrawal expires early for contracts for the supply of sealed goods which are not suitable for return due to health protection or hygiene reasons, if their seal has been removed after delivery.",
-              "Our soaps are delivered sealed: the paper band with its label around each soap is the seal. A withdrawal is therefore only possible for soaps that are still unopened and unused in their packaging.",
             ]}
           />
         ),
